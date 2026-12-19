@@ -188,8 +188,10 @@ window.SITE = {
   ],
 
   /* ---------- ٦ ج) منتجاتنا ----------
+     الكوميشن: ١٠٪ شهريًا على الطلبات اللي جاية بكود البائع.
+  ---------- */
      لإضافة منتج جديد: انسخ أي عنصر هنا وعدّل بياناته (صورة في assets، واسم البائع).
-     كل منتج: title, sub, desc, price, image, url, seller.
+     كل منتج: title, sub, desc, price, image, contact (لينك تواصل البائع), amazon (اختياري), seller, sellerCode.
   ------------------------------------------------ */
   products: [
     {
@@ -198,9 +200,11 @@ window.SITE = {
       desc: "كل حرف في صفحات لوحده: حرف كبير للتلوين، صور لكلمات بتبدأ بالحرف، وتدريب كتابة.",
       price: "$15.00",
       image: "assets/product-letters.jpg",
-      url: "https://www.amazon.com/dp/B0HVVG16YS",
+      contact: "https://www.amazon.com/dp/B0HVVG16YS",
+      amazon: "https://www.amazon.com/dp/B0HVVG16YS",
       asin: "B0HVVG16YS",
-      seller: "مس هند محمد"
+      seller: "مس هند محمد",
+      sellerCode: "ZAKA"
     },
     {
       title: "Animals with Zahra: 30 Animals to Colour and Learn",
@@ -208,9 +212,11 @@ window.SITE = {
       desc: "كل حيوان له صفحة ملونة باسمه بحروف كبيرة، وقصادها نفس الرسمة خطوط للتلوين.",
       price: "$11.99",
       image: "assets/product-animals.jpg",
-      url: "https://www.amazon.com/dp/B0HVXQFLJC",
+      contact: "https://www.amazon.com/dp/B0HVXQFLJC",
+      amazon: "https://www.amazon.com/dp/B0HVXQFLJC",
       asin: "B0HVXQFLJC",
-      seller: "مس هند محمد"
+      seller: "مس هند محمد",
+      sellerCode: "ZAKA"
     },
     {
       title: "Zahra and Friends: A Christmas Colouring Book",
@@ -218,9 +224,11 @@ window.SITE = {
       desc: "كل مشهد مرتين: نسخة ملونة تتشاف مع بعض، ونفس المشهد خطوط للتلوين. من ٣ لـ٨ سنين.",
       price: "$15.00",
       image: "assets/product-christmas.jpg",
-      url: "https://www.amazon.com/dp/B0HVXN72CS",
+      contact: "https://www.amazon.com/dp/B0HVXN72CS",
+      amazon: "https://www.amazon.com/dp/B0HVXN72CS",
       asin: "B0HVXN72CS",
-      seller: "مس هند محمد"
+      seller: "مس هند محمد",
+      sellerCode: "ZAKA"
     }
   ],
 
