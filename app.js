@@ -105,7 +105,7 @@
             '<a href="#/request">اطلب خدمتك</a>' +
           "</div></div>" +
           '<div><h4>تواصل</h4><div class="ftr__links">' +
-            '<a href="' + waLink() + '" target="_blank" rel="noopener">واتساب ' + esc(c.phoneDisplay) + "</a>" +
+            '<a href="' + waLink() + '" target="_blank" rel="noopener">واتساب <bdi dir="ltr">' + esc(c.phoneDisplay) + "</bdi></a>" +
             '<a href="' + telLink() + '">اتصال مباشر</a>' +
             (c.emailPublic ? '<a href="mailto:' + esc(c.emailPublic) + '">' + esc(c.emailPublic) + "</a>" : "") +
             "<span style=\"font-size:13.5px;color:var(--muted)\">" + esc(c.location) + "</span>" +
@@ -170,8 +170,7 @@
         "</div>" +
         '<div class="stats">' +
           '<div class="stat"><b>٨</b><span>خدمات جاهزة</span></div>' +
-          '<div class="stat"><b>٢٤/٧</b><span>طلب من الموقع</span></div>' +
-          '<div class="stat"><b>١٠٠٪</b><span>عربي من اليمين</span></div>' +
+          '<div class="stat"><b>٤٤</b><span>كتاب في مكتبة زهرة</span></div>' +
         "</div>" +
       "</div>" +
       '<div class="hero__art">' +
@@ -230,12 +229,12 @@
         '<div class="reveal">' +
           '<p class="lead" style="margin-bottom:18px">بدأنا من شغل حقيقي: كتب أطفال بتتطبع، وفيديوهات تعليمية بتتنشر كل أسبوع، وتطبيق بيستخدمه ناس فعلاً. الأدوات اللي بنشتغل بيها هي نفس الأدوات اللي بنعلّمها لعملائنا.</p>' +
           '<p class="lead" style="margin-bottom:18px">مش بنبيع «ذكاء اصطناعي» ككلمة. بنبيع نتيجة: إعلان بيجيب استفسارات، كتاب جاهز للطباعة، موقع بيشتغل على الموبايل، وشغل متكرر بقى بيمشي لوحده.</p>' +
-          '<p class="lead">فريق صغير متخصص + أدوات حديثة = شغل بجودة أكبر شركة، بسعر مشروع صغير. وكل ملف بنسلّمه ملكك، بملفاته المفتوحة.</p>' +
+          '<p class="lead">فريق صغير متخصص + أدوات حديثة، وشغل بجودة عالية بسعر مشروع صغير. وكل ملف بنسلّمه بيوصلك بصيغته النهائية.</p>' +
         "</div>" +
         '<div class="grid" style="gap:12px">' +
           '<div class="value reveal"><h3>سعر واضح من الأول</h3><p>عرض سعر مكتوب قبل أي شغل. مفيش مفاجآت في الآخر.</p></div>' +
           '<div class="value reveal"><h3>مواعيد بنلتزم بيها</h3><p>المدة بتتحدد في العرض، وبنبلّغك لو حصل أي تغيير.</p></div>' +
-          '<div class="value reveal"><h3>الملكية ليك</h3><p>بتاخد الملفات النهائية والمفتوحة، وتقدر تكمل بنفسك.</p></div>' +
+          '<div class="value reveal"><h3>ملفات نهائية</h3><p>بتاخد الملفات النهائية بصيغتها، وتقدر تكمل بنفسك.</p></div>' +
           '<div class="value reveal"><h3>عربي صح</h3><p>تصميم من اليمين للشمال، ونصوص مكتوبة بلغة عميلك.</p></div>' +
         "</div>" +
       "</div>" +
@@ -280,7 +279,7 @@
           '<div class="value"><h3>السعر</h3><p>بيتحدد في عرض سعر مكتوب بعد ما نشوف تفاصيل طلبك.</p></div>' +
           '<div class="value"><h3>المدة</h3><p>بتتكتب في نفس العرض، وبتتفق عليها قبل البدء.</p></div>' +
           '<div class="value"><h3>الملفات</h3><p>بتستلمها بصيغتها النهائية + الملفات المفتوحة.</p></div>' +
-          '<div class="value"><h3>التعديلات</h3><p>جولة تعديلات مشمولة قبل التسليم النهائي.</p></div>' +
+          '<div class="value"><h3>التعديلات</h3><p>عددها وطريقتها بيتفقوا في عرض السعر.</p></div>' +
         "</div>" +
       "</div>" +
     "</div></section>";
@@ -341,8 +340,8 @@
       '<div class="reveal"><span class="eyebrow">تواصل</span><h1 class="h2">كلمنا على واتساب</h1>' +
       '<p class="lead">أسرع طريقة للرد. ولو عندك طلب كامل، ابعت من صفحة «اطلب خدمتك» وهتاخد رقم طلب في نفس اللحظة.</p></div>' +
       '<div class="grid grid--2" style="margin-top:30px">' +
-        '<a class="contact-card reveal" href="' + waLink("مرحبًا، عايز أستفسر عن خدمة") + '" target="_blank" rel="noopener"><div class="contact-card__ico">' + icon("wa") + "</div><div><h3>واتساب</h3><b>" + esc(c.phoneDisplay) + "</b></div></a>" +
-        '<a class="contact-card reveal" href="' + telLink() + '"><div class="contact-card__ico">' + icon("phone") + "</div><div><h3>اتصال</h3><b>" + esc(c.phoneDisplay) + "</b></div></a>" +
+        '<a class="contact-card reveal" href="' + waLink("مرحبًا، عايز أستفسر عن خدمة") + '" target="_blank" rel="noopener"><div class="contact-card__ico">' + icon("wa") + '</div><div><h3>واتساب</h3><b dir="ltr">' + esc(c.phoneDisplay) + '</b></div></a>' +
+        '<a class="contact-card reveal" href="' + telLink() + '"><div class="contact-card__ico">' + icon("phone") + '</div><div><h3>اتصال</h3><b dir="ltr">' + esc(c.phoneDisplay) + '</b></div></a>' +
         (c.emailPublic
           ? '<a class="contact-card reveal" href="mailto:' + esc(c.emailPublic) + '"><div class="contact-card__ico">' + icon("mail") + "</div><div><h3>إيميل</h3><b>" + esc(c.emailPublic) + "</b></div></a>"
           : '<div class="contact-card reveal"><div class="contact-card__ico">' + icon("mail") + '</div><div><h3>إيميل</h3><b style="font-size:14px;color:var(--muted)">قريبًا — كلمنا على واتساب في الوقت الحالي</b></div></div>') +
@@ -387,9 +386,9 @@
             '<div class="field"><label for="f-deadline">محتاجه إمتى؟ <span class="hint">(اختياري)</span></label><input class="input" id="f-deadline" name="deadline" type="date"></div>' +
             '<div class="field"><label for="f-details">تفاصيل الطلب <span class="req">*</span></label>' +
               '<textarea class="textarea" id="f-details" name="details" placeholder="اكتب: المشروع/المنتج، الجمهور، واللي محتاجه بالظبط. كل تفصيلة بتساعدنا نجيب السعر صح من أول مرة." required></textarea></div>' +
-            '<div class="field"><label>ملفات <span class="hint">(صور، لوجو، PDF — لحد ' + S.form.maxFileMB + " ميجا)</span></label>" +
-              '<label class="drop" id="drop"><input type="file" id="f-files" name="attachment" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.zip,.txt,.ai,.psd"><b>اختار ملفات أو اسحبها هنا</b><span>لحد ' + S.form.maxFiles + " ملفات · " + S.form.maxFileMB + " ميجا إجمالي</span></label>" +
-              '<div class="files" id="fileList"></div></div>' +
+            '<div class="field"><label>ملفات المشروع <span class="hint">(اختياري)</span></label>' +
+              '<div class="upload-note"><p>ابعت الطلب الأول وخد رقمك، وبعدها ابعت الملفات على واتساب واكتب رقم الطلب في أول الرسالة — كده الملفات بتوصلنا كاملة ومن غير حد أقصى للحجم.</p>' +
+              '<a class="btn btn--wa" href="' + waLink("مرحبًا، عندي ملفات لطلب رقم ") + '" target="_blank" rel="noopener">' + icon("wa") + ' ابعت الملفات على واتساب</a></div></div>' +
             '<input type="hidden" name="_subject" id="f-subject" value="طلب جديد">' +
             '<input type="hidden" name="_next" id="f-next" value="">' +
             '<input type="hidden" name="_template" value="table">' +
@@ -404,13 +403,13 @@
         "</div>" +
         '<div class="grid" style="gap:12px;align-content:start">' +
           '<div class="aside-card"><h3>إيه اللي بيحصل بعد كده</h3><ol>' +
-            "<li><b>١. رقم طلب فوري</b>بيظهر على الشاشة، وتقدر تحتفظ بيه وتتابع بيه.</li>" +
+            "<li><b>١. رقم طلب فوري</b>بيظهر على الشاشة، وتقدر تحتفظ بيه وتتابع بيه. وابعت الملفات بعدها على واتساب بنفس الرقم.</li>" +
             "<li><b>٢. مراجعة</b>بنقرا طلبك وملفاتك، ولو فيه حاجة ناقصة بنسأل.</li>" +
             "<li><b>٣. عرض سعر</b>مكتوب: الشغل بالتفصيل، المدة، والسعر النهائي.</li>" +
             "<li><b>٤. الموافقة والبدء</b>مفيش شغل قبل ما توافق على العرض.</li>" +
           "</ol></div>" +
           '<div class="aside-card"><h3>متابعة طلب قديم</h3>' +
-            '<p style="font-size:13px;color:var(--muted);margin-bottom:10px">اكتب رقم الطلب اللي خدته (مثال: ' + esc(S.form.requestPrefix) + '-261219-4821).</p>' +
+            '<p style="font-size:13px;color:var(--muted);margin-bottom:10px">اكتب رقم الطلب اللي خدته (مثال: <bdi dir="ltr">' + esc(S.form.requestPrefix) + '-261219-4821</bdi>).</p>' +
             '<div style="display:flex;gap:8px"><input class="input" id="trackInput" placeholder="' + esc(S.form.requestPrefix) + '-..." dir="ltr" style="flex:1"><button class="btn btn--ghost" id="trackBtn">اعرف الحالة</button></div>' +
             '<div id="trackOut"></div>' +
           "</div>" +
@@ -462,37 +461,8 @@
 
   function bindForm() {
     selectedFiles = [];
-    var input = document.getElementById("f-files");
-    var drop = document.getElementById("drop");
     var form = document.getElementById("reqForm");
     if (!form) return;
-
-    input.addEventListener("change", function () {
-      addFiles(input.files);
-      input.value = "";
-    });
-    ["dragenter", "dragover"].forEach(function (ev) {
-      drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add("is-over"); });
-    });
-    ["dragleave", "drop"].forEach(function (ev) {
-      drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove("is-over"); });
-    });
-    drop.addEventListener("drop", function (e) {
-      if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
-    });
-
-    function addFiles(list) {
-      clearErr();
-      for (var i = 0; i < list.length; i++) {
-        if (selectedFiles.length >= S.form.maxFiles) { showErr("أقصى عدد ملفات " + S.form.maxFiles + " ملفات."); break; }
-        selectedFiles.push(list[i]);
-      }
-      var total = totalSize(selectedFiles) / 1048576;
-      if (total > S.form.maxFileMB) {
-        showErr("حجم الملفات " + total.toFixed(1) + " ميجا، والحد الأقصى " + S.form.maxFileMB + " ميجا. شيل ملف أو ابعته على واتساب بعد الطلب.");
-      }
-      renderFiles();
-    }
 
     form.addEventListener("submit", function (e) {
       clearErr();
@@ -509,7 +479,6 @@
       if (!/^[0-9+\s()-]{8,20}$/.test(phone)) { e.preventDefault(); return showErr("رقم الواتساب مش صحيح. اكتبه بالشكل ده: 01xxxxxxxxx"); }
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { e.preventDefault(); return showErr("الإيميل مش صحيح."); }
       if (details.length < 15) { e.preventDefault(); return showErr("اكتب تفاصيل أوضح (١٥ حرف على الأقل) عشان نقدر نسعّر صح."); }
-      if (totalSize(selectedFiles) / 1048576 > S.form.maxFileMB) { e.preventDefault(); return showErr("حجم الملفات أكبر من الحد المسموح. شيل ملف كبير وابعته على واتساب."); }
 
       var svcTitle = service === "other" ? "طلب عام / مش متأكد" : (serviceById(service) || {}).title;
       var reqNo = makeRequestNumber();
