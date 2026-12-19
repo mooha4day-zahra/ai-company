@@ -502,3 +502,6 @@ bdi{unicode-bidi:isolate}
 .seller-cta h3{font-size:17px;margin-bottom:6px}
 .seller-cta p{font-size:13.4px;color:#C9D4EC;max-width:60ch;line-height:1.75}
 .seller-note{padding:14px 16px;border-radius:12px;background:rgba(255,196,77,.10);border:1px solid rgba(255,196,77,.32);font-size:13.5px;color:#F4DFAE;margin-bottom:18px;line-height:1.75}
+.product__amazon{display:inline-block;margin-top:10px;font-size:12.5px;color:var(--brand-2)}
+.product__amazon:hover{text-decoration:underline}
+.product__code{margin-top:10px;font-size:11.5px;color:var(--muted)}
