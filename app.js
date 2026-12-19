@@ -365,7 +365,7 @@
         '<div class="form" id="formBox">' +
           '<form id="reqForm" method="post" enctype="multipart/form-data" action="' + esc(S.form.endpoint) + '" novalidate>' +
             '<div class="field"><label for="f-service">الخدمة <span class="req">*</span></label>' +
-              '<select class="select" id="f-service" name="service" required>' +
+              '<select class="select" id="f-service" required>' +
                 '<option value="">اختار الخدمة</option>' +
                 S.services.map(function (s) {
                   return '<option value="' + s.id + '"' + (s.id === pre ? " selected" : "") + ">" + esc(s.title) + "</option>";
@@ -388,13 +388,14 @@
             '<div class="field"><label for="f-details">تفاصيل الطلب <span class="req">*</span></label>' +
               '<textarea class="textarea" id="f-details" name="details" placeholder="اكتب: المشروع/المنتج، الجمهور، واللي محتاجه بالظبط. كل تفصيلة بتساعدنا نجيب السعر صح من أول مرة." required></textarea></div>' +
             '<div class="field"><label>ملفات <span class="hint">(صور، لوجو، PDF — لحد ' + S.form.maxFileMB + " ميجا)</span></label>" +
-              '<label class="drop" id="drop"><input type="file" id="f-files" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.zip,.txt,.ai,.psd"><b>اختار ملفات أو اسحبها هنا</b><span>لحد ' + S.form.maxFiles + " ملفات · " + S.form.maxFileMB + " ميجا إجمالي</span></label>" +
+              '<label class="drop" id="drop"><input type="file" id="f-files" name="attachment" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.zip,.txt,.ai,.psd"><b>اختار ملفات أو اسحبها هنا</b><span>لحد ' + S.form.maxFiles + " ملفات · " + S.form.maxFileMB + " ميجا إجمالي</span></label>" +
               '<div class="files" id="fileList"></div></div>' +
             '<input type="hidden" name="_subject" id="f-subject" value="طلب جديد">' +
             '<input type="hidden" name="_next" id="f-next" value="">' +
             '<input type="hidden" name="_template" value="table">' +
             '<input type="hidden" name="_captcha" value="false">' +
             '<input type="hidden" name="request_number" id="f-reqno" value="">' +
+            '<input type="hidden" name="service" id="f-service-title" value="">' +
             '<input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">' +
             '<div class="err" id="formErr"></div>' +
             '<button class="btn btn--primary btn--block" type="submit" id="submitBtn">ابعت الطلب</button>' +
@@ -515,6 +516,7 @@
 
       document.getElementById("f-subject").value = "طلب جديد " + reqNo + " — " + svcTitle;
       document.getElementById("f-reqno").value = reqNo;
+      document.getElementById("f-service-title").value = svcTitle;
       var base = location.href.split("#")[0].split("?")[0].replace(/[^/]*$/, "");
       document.getElementById("f-next").value = base + "thanks.html?n=" + encodeURIComponent(reqNo);
       try { localStorage.setItem("lastRequest", reqNo); } catch (err) {}
