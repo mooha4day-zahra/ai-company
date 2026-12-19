@@ -23,6 +23,7 @@ window.SITE = {
     emailPublic: "zakamasr@outlook.com", // ← الإيميل الرسمي اللي يظهر للعملاء في الفوتر وصفحة التواصل وفي صفحة الطلبات.
     hours: "السبت – الخميس · ١٠ص – ٨م",
     location: "القاهرة، مصر",
+    facebook: "https://www.facebook.com/profile.php?id=61597666055800", // ← صفحة الشركة على فيسبوك
     replyNote: "بنرد على الطلبات على واتساب في أقرب وقت."
   },
 
@@ -177,6 +178,36 @@ window.SITE = {
       image: "assets/work-app.jpg", fit: "contain",
       link: "libraryApk",
       linkLabel: "تحميل التطبيق"
+    }
+  ],
+
+  /* ---------- ٦ ب) نماذج أعمالنا ---------- */
+  samples: [
+    {
+      title: "تصميم إعلان",
+      caption: "بوستر إعلان لمنتج قهوة بمقاس منشور إنستجرام.",
+      images: ["assets/sample-ad.jpg"],
+      alt: "نموذج بوستر إعلاني لمنتج قهوة"
+    },
+    {
+      title: "هوية وشعار",
+      caption: "هوية كاملة: شعار وألوان وكارت للمخبز.",
+      images: ["assets/sample-identity.jpg"],
+      alt: "نموذج هوية لمخبز: شعار وألوان وكارت"
+    },
+    {
+      title: "قالب منشور",
+      caption: "قالب جاهز: تحط صورة المنتج وتكتب النص والسعر.",
+      images: ["assets/sample-template.jpg"],
+      alt: "نموذج قالب منشور جاهز للتعديل"
+    },
+    {
+      title: "صفحة ويب",
+      caption: "صفحة قصص بالسكرول لمطعم، شغالة على الموبايل.",
+      images: ["assets/sample-web-1.jpg", "assets/sample-web-2.jpg"],
+      alt: "لقطات من صفحة ويب لمطعم برجر",
+      link: "https://mooha4day-zahra.github.io/ai-company/ember-bun/",
+      linkLabel: "شوف الصفحة لايف"
     }
   ],
 

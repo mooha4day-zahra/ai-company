@@ -50,7 +50,8 @@
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3.5 2"/>',
     pin: '<path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/>',
     wa: '<path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3.5 20.5l1.4-4.3A8.5 8.5 0 1 1 20.5 11.6Z"/><path d="M8.8 8.2c.3-.6.6-.6 1-.6h.5c.2 0 .4 0 .6.5l.7 1.6c.1.3 0 .5-.1.7l-.4.5c-.2.2-.2.4 0 .7a6 6 0 0 0 2.6 2.2c.3.1.5.1.7-.1l.5-.6c.2-.2.4-.2.7-.1l1.5.7c.3.1.5.2.5.4a1.7 1.7 0 0 1-1.2 1.6 3.4 3.4 0 0 1-2-.2 10 10 0 0 1-4.9-4.3 3.4 3.4 0 0 1-.3-2.4Z"/>',
-    check: '<path d="m4 12.5 5 5L20 6.5"/>'
+    check: '<path d="m4 12.5 5 5L20 6.5"/>',
+    facebook: '<path d="M14.6 4.2h-2.1c-1.8 0-2.8 1.1-2.8 2.9V10H7.4v2.7h2.3V21h2.9v-8.3h2.6l.4-2.7h-3V7.4c0-.5.2-.7.8-.7h2.2V4.2Z"/>'
   };
   function icon(name, cls) {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"' + (cls ? ' class="' + cls + '"' : "") + ">" + (ICONS[name] || ICONS.bolt) + "</svg>";
@@ -63,6 +64,7 @@
     ["#/services", "الخدمات"],
     ["#/pricing", "الأسعار"],
     ["#/portfolio", "معرض الأعمال"],
+    ["#/samples", "أعمالنا"],
     ["#/tools", "أدوات AI"],
     ["#/academy", "الأكاديمية"],
     ["#/contact", "تواصل"]
@@ -118,6 +120,7 @@
             '<a href="' + waLink() + '" target="_blank" rel="noopener">واتساب <bdi dir="ltr">' + esc(c.phoneDisplay) + "</bdi></a>" +
             '<a href="' + telLink() + '">اتصال مباشر</a>' +
             (c.emailPublic ? '<a href="mailto:' + esc(c.emailPublic) + '">' + esc(c.emailPublic) + "</a>" : "") +
+            (c.facebook ? '<a href="' + esc(c.facebook) + '" target="_blank" rel="noopener">فيسبوك</a>' : "") +
             "<span style=\"font-size:13.5px;color:var(--muted)\">" + esc(c.location) + "</span>" +
           "</div></div>" +
         "</div>" +
@@ -216,8 +219,33 @@
       '<div class="grid grid--3" style="margin-top:26px">' + S.portfolio.slice(0, 3).map(workCard).join("") + "</div>" +
     "</div></section>" +
 
+    '<section class="section"><div class="wrap">' + samplesBlock() + "</div></section>" +
+
     '<section class="section section--tight"><div class="wrap">' + ctaBand() + "</div></section>";
   };
+
+  function sampleCard(sm) {
+    var pair = sm.images.length > 1;
+    var imgs = sm.images.map(function (src, i) {
+      return '<img src="' + esc(src) + '" alt="' + esc(sm.alt) + (pair ? " — لقطة " + (i + 1) : "") + '" loading="lazy" decoding="async">';
+    }).join("");
+    return '<article class="sample reveal">' +
+      '<div class="sample__media' + (pair ? " sample__media--pair" : "") + '">' + imgs + "</div>" +
+      '<div class="sample__body">' +
+        '<span class="sample__tag">نموذج عمل</span>' +
+        "<h3>" + esc(sm.title) + "</h3>" +
+        "<p>" + esc(sm.caption) + "</p>" +
+        (sm.link ? '<a class="sample__link" href="' + esc(sm.link) + '" target="_blank" rel="noopener">' + esc(sm.linkLabel || "شوف النموذج") + " ↗</a>" : "") +
+      "</div></article>";
+  }
+
+  function samplesBlock() {
+    return '<div class="reveal" style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between">' +
+        "<div><span class=\"eyebrow\">أعمالنا</span><h2 class=\"h2\">نماذج عمل من تصميمنا</h2>" +
+        '<p class="lead">أربع نماذج زي اللي بنسلّمها: إعلان، هوية، قالب منشور، وصفحة ويب. دي نماذج من شغلنا، مش شغل عملاء.</p></div>' +
+      "</div>" +
+      '<div class="grid grid--4 samples" style="margin-top:26px">' + S.samples.map(sampleCard).join("") + "</div>";
+  }
 
   function workCard(w, full) {
     return '<a class="work reveal" href="' + (w.link ? "#/portfolio" : "#/portfolio") + '"' + (full ? "" : "") + ">" +
@@ -330,6 +358,11 @@
     '<section class="section section--tight"><div class="wrap">' + ctaBand() + "</div></section>";
   };
 
+  PAGES["/samples"] = function () {
+    return '<section class="section"><div class="wrap">' + samplesBlock() + "</div></section>" +
+      '<section class="section section--tight"><div class="wrap">' + ctaBand() + "</div></section>";
+  };
+
   PAGES["/tools"] = function () {
     return '<section class="section"><div class="wrap">' +
       '<div class="reveal"><span class="eyebrow">أدوات الذكاء الاصطناعي</span><h1 class="h2">أدوات بنستخدمها فعلاً — وكلها ليها نسخة مجانية</h1>' +
@@ -381,6 +414,9 @@
         (c.emailPublic
           ? '<a class="contact-card reveal" href="mailto:' + esc(c.emailPublic) + '"><div class="contact-card__ico">' + icon("mail") + "</div><div><h3>إيميل</h3><b>" + esc(c.emailPublic) + "</b></div></a>"
           : '<div class="contact-card reveal"><div class="contact-card__ico">' + icon("mail") + '</div><div><h3>إيميل</h3><b style="font-size:14px;color:var(--muted)">قريبًا — كلمنا على واتساب في الوقت الحالي</b></div></div>') +
+        (c.facebook
+          ? '<a class="contact-card reveal" href="' + esc(c.facebook) + '" target="_blank" rel="noopener"><div class="contact-card__ico">' + icon("facebook") + "</div><div><h3>فيسبوك</h3><b>صفحتنا على فيسبوك</b></div></a>"
+          : "") +
         '<div class="contact-card reveal"><div class="contact-card__ico">' + icon("clock") + "</div><div><h3>مواعيد</h3><b>" + esc(c.hours) + "</b></div></div>" +
         '<div class="contact-card reveal"><div class="contact-card__ico">' + icon("pin") + "</div><div><h3>المكان</h3><b>" + esc(c.location) + "</b></div></div>" +
         '<a class="contact-card reveal" href="#/request"><div class="contact-card__ico">' + icon("bolt") + "</div><div><h3>طلب خدمة</h3><b>ابعت الطلب من الموقع</b></div></a>" +
@@ -668,6 +704,7 @@
       "/services": "الخدمات — " + b.nameAr,
       "/pricing": "الأسعار — " + b.nameAr,
       "/portfolio": "معرض الأعمال — " + b.nameAr,
+      "/samples": "أعمالنا — " + b.nameAr,
       "/tools": "أدوات الذكاء الاصطناعي — " + b.nameAr,
       "/academy": "الأكاديمية — " + b.nameAr,
       "/request": "اطلب خدمتك — " + b.nameAr,
