@@ -15,11 +15,11 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function waLink(text) {
-    return "https://wa.me/" + S.contact.whatsapp + (text ? "?text=" + encodeURIComponent(text) : "");
+  function mailLink(subject) {
+    return "mailto:" + S.contact.emailPublic + (subject ? "?subject=" + encodeURIComponent(subject) : "");
   }
-  function telLink() {
-    return "tel:" + S.contact.phoneE164;
+  function fbLink() {
+    return S.contact.facebook || "#/contact";
   }
   function bdiNums(str) {
     return String(str == null ? "" : str).replace(/([\u0660-\u0669\u06F0-\u06F90-9]+(?:[-\u2013][\u0660-\u0669\u06F0-\u06F90-9]+)*)/g, function (m) {
@@ -64,6 +64,7 @@
     ["#/services", "الخدمات"],
     ["#/pricing", "الأسعار"],
     ["#/portfolio", "معرض الأعمال"],
+    ["#/products", "منتجاتنا"],
     ["#/samples", "أعمالنا"],
     ["#/tools", "أدوات AI"],
     ["#/academy", "الأكاديمية"],
@@ -92,7 +93,7 @@
       '<div class="mnav" id="mnav">' +
         NAV.map(function (n) { return '<a href="' + n[0] + '">' + esc(n[1]) + "<span>←</span></a>"; }).join("") +
         '<a href="#/request">اطلب خدمتك<span>←</span></a>' +
-        '<a class="btn btn--wa btn--block" href="' + waLink("مرحبًا، عايز أعرف أكتر عن خدماتكم") + '" target="_blank" rel="noopener">واتساب</a>' +
+        '<a class="btn btn--ghost btn--block" href="' + fbLink() + '" target="_blank" rel="noopener">كلّمنا على فيسبوك</a>' +
       "</div>";
 
     var year = new Date().getFullYear();
@@ -117,9 +118,7 @@
             '<a href="#/request">اطلب خدمتك</a>' +
           "</div></div>" +
           '<div><h4>تواصل</h4><div class="ftr__links">' +
-            '<a href="' + waLink() + '" target="_blank" rel="noopener">واتساب <bdi dir="ltr">' + esc(c.phoneDisplay) + "</bdi></a>" +
-            '<a href="' + telLink() + '">اتصال مباشر</a>' +
-            (c.emailPublic ? '<a href="mailto:' + esc(c.emailPublic) + '">' + esc(c.emailPublic) + "</a>" : "") +
+            (c.emailPublic ? '<a href="' + mailLink() + '">' + esc(c.emailPublic) + "</a>" : "") +
             (c.facebook ? '<a href="' + esc(c.facebook) + '" target="_blank" rel="noopener">فيسبوك</a>' : "") +
             "<span style=\"font-size:13.5px;color:var(--muted)\">" + esc(c.location) + "</span>" +
           "</div></div>" +
@@ -147,7 +146,7 @@
       "<p>ابعت تفاصيل طلبك في دقيقة، وهتاخد رقم طلب وعرض سعر مكتوب. " + esc(S.brand.promise) + ".</p>" +
       '<div class="band__actions">' +
         '<a class="btn btn--primary" href="#/request">اطلب خدمتك</a>' +
-        '<a class="btn btn--wa" href="' + waLink("مرحبًا، عايز أطلب خدمة") + '" target="_blank" rel="noopener">' + icon("wa") + " كلمنا على واتساب</a>" +
+        '<a class="btn btn--ghost" href="' + fbLink() + '" target="_blank" rel="noopener">' + icon("facebook") + " كلّمنا على فيسبوك</a>" +
       "</div></div>";
   }
 
@@ -203,13 +202,6 @@
       '<div style="margin-top:28px">' + serviceCards() + "</div>" +
     "</div></section>" +
 
-    '<section class="section section--tight"><div class="wrap">' +
-      '<div class="reveal"><span class="eyebrow">طريقة الشغل</span><h2 class="h2">من الطلب للتسليم في ٤ خطوات</h2></div>' +
-      '<div class="steps" style="margin-top:24px">' + S.steps.map(function (s) {
-        return '<div class="step reveal"><h3>' + esc(s.title) + "</h3><p>" + esc(s.desc) + "</p></div>";
-      }).join("") + "</div>" +
-    "</div></section>" +
-
     '<section class="section"><div class="wrap">' +
       '<div class="reveal" style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between">' +
         "<div><span class=\"eyebrow\">معرض الأعمال</span><h2 class=\"h2\">شغل حقيقي، مش نماذج</h2>" +
@@ -220,6 +212,16 @@
     "</div></section>" +
 
     '<section class="section"><div class="wrap">' + samplesBlock() + "</div></section>" +
+
+    '<section class="section"><div class="wrap">' + productsBlock() + "</div></section>" +
+
+    '<section class="section section--tight"><div class="wrap">' +
+      '<div class="reveal"><span class="eyebrow">بنشتغل إزاي</span><h2 class="h2">تلات خطوات وتبدأ</h2>' +
+      '<p class="lead">من أول رسالة لحد أول نتيجة — من غير لف ودوران.</p></div>' +
+      '<div class="steps" style="margin-top:24px">' + S.steps.map(function (st) {
+        return '<div class="step reveal"><h3>' + esc(st.title) + "</h3><p>" + esc(st.desc) + "</p></div>";
+      }).join("") + "</div>" +
+    "</div></section>" +
 
     '<section class="section section--tight"><div class="wrap">' + ctaBand() + "</div></section>";
   };
@@ -247,9 +249,43 @@
       '<div class="grid grid--4 samples" style="margin-top:26px">' + S.samples.map(sampleCard).join("") + "</div>";
   }
 
+  function productsBlock() {
+    return '<div class="reveal" style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between">' +
+        "<div><span class=\"eyebrow\">منتجاتنا</span><h2 class=\"h2\">كتب منشورة على أمازون</h2>" +
+        '<p class="lead">كتب أطفال اتعملت هنا واتنشرت على أمازون. الشراء من أمازون مباشرة.</p></div>' +
+      "</div>" +
+      '<div class="grid grid--3" style="margin-top:26px">' + S.products.map(function (p) {
+        return '<article class="product reveal">' +
+          '<a class="product__cover" href="' + esc(p.url) + '" target="_blank" rel="noopener"><img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy" decoding="async"></a>' +
+          '<div class="product__body">' +
+            "<h3>" + esc(p.title) + "</h3>" +
+            '<div class="product__sub">' + esc(p.sub) + (p.seller ? " · " + esc(p.seller) : "") + "</div>" +
+            "<p>" + esc(p.desc) + "</p>" +
+            '<div class="product__foot">' +
+              '<span class="product__price"><bdi dir="ltr">' + esc(p.price) + "</bdi></span>" +
+              '<a class="btn btn--ghost btn--sm" href="' + esc(p.url) + '" target="_blank" rel="noopener">شوفه على أمازون ↗</a>' +
+            "</div>" +
+          "</div></article>";
+      }).join("") + "</div>" +
+      '<p class="muted" style="font-size:12.5px;margin-top:14px">الأسعار دي اللي ظاهرة على أمازون وقت آخر تحديث، والدفع والشراء بيحصلوا على أمازون.</p>' +
+      '<div class="seller-cta reveal">' +
+        '<div><h3>عندك منتج تعرضه؟</h3>' +
+        '<p>لو عندك منتج أو كتاب عايز الناس تشوفه هنا، ابعتلنا بياناته وصورة منه وسعره ولينك الشراء. بنراجع الطلبات واحد واحد، وبنسيب مكان كل منتج في القايمة دي.</p></div>' +
+        '<a class="btn btn--primary" href="#/request?type=seller">اعرض منتجك</a>' +
+      "</div>";
+  }
+
+  PAGES["/products"] = function () {
+    return '<section class="section"><div class="wrap">' + productsBlock() + "</div></section>" +
+      '<section class="section section--tight"><div class="wrap">' + ctaBand() + "</div></section>";
+  };
+
   function workCard(w, full) {
-    return '<a class="work reveal" href="' + (w.link ? "#/portfolio" : "#/portfolio") + '"' + (full ? "" : "") + ">" +
-      '<div class="work__img' + (w.fit === "contain" ? " work__img--contain" : "") + '"><img src="' + esc(w.image) + '" alt="' + esc(w.title) + '" loading="lazy"></div>' +
+    var href = w.link ? (S.links[w.link] || w.link) : "#/portfolio";
+    var ext = !!w.link && href.indexOf("http") === 0;
+    return '<a class="work reveal" href="' + esc(href) + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">" +
+      '<div class="work__img' + (w.fit === "contain" ? " work__img--contain" : "") + (w.video ? " work__img--reel" : "") + '"><img src="' + esc(w.image) + '" alt="' + esc(w.title) + '" loading="lazy">' +
+        (w.video ? '<span class="work__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span>' : "") + "</div>" +
       '<div class="work__body"><h3>' + esc(w.title) + "</h3>" +
       '<div class="work__sub">' + esc(w.sub) + "</div>" +
       "<p>" + esc(w.desc) + "</p>" +
@@ -278,7 +314,7 @@
       "</div>" +
     "</div></section>" +
     '<section class="section section--tight"><div class="wrap">' +
-      '<div class="reveal"><span class="eyebrow">إزاي بنشتغل</span><h2 class="h2">أربع خطوات بس</h2></div>' +
+      '<div class="reveal"><span class="eyebrow">بنشتغل إزاي</span><h2 class="h2">تلات خطوات بس</h2></div>' +
       '<div class="steps" style="margin-top:24px">' + S.steps.map(function (s) {
         return '<div class="step reveal"><h3>' + esc(s.title) + "</h3><p>" + esc(s.desc) + "</p></div>";
       }).join("") + "</div>" +
@@ -310,7 +346,7 @@
           "</ol></div>" +
           '<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px">' +
             '<a class="btn btn--primary" href="#/request?service=' + s.id + '">اطلب الخدمة دي</a>' +
-            '<a class="btn btn--wa" href="' + waLink("مرحبًا، عايز أستفسر عن خدمة: " + s.title) + '" target="_blank" rel="noopener">' + icon("wa") + " اسأل على واتساب</a>" +
+            '<a class="btn btn--ghost" href="' + mailLink("استفسار عن خدمة: " + s.title) + '">' + icon("mail") + " اسأل على الإيميل</a>" +
           "</div>" +
         "</div>" +
         '<div class="grid" style="gap:12px;align-content:start">' +
@@ -406,11 +442,11 @@
   PAGES["/contact"] = function () {
     var c = S.contact;
     return '<section class="section"><div class="wrap">' +
-      '<div class="reveal"><span class="eyebrow">تواصل</span><h1 class="h2">كلمنا على واتساب</h1>' +
+      '<div class="reveal"><span class="eyebrow">تواصل</span><h1 class="h2">كلّمنا</h1>' +
       '<p class="lead">أسرع طريقة للرد. ولو عندك طلب كامل، ابعت من صفحة «اطلب خدمتك» وهتاخد رقم طلب في نفس اللحظة.</p></div>' +
       '<div class="grid grid--2" style="margin-top:30px">' +
-        '<a class="contact-card reveal" href="' + waLink("مرحبًا، عايز أستفسر عن خدمة") + '" target="_blank" rel="noopener"><div class="contact-card__ico">' + icon("wa") + '</div><div><h3>واتساب</h3><b dir="ltr">' + esc(c.phoneDisplay) + '</b></div></a>' +
-        '<a class="contact-card reveal" href="' + telLink() + '"><div class="contact-card__ico">' + icon("phone") + '</div><div><h3>اتصال</h3><b dir="ltr">' + esc(c.phoneDisplay) + '</b></div></a>' +
+        '<a class="contact-card reveal" href="' + mailLink("استفسار عن خدمة") + '"><div class="contact-card__ico">' + icon("mail") + '</div><div><h3>إيميل</h3><b dir="ltr">' + esc(c.emailPublic) + '</b></div></a>' +
+        '<a class="contact-card reveal" href="' + fbLink() + '" target="_blank" rel="noopener"><div class="contact-card__ico">' + icon("facebook") + '</div><div><h3>فيسبوك</h3><b>ابعتلنا رسالة على الصفحة</b></div></a>' +
         (c.emailPublic
           ? '<a class="contact-card reveal" href="mailto:' + esc(c.emailPublic) + '"><div class="contact-card__ico">' + icon("mail") + "</div><div><h3>إيميل</h3><b>" + esc(c.emailPublic) + "</b></div></a>"
           : '<div class="contact-card reveal"><div class="contact-card__ico">' + icon("mail") + '</div><div><h3>إيميل</h3><b style="font-size:14px;color:var(--muted)">قريبًا — كلمنا على واتساب في الوقت الحالي</b></div></div>') +
@@ -428,10 +464,12 @@
   var selectedFiles = [];
 
   PAGES["/request"] = function (query) {
-    var pre = (query && query.service) || "";
+    var seller = !!(query && query.type === "seller");
+    var pre = (query && query.service) || (seller ? "other" : "");
     return '<section class="section"><div class="wrap">' +
       '<div class="reveal" style="margin-bottom:26px"><span class="eyebrow">اطلب خدمتك</span><h1 class="h2">ابعت طلبك، وهتاخد رقم طلب في نفس اللحظة</h1>' +
-      '<p class="lead">اكتب تفاصيل طلبك هنا، وهيظهرلك رقم طلب على طول. بعدها ابعت الملفات على واتساب واكتب الرقم في أول الرسالة، وعرض السعر بيوصلك على واتساب.</p></div>' +
+      (seller ? '<div class="seller-note">ده طلب عرض منتج للبيع. اكتب اسم المنتج، وصفه في سطر، السعر، ولينك الشراء لو موجود — وهيوصلك على الإيميل بنفس الرقم.</div>' : '') +
+      '<p class="lead">اكتب تفاصيل طلبك هنا، وهيظهرلك رقم طلب على طول. بعدها ابعت الملفات على الإيميل واكتب الرقم في الموضوع، وعرض السعر بيوصلك على الإيميل أو فيسبوك.</p></div>' +
       '<div class="form-wrap">' +
         '<div class="form" id="formBox">' +
           '<form id="reqForm" method="post" enctype="multipart/form-data" action="' + esc(S.form.endpoint) + '" novalidate>' +
@@ -460,14 +498,15 @@
             '<div class="field"><label for="f-details">تفاصيل الطلب <span class="req">*</span></label>' +
               '<textarea class="textarea" id="f-details" name="details" placeholder="اكتب: المشروع/المنتج، الجمهور، واللي محتاجه بالظبط. كل تفصيلة بتساعدنا نجيب السعر صح من أول مرة." required></textarea></div>' +
             '<div class="field"><label>ملفات المشروع <span class="hint">(اختياري)</span></label>' +
-              '<div class="upload-note"><p>ابعت الطلب الأول وخد رقمك، وبعدها ابعت الملفات على واتساب واكتب رقم الطلب في أول الرسالة — كده الملفات بتوصلنا كاملة ومن غير حد أقصى للحجم.</p>' +
-              '<a class="btn btn--wa" href="' + waLink("مرحبًا، عندي ملفات لطلب رقم ") + '" target="_blank" rel="noopener">' + icon("wa") + ' ابعت الملفات على واتساب</a></div></div>' +
+              '<div class="upload-note"><p>ابعت الطلب الأول وخد رقمك، وبعدها ابعت الملفات على الإيميل <bdi dir="ltr">' + esc(S.contact.emailPublic) + '</bdi> واكتب رقم الطلب في موضوع الرسالة — كده الملفات بتوصلنا كاملة ومن غير حد أقصى للحجم.</p>' +
+              '<a class="btn btn--ghost" href="' + mailLink("ملفات طلب — اكتب رقم الطلب هنا") + '">' + icon("mail") + ' ابعت الملفات على الإيميل</a></div></div>' +
             '<input type="hidden" name="_subject" id="f-subject" value="طلب جديد">' +
             '<input type="hidden" name="_next" id="f-next" value="">' +
             '<input type="hidden" name="_template" value="table">' +
             '<input type="hidden" name="_captcha" value="false">' +
             '<input type="hidden" name="request_number" id="f-reqno" value="">' +
             '<input type="hidden" name="service" id="f-service-title" value="">' +
+            (seller ? '<input type="hidden" name="request_type" value="عرض منتج — بائع">' : "") +
             '<input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">' +
             '<div class="err" id="formErr"></div>' +
             '<button class="btn btn--primary btn--block" type="submit" id="submitBtn">ابعت الطلب</button>' +
@@ -479,7 +518,7 @@
         "</div>" +
         '<div class="grid" style="gap:12px;align-content:start">' +
           '<div class="aside-card"><h3>إيه اللي بيحصل بعد كده</h3><ol>' +
-            "<li><b>١. رقم طلب فوري</b>بيظهر على الشاشة، وتقدر تحتفظ بيه وتتابع بيه. وابعت الملفات بعدها على واتساب بنفس الرقم.</li>" +
+            "<li><b>١. رقم طلب فوري</b>بيظهر على الشاشة، وتقدر تحتفظ بيه وتتابع بيه. وابعت الملفات بعدها على الإيميل بنفس الرقم.</li>" +
             "<li><b>٢. مراجعة</b>بنقرا طلبك وملفاتك، ولو فيه حاجة ناقصة بنسأل.</li>" +
             "<li><b>٣. عرض سعر</b>مكتوب: الشغل بالتفصيل، المدة، والسعر النهائي.</li>" +
             "<li><b>٤. الموافقة والبدء</b>مفيش شغل قبل ما توافق على العرض.</li>" +
@@ -569,7 +608,9 @@
       var svcTitle = service === "other" ? "طلب عام / مش متأكد" : (serviceById(service) || {}).title;
       var reqNo = makeRequestNumber();
 
-      document.getElementById("f-subject").value = "طلب جديد " + reqNo + " — " + svcTitle;
+      document.getElementById("f-subject").value = seller
+        ? "طلب عرض منتج (بائع) " + reqNo
+        : "طلب جديد " + reqNo + " — " + svcTitle;
       document.getElementById("f-reqno").value = reqNo;
       document.getElementById("f-service-title").value = svcTitle;
       var base = location.href.split("#")[0].split("?")[0].replace(/[^/]*$/, "");
@@ -635,7 +676,7 @@
         var rec = (data.requests || {})[no.toUpperCase()] || (data.requests || {})[no];
         if (!rec) {
           out.innerHTML = '<div class="status">مفيش تحديث مسجل بالرقم ده لحد الآن. لو لسه بعت الطلب، ممكن يكون تحت المراجعة — كلمنا على واتساب واكتب الرقم.<br><a class="btn btn--ghost" style="margin-top:12px" href="' +
-            waLink("متابعة طلب رقم " + no) + '" target="_blank" rel="noopener">متابعة على واتساب</a></div>';
+            mailLink("متابعة طلب رقم " + no) + '">متابعة على الإيميل</a></div>';
           return;
         }
         var label = STATUS_LABELS[rec.status] || rec.status;
@@ -696,6 +737,18 @@
     setTitle(r.key);
   }
 
+  var DESCRIPTIONS = {
+    "/": "شركة ذكاء اصطناعي مصرية للمشروعات الصغيرة: إعلانات وصور، ريلز وفيديو، محتوى، هويات، مواقع ومتاجر، وأتمتة. اطلب من الموقع واخد رقم طلب وعرض سعر مكتوب.",
+    "/services": "ثمانية خدمات ذكاء اصطناعي للمشروعات الصغيرة في مصر، بأسعار بداية واضحة وتسليم محدد.",
+    "/pricing": "أسعار البداية لخدمات ذكاء مصر بالجنيه المصري: تصميم، فيديو، محتوى، هوية، مواقع، أتمتة، حلول AI، وتدريب.",
+    "/products": "كتب أطفال منشورة على أمازون: كراسة الحروف العربية، Animals with Zahra، وZahra and Friends — بأسعار أمازون.",
+    "/portfolio": "شغل حقيقي: مكتبة زهرة للأطفال، سلسلة زهرة وبينو على يوتيوب، كتب تلوين جاهزة للنشر، وريل مخبز النور.",
+    "/tools": "أدوات ذكاء اصطناعي مجانية بنستخدمها فعلاً، ومكتبة برومبتات عربية جاهزة للنسخ.",
+    "/academy": "تدريب عملي على أدوات الذكاء الاصطناعي للأفراد والفرق، على مشروعك أنت.",
+    "/request": "اطلب خدمتك في دقيقة: اختار الخدمة، اكتب تفاصيلك، وخد رقم طلب على طول وعرض سعر مكتوب.",
+    "/contact": "تواصل مع ذكاء مصر على الإيميل أو فيسبوك، أو ابعت طلبك من الموقع.",
+    "/about": "مين ذكاء مصر وإزاي بنشتغل: فريق صغير، أدوات حديثة، وسعر واضح قبل أي شغل."
+  };
   function setTitle(key) {
     var b = S.brand;
     var map = {
@@ -704,6 +757,7 @@
       "/services": "الخدمات — " + b.nameAr,
       "/pricing": "الأسعار — " + b.nameAr,
       "/portfolio": "معرض الأعمال — " + b.nameAr,
+      "/products": "منتجاتنا — " + b.nameAr,
       "/samples": "أعمالنا — " + b.nameAr,
       "/tools": "أدوات الذكاء الاصطناعي — " + b.nameAr,
       "/academy": "الأكاديمية — " + b.nameAr,
@@ -711,6 +765,10 @@
       "/contact": "تواصل معنا — " + b.nameAr
     };
     document.title = map[key] || b.nameAr + " — " + b.tagline;
+    var d = document.querySelector('meta[name="description"]');
+    if (d && DESCRIPTIONS[key]) d.setAttribute("content", DESCRIPTIONS[key]);
+    var ogt = document.querySelector('meta[property="og:title"]');
+    if (ogt) ogt.setAttribute("content", document.title);
   }
 
   var io = null;
