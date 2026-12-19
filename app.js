@@ -363,7 +363,7 @@
       '<p class="lead">اكتب تفاصيلك وارفع أي ملفات تساعدنا نفهم طلبك. بنراجع الطلب ونبعتلك عرض سعر مكتوب على واتساب.</p></div>' +
       '<div class="form-wrap">' +
         '<div class="form" id="formBox">' +
-          '<form id="reqForm" novalidate>' +
+          '<form id="reqForm" method="post" enctype="multipart/form-data" action="' + esc(S.form.endpoint) + '" novalidate>' +
             '<div class="field"><label for="f-service">الخدمة <span class="req">*</span></label>' +
               '<select class="select" id="f-service" name="service" required>' +
                 '<option value="">اختار الخدمة</option>' +
@@ -390,6 +390,11 @@
             '<div class="field"><label>ملفات <span class="hint">(صور، لوجو، PDF — لحد ' + S.form.maxFileMB + " ميجا)</span></label>" +
               '<label class="drop" id="drop"><input type="file" id="f-files" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.zip,.txt,.ai,.psd"><b>اختار ملفات أو اسحبها هنا</b><span>لحد ' + S.form.maxFiles + " ملفات · " + S.form.maxFileMB + " ميجا إجمالي</span></label>" +
               '<div class="files" id="fileList"></div></div>' +
+            '<input type="hidden" name="_subject" id="f-subject" value="طلب جديد">' +
+            '<input type="hidden" name="_next" id="f-next" value="">' +
+            '<input type="hidden" name="_template" value="table">' +
+            '<input type="hidden" name="_captcha" value="false">' +
+            '<input type="hidden" name="request_number" id="f-reqno" value="">' +
             '<input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">' +
             '<div class="err" id="formErr"></div>' +
             '<button class="btn btn--primary btn--block" type="submit" id="submitBtn">ابعت الطلب</button>' +
@@ -489,7 +494,6 @@
     }
 
     form.addEventListener("submit", function (e) {
-      e.preventDefault();
       clearErr();
       var service = document.getElementById("f-service").value;
       var name = document.getElementById("f-name").value.trim();
@@ -499,76 +503,27 @@
       var budget = document.getElementById("f-budget").value;
       var deadline = document.getElementById("f-deadline").value;
 
-      if (!service) return showErr("اختار الخدمة الأول.");
-      if (name.length < 2) return showErr("اكتب اسمك.");
-      if (!/^[0-9+\s()-]{8,20}$/.test(phone)) return showErr("رقم الواتساب مش صحيح. اكتبه بالشكل ده: 01xxxxxxxxx");
-      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showErr("الإيميل مش صحيح.");
-      if (details.length < 15) return showErr("اكتب تفاصيل أوضح (١٥ حرف على الأقل) عشان نقدر نسعّر صح.");
-      if (totalSize(selectedFiles) / 1048576 > S.form.maxFileMB) return showErr("حجم الملفات أكبر من الحد المسموح. شيل ملف كبير وابعته على واتساب.");
+      if (!service) { e.preventDefault(); return showErr("اختار الخدمة الأول."); }
+      if (name.length < 2) { e.preventDefault(); return showErr("اكتب اسمك."); }
+      if (!/^[0-9+\s()-]{8,20}$/.test(phone)) { e.preventDefault(); return showErr("رقم الواتساب مش صحيح. اكتبه بالشكل ده: 01xxxxxxxxx"); }
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { e.preventDefault(); return showErr("الإيميل مش صحيح."); }
+      if (details.length < 15) { e.preventDefault(); return showErr("اكتب تفاصيل أوضح (١٥ حرف على الأقل) عشان نقدر نسعّر صح."); }
+      if (totalSize(selectedFiles) / 1048576 > S.form.maxFileMB) { e.preventDefault(); return showErr("حجم الملفات أكبر من الحد المسموح. شيل ملف كبير وابعته على واتساب."); }
 
       var svcTitle = service === "other" ? "طلب عام / مش متأكد" : (serviceById(service) || {}).title;
       var reqNo = makeRequestNumber();
+
+      document.getElementById("f-subject").value = "طلب جديد " + reqNo + " — " + svcTitle;
+      document.getElementById("f-reqno").value = reqNo;
+      var base = location.href.split("#")[0].split("?")[0].replace(/[^/]*$/, "");
+      document.getElementById("f-next").value = base + "thanks.html?n=" + encodeURIComponent(reqNo);
+      try { localStorage.setItem("lastRequest", reqNo); } catch (err) {}
+
       var btn = document.getElementById("submitBtn");
       btn.disabled = true;
       btn.innerHTML = '<span class="spin"></span> بنبعت...';
-
-      var fd = new FormData();
-      fd.append("request_number", reqNo);
-      fd.append("service", svcTitle);
-      fd.append("name", name);
-      fd.append("phone", phone);
-      fd.append("email", email || "—");
-      fd.append("budget", budget || "—");
-      fd.append("deadline", deadline || "—");
-      fd.append("details", details);
-      fd.append("_subject", "طلب جديد " + reqNo + " — " + svcTitle);
-      fd.append("_template", "table");
-      fd.append("_captcha", "false");
-      fd.append("_replyto", email || "");
-      for (var i = 0; i < selectedFiles.length; i++) fd.append("attachment", selectedFiles[i]);
-
-      fetch(S.form.endpoint, { method: "POST", body: fd, headers: { Accept: "application/json" } })
-        .then(function (r) { return r.json().catch(function () { return { success: "false" }; }); })
-        .then(function (res) {
-          if (String(res.success) === "true") {
-            try { localStorage.setItem("lastRequest", reqNo); } catch (err) {}
-            showDone(reqNo, svcTitle, name, phone, details);
-          } else {
-            fail(reqNo, svcTitle, name, phone, details, res.message);
-          }
-        })
-        .catch(function () { fail(reqNo, svcTitle, name, phone, details); });
+      // native POST: the browser leaves the page for FormSubmit and lands on thanks.html
     });
-
-    function fail(reqNo, svcTitle, name, phone, details, msg) {
-      var btn = document.getElementById("submitBtn");
-      btn.disabled = false;
-      btn.textContent = "ابعت الطلب";
-      var text = "طلب " + reqNo + "\nالخدمة: " + svcTitle + "\nالاسم: " + name + "\nواتساب: " + phone + "\n\n" + details;
-      showErr("الطلب ماقدرش يوصل من الفورم دلوقتي. رقم طلبك جاهز — ابعته على واتساب بضغطة واحدة وهيوصلنا: " + (msg || ""));
-      var e = document.getElementById("formErr");
-      e.innerHTML += '<div style="margin-top:10px"><a class="btn btn--wa" href="' + waLink(text) + '" target="_blank" rel="noopener">ابعت الطلب على واتساب</a></div>';
-    }
-
-    function showDone(reqNo, svcTitle, name, phone, details) {
-      var text = "طلب " + reqNo + "\nالخدمة: " + svcTitle + "\nالاسم: " + name;
-      document.getElementById("formBox").innerHTML =
-        '<div class="done">' +
-          '<div class="done__ico"><svg viewBox="0 0 24 24">' + ICONS.check + "</svg></div>" +
-          "<h2>وصلنا طلبك</h2>" +
-          "<p>احتفظ برقم الطلب ده، وهو اللي هتتابع بيه.</p>" +
-          '<div class="reqno"><span style="color:var(--muted);font-size:13px">رقم الطلب</span><b id="reqNo">' + esc(reqNo) + '</b><button class="copy" id="copyNo">نسخ</button></div>' +
-          "<p>هنراجع الطلب ونبعتلك عرض سعر مكتوب على واتساب.</p>" +
-          '<div class="done__actions">' +
-            '<a class="btn btn--wa" href="' + waLink(text) + '" target="_blank" rel="noopener">' + icon("wa") + " تابع على واتساب</a>" +
-            '<a class="btn btn--ghost" href="#/">الرئيسية</a>' +
-          "</div>" +
-        "</div>";
-      var c = document.getElementById("copyNo");
-      c.addEventListener("click", function () {
-        copyText(reqNo, c);
-      });
-    }
 
     var tb = document.getElementById("trackBtn");
     if (tb) {
