@@ -29,7 +29,7 @@ window.SITE = {
   /* ---------- ٣) الفورم (الطلبات بتوصل على إيميلك) ---------- */
   form: {
     // ده رابط الخدمة المجانية اللي بتبعت الطلبات على إيميلك. متغيّرش فيه غير لو غيّرت الإيميل.
-    endpoint: "https://formsubmit.co/09d890f939c4932d62b360c8c5e90bb4",
+    endpoint: "https://formsubmit.co/zakamasr@outlook.com",
     requestPrefix: "ZM",                 // ← بادئة رقم الطلب (يتغيّر مع اسم الشركة)
     maxFileMB: 10,                       // أقصى حجم للمرفقات (الخدمة المجانية بتسمح بـ ١٠ ميجا)
     maxFiles: 5
