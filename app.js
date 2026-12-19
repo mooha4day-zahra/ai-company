@@ -726,7 +726,12 @@
   /* ---------- router ---------- */
   function parseHash() {
     var seed = "";
-    try { seed = new URLSearchParams(location.search).get("r") || ""; } catch (e) {}
+    var qs = {};
+    try {
+      var sp = new URLSearchParams(location.search);
+      seed = sp.get("r") || "";
+      sp.forEach(function (v, k) { if (k !== "r") qs[k] = v; });
+    } catch (e) {}
     var h = seed ? seed : (location.hash.replace(/^#/, "") || "/");
     var qi = h.indexOf("?");
     var path = qi >= 0 ? h.slice(0, qi) : h;
@@ -737,6 +742,7 @@
         query[decodeURIComponent(p[0])] = decodeURIComponent(p[1] || "");
       });
     }
+    Object.keys(qs).forEach(function (k) { if (!(k in query)) query[k] = qs[k]; });
     if (path === "" || path === "/") return { path: "/", key: "/", query: query };
     return { path: path, key: path, query: query };
   }
