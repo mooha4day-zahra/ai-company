@@ -249,6 +249,20 @@
       '<div class="grid grid--4 samples" style="margin-top:26px">' + S.samples.map(sampleCard).join("") + "</div>";
   }
 
+  function codedLink(p) {
+    var base = p.contact || p.amazon || "#";
+    var msg = "عايز أطلب: " + p.title + " — من موقع ذكاء مصر (كود " + (p.sellerCode || "") + ")";
+    if (/wa\.me|whatsapp\.com|api\.whatsapp/.test(base)) {
+      return base + (base.indexOf("?") >= 0 ? "&" : "?") + "text=" + encodeURIComponent(msg);
+    }
+    return base;
+  }
+  function sellerCodeLine(p) {
+    if (!p.sellerCode) return "";
+    return '<div class="product__code">كود البائع: <bdi dir="ltr">' + esc(p.sellerCode) + '</bdi>' +
+      (/wa\.me|whatsapp/.test(p.contact || "") ? "" : " · اكتب الكود في أول رسالتك للبائع") + "</div>";
+  }
+
   function productsBlock() {
     return '<div class="reveal" style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between">' +
         "<div><span class=\"eyebrow\">منتجاتنا</span><h2 class=\"h2\">كتب منشورة على أمازون</h2>" +
@@ -256,24 +270,44 @@
       "</div>" +
       '<div class="grid grid--3" style="margin-top:26px">' + S.products.map(function (p) {
         return '<article class="product reveal">' +
-          '<a class="product__cover" href="' + esc(p.url) + '" target="_blank" rel="noopener"><img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy" decoding="async"></a>' +
+          '<a class="product__cover" href="' + esc(p.contact || p.amazon || "#") + '" target="_blank" rel="noopener"><img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy" decoding="async"></a>' +
           '<div class="product__body">' +
             "<h3>" + esc(p.title) + "</h3>" +
             '<div class="product__sub">' + esc(p.sub) + (p.seller ? " · " + esc(p.seller) : "") + "</div>" +
             "<p>" + esc(p.desc) + "</p>" +
             '<div class="product__foot">' +
               '<span class="product__price"><bdi dir="ltr">' + esc(p.price) + "</bdi></span>" +
-              '<a class="btn btn--ghost btn--sm" href="' + esc(p.url) + '" target="_blank" rel="noopener">شوفه على أمازون ↗</a>' +
+              '<a class="btn btn--primary btn--sm" href="' + esc(codedLink(p)) + '" target="_blank" rel="noopener">كلم البائع</a>' +
             "</div>" +
+            sellerCodeLine(p) +
+            (p.amazon ? '<a class="product__amazon" href="' + esc(p.amazon) + '" target="_blank" rel="noopener">شوفه على أمازون ↗</a>' : "") +
           "</div></article>";
       }).join("") + "</div>" +
-      '<p class="muted" style="font-size:12.5px;margin-top:14px">الأسعار دي اللي ظاهرة على أمازون وقت آخر تحديث، والدفع والشراء بيحصلوا على أمازون.</p>' +
+      '<p class="muted" style="font-size:12.5px;margin-top:14px">إحنا بنعرض المنتج بس: السعر زي ما البائع حاطه، والبيع والدفع بينك وبين البائع مباشرة. مفيش عمولة ومفيش دفع على الموقع.</p>' +
       '<div class="seller-cta reveal">' +
         '<div><h3>عندك منتج تعرضه؟</h3>' +
-        '<p>لو عندك منتج أو كتاب عايز الناس تشوفه هنا، ابعتلنا بياناته وصورة منه وسعره ولينك الشراء. بنراجع الطلبات واحد واحد، وبنسيب مكان كل منتج في القايمة دي.</p></div>' +
-        '<a class="btn btn--primary" href="#/request?type=seller">اعرض منتجك</a>' +
+        '<p>إحنا بنعرض المنتج بس، والبيع بينك وبين العميل مباشرة: العميل بيدوس «كلم البائع» ويكلمك أنت، وأنت اللي بتتفق وتستلم. ابعتلنا صورة المنتج، وصفه في سطر، السعر، وطريقة التواصل معاك.</p></div>' +
+        '<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn--primary" href="#/request?type=seller">اعرض منتجك</a><a class="btn btn--ghost" href="#/sellers">للبائعين</a></div>' +
       "</div>";
   }
+
+  PAGES["/sellers"] = function () {
+    return '<section class="section"><div class="wrap" style="max-width:820px">' +
+      '<div class="reveal"><span class="eyebrow">للبائعين</span><h1 class="h2">اعرض منتجك هنا</h1>' +
+      '<p class="lead">الموقع بيعرض المنتجات بس. البيع والدفع بينك وبين العميل مباشرة — إحنا مش بنستلم فلوس ومش مسؤولين عن الشحن أو الاتفاق.</p></div>' +
+      '<div class="grid" style="gap:12px;margin-top:26px">' +
+        '<div class="value reveal"><h3>١. تبعتلنا المنتج</h3><p>صورة، اسم، وصف في سطر، السعر، وطريقة التواصل معاك (واتساب أو صفحتك).</p></div>' +
+        '<div class="value reveal"><h3>٢. بننشره بكود</h3><p>كل بائع بياخد كود قصير، وبيتكتب على منتجاته وعلى زرار «كلم البائع».</p></div>' +
+        '<div class="value reveal"><h3>٣. العميل بيكلمك أنت</h3><p>العميل بيدوس «كلم البائع» والرسالة بتيجيك وفيها الكود واسم المنتج — تتفقوا وتستلموا بينكم.</p></div>' +
+        '<div class="value reveal"><h3>٤. عمولة ١٠٪ شهريًا</h3><p>بنحسب ١٠٪ على الطلبات اللي وصلتك بكود الموقع، وبنبعتلك الحساب آخر كل شهر.</p></div>' +
+      "</div>" +
+      '<div class="band reveal" style="margin-top:26px">' +
+        "<h2>جاهز تعرض منتجك؟</h2><p>ابعتلنا بيانات المنتج وأول كود هيطلعلك على طول.</p>" +
+        '<div class="band__actions"><a class="btn btn--primary" href="#/request?type=seller">ابعت بيانات منتجك</a></div>' +
+      "</div>" +
+      '<p class="muted" style="font-size:12.5px;margin-top:18px">العمولة ١٠٪ على الطلبات اللي جت بكود الموقع، بتتحسب شهريًا. مفيش رسوم على النشر ولا على التسجيل.</p>' +
+    "</div></section>";
+  };
 
   PAGES["/products"] = function () {
     return '<section class="section"><div class="wrap">' + productsBlock() + "</div></section>" +
@@ -741,6 +775,7 @@
     "/": "شركة ذكاء اصطناعي مصرية للمشروعات الصغيرة: إعلانات وصور، ريلز وفيديو، محتوى، هويات، مواقع ومتاجر، وأتمتة. اطلب من الموقع واخد رقم طلب وعرض سعر مكتوب.",
     "/services": "ثمانية خدمات ذكاء اصطناعي للمشروعات الصغيرة في مصر، بأسعار بداية واضحة وتسليم محدد.",
     "/pricing": "أسعار البداية لخدمات ذكاء مصر بالجنيه المصري: تصميم، فيديو، محتوى، هوية، مواقع، أتمتة، حلول AI، وتدريب.",
+    "/sellers": "اعرض منتجك على ذكاء مصر: إحنا بنعرض بس، والبيع بينك وبين العميل، وعمولة ١٠٪ على الطلبات اللي جاية بكود الموقع.",
     "/products": "كتب أطفال منشورة على أمازون: كراسة الحروف العربية، Animals with Zahra، وZahra and Friends — بأسعار أمازون.",
     "/portfolio": "شغل حقيقي: مكتبة زهرة للأطفال، سلسلة زهرة وبينو على يوتيوب، كتب تلوين جاهزة للنشر، وريل مخبز النور.",
     "/tools": "أدوات ذكاء اصطناعي مجانية بنستخدمها فعلاً، ومكتبة برومبتات عربية جاهزة للنسخ.",
@@ -758,6 +793,7 @@
       "/pricing": "الأسعار — " + b.nameAr,
       "/portfolio": "معرض الأعمال — " + b.nameAr,
       "/products": "منتجاتنا — " + b.nameAr,
+      "/sellers": "للبائعين — " + b.nameAr,
       "/samples": "أعمالنا — " + b.nameAr,
       "/tools": "أدوات الذكاء الاصطناعي — " + b.nameAr,
       "/academy": "الأكاديمية — " + b.nameAr,
