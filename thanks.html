@@ -32,16 +32,17 @@
     <h2>وصلنا طلبك</h2>
     <p>احتفظ برقم الطلب ده، وهو اللي هتتابع بيه.</p>
     <div class="reqno"><span style="color:var(--muted);font-size:13px">رقم الطلب</span><b id="reqNo">—</b><button class="copy" id="copyNo">نسخ</button></div>
-    <p>هنراجع الطلب ونبعتلك عرض سعر مكتوب على واتساب.</p>
+    <p>هنراجع الطلب ونبعتلك عرض سعر مكتوب على الإيميل أو فيسبوك.</p>
     <div class="done__actions">
-      <a class="btn btn--wa" id="waBtn" href="#">متابعة على واتساب</a>
+      <a class="btn btn--primary" id="mailBtn" href="#">ابعت الملفات على الإيميل</a>
+      <a class="btn btn--ghost" id="fbBtn" href="#" target="_blank" rel="noopener">كلّمنا على فيسبوك</a>
       <a class="btn btn--ghost" href="index.html#/request">متابعة حالة الطلب</a>
       <a class="btn btn--ghost" href="index.html">الرئيسية</a>
     </div>
   </div>
 
   <p style="text-align:center;font-size:12.5px;color:var(--muted);margin-top:24px">
-    لو حصلت مشكلة في الطلب، كلمنا على واتساب على الرقم <span id="phone" dir="ltr" style="white-space:nowrap;unicode-bidi:isolate;display:inline-block"></span>.
+    لو حصلت مشكلة في الطلب، ابعتلنا على <bdi dir="ltr" id="mailAddr"></bdi> واكتب رقم الطلب في الموضوع.
   </p>
 </div>
 
@@ -54,9 +55,10 @@
   if (!no) { try { no = localStorage.getItem("lastRequest") || ""; } catch(e){} }
   if (!no) no = "—";
   document.getElementById("reqNo").textContent = no;
-  document.getElementById("phone").textContent = S.contact.phoneDisplay;
-  document.getElementById("waBtn").href = "https://wa.me/" + S.contact.whatsapp +
-    "?text=" + encodeURIComponent("متابعة طلب رقم " + no);
+  document.getElementById("mailAddr").textContent = S.contact.emailPublic;
+  document.getElementById("mailBtn").href = "mailto:" + S.contact.emailPublic +
+    "?subject=" + encodeURIComponent("ملفات طلب " + no);
+  document.getElementById("fbBtn").href = S.contact.facebook || "https://www.facebook.com/";
   Array.prototype.forEach.call(document.querySelectorAll("[data-brand-name]"), function(e){ e.textContent = S.brand.nameAr; });
   Array.prototype.forEach.call(document.querySelectorAll("[data-brand-en]"), function(e){ e.textContent = S.brand.nameEn; });
   document.title = "تم استلام طلبك — " + S.brand.nameAr;
