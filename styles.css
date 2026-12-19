@@ -160,7 +160,7 @@ body.nav-open .mnav{display:block}
 .art-card__badge{margin-inline-start:auto;font-size:10.5px;padding:4px 9px;border-radius:999px;background:rgba(56,225,160,.14);color:var(--ok);white-space:nowrap}
 
 /* ---------- stats ---------- */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:34px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:34px;max-width:420px}
 .stat{padding:16px 14px;border-radius:var(--radius-sm);background:rgba(255,255,255,.035);border:1px solid var(--line);text-align:center}
 .stat b{display:block;font-size:clamp(18px,4vw,24px);font-weight:600;background:linear-gradient(120deg,#fff,#B9C6EA);-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat span{font-size:11.5px;color:var(--muted);line-height:1.5;display:block;margin-top:2px}
@@ -307,6 +307,9 @@ a.card{display:block}
 .file{display:flex;align-items:center;gap:10px;font-size:12.5px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
 .file__n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
 .file__x{background:none;border:0;color:var(--muted);font-size:16px;line-height:1;padding:0 2px}
+bdi{unicode-bidi:isolate}
+.upload-note{padding:16px;border-radius:14px;background:rgba(110,91,255,.08);border:1px solid rgba(110,91,255,.28)}
+.upload-note p{font-size:13.2px;color:#C9D4EC;margin-bottom:12px;line-height:1.75}
 .hp{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;opacity:0;pointer-events:none}
 .err{color:#FF8A8A;font-size:12.5px;margin-top:8px;display:none}
 .err.show{display:block}
