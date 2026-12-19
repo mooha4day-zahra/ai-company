@@ -21,6 +21,15 @@
   function telLink() {
     return "tel:" + S.contact.phoneE164;
   }
+  function bdiNums(str) {
+    return String(str == null ? "" : str).replace(/([\u0660-\u0669\u06F0-\u06F9 0-9]+(?:[-\u2013][\u0660-\u0669\u06F0-\u06F9 0-9]+)*)/g, function (m) {
+      return '<bdi dir="ltr">' + m + "</bdi>";
+    });
+  }
+  function priceLine(s) {
+    if (!s || !s.price) return "";
+    return 'يبدأ من <b>' + bdiNums(s.price.from) + "</b>";
+  }
   function serviceById(id) {
     for (var i = 0; i < S.services.length; i++) if (S.services[i].id === id) return S.services[i];
     return null;
@@ -52,6 +61,7 @@
     ["#/", "الرئيسية"],
     ["#/about", "من نحن"],
     ["#/services", "الخدمات"],
+    ["#/pricing", "الأسعار"],
     ["#/portfolio", "معرض الأعمال"],
     ["#/tools", "أدوات AI"],
     ["#/academy", "الأكاديمية"],
@@ -100,7 +110,7 @@
             }).join("") +
           "</div></div>" +
           '<div><h4>الشركة</h4><div class="ftr__links">' +
-            '<a href="#/about">من نحن</a><a href="#/portfolio">معرض الأعمال</a>' +
+            '<a href="#/about">من نحن</a><a href="#/pricing">الأسعار</a><a href="#/portfolio">معرض الأعمال</a>' +
             '<a href="#/academy">الأكاديمية</a><a href="#/tools">أدوات AI</a>' +
             '<a href="#/request">اطلب خدمتك</a>' +
           "</div></div>" +
@@ -276,13 +286,39 @@
           "</div>" +
         "</div>" +
         '<div class="grid" style="gap:12px;align-content:start">' +
-          '<div class="value"><h3>السعر</h3><p>بيتحدد في عرض سعر مكتوب بعد ما نشوف تفاصيل طلبك.</p></div>' +
+          '<div class="value"><h3>السعر</h3><p class="price-strong">' + (s.price ? bdiNums(s.price.from) : "بيتحدد في عرض السعر") + "</p>" +
+            (s.price && s.price.note ? '<p style="font-size:12.5px;color:var(--muted);margin-top:4px">' + esc(s.price.note) + "</p>" : "") +
+            (s.price && s.price.packages.length ? '<p style="font-size:13px;color:#C9D4EC;margin-top:10px">' + s.price.packages.map(bdiNums).join("<br>") + "</p>" : "") +
+          "</div>" +
+          '<div class="value"><h3>مش شامل</h3><p>' + (s.price ? esc(s.price.notIncluded) : "—") + "</p></div>" +
           '<div class="value"><h3>المدة</h3><p>بتتكتب في نفس العرض، وبتتفق عليها قبل البدء.</p></div>' +
           '<div class="value"><h3>الملفات</h3><p>بتستلمها بصيغتها النهائية + الملفات المفتوحة.</p></div>' +
           '<div class="value"><h3>التعديلات</h3><p>عددها وطريقتها بيتفقوا في عرض السعر.</p></div>' +
         "</div>" +
       "</div>" +
     "</div></section>";
+  };
+
+  PAGES["/pricing"] = function () {
+    return '<section class="section"><div class="wrap">' +
+      '<div class="reveal"><span class="eyebrow">الأسعار</span><h1 class="h2">أسعار البداية</h1>' +
+      '<p class="lead">دي أسعار البداية لكل خدمة، بالجنيه المصري. السعر النهائي بيتحدد في عرض سعر مكتوب على واتساب بعد ما نشوف تفاصيل طلبك.</p></div>' +
+      '<div class="grid grid--2" style="margin-top:30px">' + S.services.map(function (s) {
+        var p = s.price || {};
+        return '<div class="price-card reveal">' +
+          '<h3>' + esc(s.title) + "</h3>" +
+          '<div class="price-card__from">' + priceLine(s) + "</div>" +
+          (p.note ? '<div class="price-card__note">' + esc(p.note) + "</div>" : "") +
+          (p.packages && p.packages.length ? '<ul class="price-card__list">' + p.packages.map(function (x) { return "<li>" + bdiNums(x) + "</li>"; }).join("") + "</ul>" : "") +
+          '<div class="price-card__not"><b>مش شامل:</b> ' + esc(p.notIncluded || "—") + "</div>" +
+          '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">' +
+            '<a class="btn btn--primary" href="#/request?service=' + s.id + '">اطلب الخدمة</a>' +
+            '<a class="btn btn--ghost" href="#/services/' + s.id + '">التفاصيل</a>' +
+          "</div>" +
+        "</div>";
+      }).join("") + "</div>" +
+      '<div class="reveal" style="margin-top:22px;font-size:13px;color:var(--muted)">الأسعار بالجنيه المصري، ومش شاملة أي اشتراكات أو تكاليف طرف تالت إلا لو مكتوب غير كده في العرض.</div>' +
+    "</div></section>" + '<section class="section section--tight"><div class="wrap">' + ctaBand() + "</div></section>";
   };
 
   PAGES["/portfolio"] = function () {
@@ -370,7 +406,8 @@
                   return '<option value="' + s.id + '"' + (s.id === pre ? " selected" : "") + ">" + esc(s.title) + "</option>";
                 }).join("") +
                 '<option value="other"' + (pre === "other" ? " selected" : "") + ">حاجة تانية / مش متأكد</option>" +
-              "</select></div>" +
+              "</select>" +
+              '<p class="svc-hint" id="svcPrice"></p></div>' +
             '<div class="row">' +
               '<div class="field"><label for="f-name">الاسم <span class="req">*</span></label><input class="input" id="f-name" name="name" autocomplete="name" required></div>' +
               '<div class="field"><label for="f-phone">رقم واتساب <span class="req">*</span></label><input class="input" id="f-phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr" required></div>' +
@@ -463,6 +500,16 @@
     selectedFiles = [];
     var form = document.getElementById("reqForm");
     if (!form) return;
+
+    var svcSel = document.getElementById("f-service");
+    var svcHint = document.getElementById("svcPrice");
+    function refreshHint() {
+      var s = serviceById(svcSel.value);
+      if (s && s.price && svcHint) {
+        svcHint.innerHTML = "يبدأ من <b>" + bdiNums(s.price.from) + "</b>" + (s.price.note ? " · " + esc(s.price.note) : "");
+      } else if (svcHint) { svcHint.innerHTML = ""; }
+    }
+    if (svcSel) { svcSel.addEventListener("change", refreshHint); refreshHint(); }
 
     form.addEventListener("submit", function (e) {
       clearErr();
@@ -616,6 +663,7 @@
       "/": b.nameAr + " — " + b.tagline,
       "/about": "من نحن — " + b.nameAr,
       "/services": "الخدمات — " + b.nameAr,
+      "/pricing": "الأسعار — " + b.nameAr,
       "/portfolio": "معرض الأعمال — " + b.nameAr,
       "/tools": "أدوات الذكاء الاصطناعي — " + b.nameAr,
       "/academy": "الأكاديمية — " + b.nameAr,
