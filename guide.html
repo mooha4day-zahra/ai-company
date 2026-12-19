@@ -27,7 +27,7 @@
   .kbd{display:inline-block;padding:2px 8px;border-radius:7px;background:rgba(255,255,255,.08);border:1px solid var(--line-2);font-family:ui-monospace,Menlo,monospace;font-size:12.5px;direction:ltr}
   .tip{padding:14px 16px;border-radius:12px;background:rgba(255,196,77,.10);border:1px solid rgba(255,196,77,.32);font-size:13.5px;color:#F4DFAE;margin-top:12px}
   .guide__foot{margin-top:30px;font-size:12.5px;color:var(--muted);text-align:center}
-  pre{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;direction:ltr;text-align:left;font-size:12.5px;line-height:1.6}
+  pre{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;unicode-bidi:plaintext;white-space:pre-wrap;word-break:break-word;font-size:12.5px;line-height:1.75;text-align:start}
 </style>
 </head>
 <body>
@@ -112,11 +112,17 @@
     <h2><span>٦</span> إزاي تغيّر سعر</h2>
     <p>كل خدمة في <span class="kbd">config.js</span> تحتها سطر <span class="kbd">price</span> فيه أربع حاجات:</p>
     <pre>price: {
-  from: "٢٥٠ ج للتصميم",        // السعر اللي بيظهر «يبدأ من»
-  note: "أقل طلب ٥ تصاميم",      // سطر صغير تحته (سيبه فاضي لو مش عايزه)
-  packages: ["باقة: ٢٤٠٠ ج/شهر…"], // الباقات
+  from: "٢٥٠ ج للتصميم",
+  note: "أقل طلب ٥ تصاميم",
+  packages: ["باقة: ٢٤٠٠ ج/شهر لـ١٢ تصميم"],
   notIncluded: "ملفات المصدر وإدارة الإعلانات"
 }</pre>
+    <ul style="margin-top:12px">
+      <li><b>from</b>: السعر اللي بيظهر بعد كلمة «يبدأ من».</li>
+      <li><b>note</b>: سطر صغير تحت السعر. سيبه فاضي (<span class="kbd">""</span>) لو مش عايزه.</li>
+      <li><b>packages</b>: الباقات، كل واحدة بين علامتي تنصيص وبينهم فاصلة.</li>
+      <li><b>notIncluded</b>: اللي مش داخل في السعر.</li>
+    </ul>
     <p style="margin-top:12px">غيّر الأرقام بس، وكل حاجة بتتحدّث لوحدها في ثلاث أماكن: صفحة <b>الأسعار</b>، صفحة الخدمة، وصفحة الطلب جنب اختيار الخدمة.</p>
     <div class="tip">سيب الأرقام عربية زي ما هي (٢٥٠ مش 250) — الموقع بيضبط اتجاهها لوحده. ولو غيّرت رقم في مكان واحد بس، غيّره في السطر بتاعه هنا ومش هتحتاج تعدّل حاجة تانية.</div>
   </div>
