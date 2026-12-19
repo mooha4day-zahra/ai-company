@@ -22,7 +22,7 @@
     return "tel:" + S.contact.phoneE164;
   }
   function bdiNums(str) {
-    return String(str == null ? "" : str).replace(/([\u0660-\u0669\u06F0-\u06F9 0-9]+(?:[-\u2013][\u0660-\u0669\u06F0-\u06F9 0-9]+)*)/g, function (m) {
+    return String(str == null ? "" : str).replace(/([\u0660-\u0669\u06F0-\u06F90-9]+(?:[-\u2013][\u0660-\u0669\u06F0-\u06F90-9]+)*)/g, function (m) {
       return '<bdi dir="ltr">' + m + "</bdi>";
     });
   }
