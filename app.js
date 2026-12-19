@@ -1,0 +1,722 @@
+/* ============================================================
+   تشغيل الموقع — بيقرأ كل حاجة من config.js
+   ============================================================ */
+(function () {
+  "use strict";
+
+  var S = window.SITE;
+  var app = document.getElementById("app");
+  var header = document.getElementById("header");
+  var footer = document.getElementById("footer");
+
+  /* ---------- helpers ---------- */
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function waLink(text) {
+    return "https://wa.me/" + S.contact.whatsapp + (text ? "?text=" + encodeURIComponent(text) : "");
+  }
+  function telLink() {
+    return "tel:" + S.contact.phoneE164;
+  }
+  function serviceById(id) {
+    for (var i = 0; i < S.services.length; i++) if (S.services[i].id === id) return S.services[i];
+    return null;
+  }
+
+  var ICONS = {
+    image: '<path d="M3 5.5A2.5 2.5 0 0 1 5.5 3h13A2.5 2.5 0 0 1 21 5.5v13A2.5 2.5 0 0 1 18.5 21h-13A2.5 2.5 0 0 1 3 18.5v-13Z"/><circle cx="8.5" cy="9" r="1.6"/><path d="m4 17 4.5-4.5 3 3L15 11l5 5"/>',
+    play: '<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m10 9.5 4.5 2.5L10 14.5z"/>',
+    pen: '<path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="m14.5 6.5 3 3"/>',
+    palette: '<circle cx="12" cy="12" r="9"/><circle cx="9" cy="9.5" r="1.2"/><circle cx="15" cy="9.5" r="1.2"/><circle cx="9.5" cy="15" r="1.2"/><path d="M12 21a3 3 0 0 1 0-6"/>',
+    code: '<path d="m9 8-4 4 4 4"/><path d="m15 8 4 4-4 4"/>',
+    bolt: '<path d="M13 2 4.5 13.5H11l-1 8.5L19 10h-6.5L13 2Z"/>',
+    chip: '<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v3M14 3v3M10 18v3M14 18v3M3 10h3M3 14h3M18 10h3M18 14h3"/>',
+    cap: '<path d="m2.5 8.5 9.5-5 9.5 5-9.5 5-9.5-5Z"/><path d="M6.5 10.8V16c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-5.2"/>',
+    web: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18Z"/>',
+    phone: '<path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3.5 5.2 2 2 0 0 1 5.5 3Z"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3.5 2"/>',
+    pin: '<path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/>',
+    wa: '<path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3.5 20.5l1.4-4.3A8.5 8.5 0 1 1 20.5 11.6Z"/><path d="M8.8 8.2c.3-.6.6-.6 1-.6h.5c.2 0 .4 0 .6.5l.7 1.6c.1.3 0 .5-.1.7l-.4.5c-.2.2-.2.4 0 .7a6 6 0 0 0 2.6 2.2c.3.1.5.1.7-.1l.5-.6c.2-.2.4-.2.7-.1l1.5.7c.3.1.5.2.5.4a1.7 1.7 0 0 1-1.2 1.6 3.4 3.4 0 0 1-2-.2 10 10 0 0 1-4.9-4.3 3.4 3.4 0 0 1-.3-2.4Z"/>',
+    check: '<path d="m4 12.5 5 5L20 6.5"/>'
+  };
+  function icon(name, cls) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"' + (cls ? ' class="' + cls + '"' : "") + ">" + (ICONS[name] || ICONS.bolt) + "</svg>";
+  }
+
+  /* ---------- header / footer ---------- */
+  var NAV = [
+    ["#/", "الرئيسية"],
+    ["#/about", "من نحن"],
+    ["#/services", "الخدمات"],
+    ["#/portfolio", "معرض الأعمال"],
+    ["#/tools", "أدوات AI"],
+    ["#/academy", "الأكاديمية"],
+    ["#/contact", "تواصل"]
+  ];
+
+  function renderChrome() {
+    var b = S.brand, c = S.contact;
+    var navHtml = NAV.map(function (n) {
+      return '<a href="' + n[0] + '" data-nav="' + n[0] + '">' + esc(n[1]) + "</a>";
+    }).join("");
+
+    header.innerHTML =
+      '<div class="wrap hdr__in">' +
+        '<a class="brand" href="#/">' +
+          '<img class="brand__mark" src="assets/logo.svg" alt="" width="36" height="36">' +
+          '<span class="brand__txt">' +
+            '<span class="brand__name" data-brand-name>' + esc(b.nameAr) + "</span>" +
+            '<span class="brand__en" data-brand-en>' + esc(b.nameEn) + "</span>" +
+          "</span>" +
+        "</a>" +
+        '<nav class="nav" aria-label="التنقل">' + navHtml + "</nav>" +
+        '<a class="btn btn--primary hdr__cta" href="#/request">اطلب خدمتك</a>' +
+        '<button class="burger" id="burger" aria-label="القائمة" aria-expanded="false"><span></span></button>' +
+      "</div>" +
+      '<div class="mnav" id="mnav">' +
+        NAV.map(function (n) { return '<a href="' + n[0] + '">' + esc(n[1]) + "<span>←</span></a>"; }).join("") +
+        '<a href="#/request">اطلب خدمتك<span>←</span></a>' +
+        '<a class="btn btn--wa btn--block" href="' + waLink("مرحبًا، عايز أعرف أكتر عن خدماتكم") + '" target="_blank" rel="noopener">واتساب</a>' +
+      "</div>";
+
+    var year = new Date().getFullYear();
+    footer.innerHTML =
+      '<div class="wrap">' +
+        '<div class="ftr__grid">' +
+          '<div class="ftr__brand">' +
+            '<a class="brand" href="#/">' +
+              '<img class="brand__mark" src="assets/logo.svg" alt="" width="36" height="36">' +
+              '<span class="brand__txt"><span class="brand__name">' + esc(b.nameAr) + '</span><span class="brand__en">' + esc(b.nameEn) + "</span></span>" +
+            "</a>" +
+            "<p>" + esc(b.shortDesc) + "</p>" +
+          "</div>" +
+          '<div><h4>الخدمات</h4><div class="ftr__links">' +
+            S.services.slice(0, 5).map(function (s) {
+              return '<a href="#/services/' + s.id + '">' + esc(s.title) + "</a>";
+            }).join("") +
+          "</div></div>" +
+          '<div><h4>الشركة</h4><div class="ftr__links">' +
+            '<a href="#/about">من نحن</a><a href="#/portfolio">معرض الأعمال</a>' +
+            '<a href="#/academy">الأكاديمية</a><a href="#/tools">أدوات AI</a>' +
+            '<a href="#/request">اطلب خدمتك</a>' +
+          "</div></div>" +
+          '<div><h4>تواصل</h4><div class="ftr__links">' +
+            '<a href="' + waLink() + '" target="_blank" rel="noopener">واتساب ' + esc(c.phoneDisplay) + "</a>" +
+            '<a href="' + telLink() + '">اتصال مباشر</a>' +
+            (c.emailPublic ? '<a href="mailto:' + esc(c.emailPublic) + '">' + esc(c.emailPublic) + "</a>" : "") +
+            "<span style=\"font-size:13.5px;color:var(--muted)\">" + esc(c.location) + "</span>" +
+          "</div></div>" +
+        "</div>" +
+        '<div class="ftr__bottom"><span>© ' + year + " " + esc(b.nameAr) + "</span><span>" + esc(c.hours) + "</span></div>" +
+      "</div>";
+
+    var burger = document.getElementById("burger");
+    burger.addEventListener("click", function () {
+      var open = document.body.classList.toggle("nav-open");
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.getElementById("mnav").addEventListener("click", function (e) {
+      if (e.target.closest("a")) {
+        document.body.classList.remove("nav-open");
+        burger.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  /* ---------- shared blocks ---------- */
+  function ctaBand() {
+    return '<div class="band reveal">' +
+      "<h2>عندك فكرة أو مشروع؟ خلينا نبدأ</h2>" +
+      "<p>ابعت تفاصيل طلبك في دقيقة، وهتاخد رقم طلب وعرض سعر مكتوب. " + esc(S.brand.promise) + ".</p>" +
+      '<div class="band__actions">' +
+        '<a class="btn btn--primary" href="#/request">اطلب خدمتك</a>' +
+        '<a class="btn btn--wa" href="' + waLink("مرحبًا، عايز أطلب خدمة") + '" target="_blank" rel="noopener">' + icon("wa") + " كلمنا على واتساب</a>" +
+      "</div></div>";
+  }
+
+  function serviceCards() {
+    return '<div class="grid grid--4">' + S.services.map(function (s) {
+      return '<a class="card reveal" href="#/services/' + s.id + '">' +
+        '<div class="card__ico">' + icon(s.icon) + "</div>" +
+        "<h3>" + esc(s.title) + "</h3>" +
+        "<p>" + esc(s.short) + "</p>" +
+        '<span class="card__more">التفاصيل</span>' +
+      "</a>";
+    }).join("") + "</div>";
+  }
+
+  /* ---------- pages ---------- */
+  var PAGES = {};
+
+  PAGES[""] = PAGES["/"] = function () {
+    var b = S.brand;
+    return '<section class="hero"><div class="wrap"><div class="hero__grid">' +
+      "<div>" +
+        '<span class="badge-line"><span class="dot"></span> ' + esc(S.contact.replyNote) + "</span>" +
+        "<h1>" + esc(b.tagline) + "</h1>" +
+        "<p>" + esc(b.shortDesc) + "</p>" +
+        '<div class="hero__actions">' +
+          '<a class="btn btn--primary" href="#/request">اطلب خدمتك</a>' +
+          '<a class="btn btn--ghost" href="#/services">شوف الخدمات</a>' +
+        "</div>" +
+        '<div class="hero__meta">' +
+          "<span>" + icon("check") + esc(b.promise) + "</span>" +
+          "<span>" + icon("check") + "شغل عربي بالكامل</span>" +
+          "<span>" + icon("check") + "تسليم ملفات نهائية</span>" +
+        "</div>" +
+        '<div class="stats">' +
+          '<div class="stat"><b>٨</b><span>خدمات جاهزة</span></div>' +
+          '<div class="stat"><b>٢٤/٧</b><span>طلب من الموقع</span></div>' +
+          '<div class="stat"><b>١٠٠٪</b><span>عربي من اليمين</span></div>' +
+        "</div>" +
+      "</div>" +
+      '<div class="hero__art">' +
+        '<div class="orb"></div>' +
+        '<div class="art-card">' +
+          '<div class="art-card__row"><div class="art-card__ico">' + icon("image") + '</div><div><div class="art-card__t">تصميم صور وإعلانات</div><div class="art-card__s">نماذج جاهزة للنشر</div></div><span class="art-card__badge">مطلوب</span></div>' +
+          '<div class="art-card__row"><div class="art-card__ico">' + icon("play") + '</div><div><div class="art-card__t">فيديو وريلز</div><div class="art-card__s">مشاهد + مونتاج + صوت</div></div><span class="art-card__badge">جاري</span></div>' +
+          '<div class="art-card__row"><div class="art-card__ico">' + icon("web") + '</div><div><div class="art-card__t">موقع أو متجر</div><div class="art-card__s">بيشتغل على الموبايل</div></div><span class="art-card__badge">تم</span></div>' +
+          '<div class="art-card__row"><div class="art-card__ico">' + icon("bolt") + '</div><div><div class="art-card__t">أتمتة المهام</div><div class="art-card__s">طلبات وردود وتقارير</div></div><span class="art-card__badge">تم</span></div>' +
+        "</div>" +
+      "</div>" +
+    "</div></div></section>" +
+
+    '<section class="section"><div class="wrap">' +
+      '<div class="reveal"><span class="eyebrow">خدماتنا</span><h2 class="h2">إيه اللي بنعمله</h2>' +
+      '<p class="lead">كل خدمة بتتنفذ بخطوات واضحة: بتطلب، بنرد بعرض سعر، بنشتغل، وبتستلم الملفات النهائية.</p></div>' +
+      '<div style="margin-top:28px">' + serviceCards() + "</div>" +
+    "</div></section>" +
+
+    '<section class="section section--tight"><div class="wrap">' +
+      '<div class="reveal"><span class="eyebrow">طريقة الشغل</span><h2 class="h2">من الطلب للتسليم في ٤ خطوات</h2></div>' +
+      '<div class="steps" style="margin-top:24px">' + S.steps.map(function (s) {
+        return '<div class="step reveal"><h3>' + esc(s.title) + "</h3><p>" + esc(s.desc) + "</p></div>";
+      }).join("") + "</div>" +
+    "</div></section>" +
+
+    '<section class="section"><div class="wrap">' +
+      '<div class="reveal" style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between">' +
+        "<div><span class=\"eyebrow\">معرض الأعمال</span><h2 class=\"h2\">شغل حقيقي، مش نماذج</h2>" +
+        '<p class="lead">كتب أطفال مطبوعة، فيديوهات منشورة، وتطبيق شغال.</p></div>' +
+        '<a class="btn btn--ghost" href="#/portfolio">كل الأعمال</a>' +
+      "</div>" +
+      '<div class="grid grid--3" style="margin-top:26px">' + S.portfolio.slice(0, 3).map(workCard).join("") + "</div>" +
+    "</div></section>" +
+
+    '<section class="section section--tight"><div class="wrap">' + ctaBand() + "</div></section>";
+  };
+
+  function workCard(w, full) {
+    return '<a class="work reveal" href="' + (w.link ? "#/portfolio" : "#/portfolio") + '"' + (full ? "" : "") + ">" +
+      '<div class="work__img' + (w.fit === "contain" ? " work__img--contain" : "") + '"><img src="' + esc(w.image) + '" alt="' + esc(w.title) + '" loading="lazy"></div>' +
+      '<div class="work__body"><h3>' + esc(w.title) + "</h3>" +
+      '<div class="work__sub">' + esc(w.sub) + "</div>" +
+      "<p>" + esc(w.desc) + "</p>" +
+      '<div class="tags">' + (w.tags || []).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>" +
+      (w.link ? '<span class="work__link">' + esc(w.linkLabel || "زيارة") + " ↗</span>" : "") +
+      "</div></a>";
+  }
+
+  PAGES["/about"] = function () {
+    var b = S.brand;
+    return '<section class="section"><div class="wrap">' +
+      '<div class="reveal"><span class="eyebrow">من نحن</span><h1 class="h2">' + esc(b.nameAr) + " — ذكاء اصطناعي بيشتغل لصاحب المشروع الصغير</h1>" +
+      '<p class="lead">' + esc(b.shortDesc) + "</p></div>" +
+      '<div class="about-grid" style="margin-top:34px">' +
+        '<div class="reveal">' +
+          '<p class="lead" style="margin-bottom:18px">بدأنا من شغل حقيقي: كتب أطفال بتتطبع، وفيديوهات تعليمية بتتنشر كل أسبوع، وتطبيق بيستخدمه ناس فعلاً. الأدوات اللي بنشتغل بيها هي نفس الأدوات اللي بنعلّمها لعملائنا.</p>' +
+          '<p class="lead" style="margin-bottom:18px">مش بنبيع «ذكاء اصطناعي» ككلمة. بنبيع نتيجة: إعلان بيجيب استفسارات، كتاب جاهز للطباعة، موقع بيشتغل على الموبايل، وشغل متكرر بقى بيمشي لوحده.</p>' +
+          '<p class="lead">فريق صغير متخصص + أدوات حديثة = شغل بجودة أكبر شركة، بسعر مشروع صغير. وكل ملف بنسلّمه ملكك، بملفاته المفتوحة.</p>' +
+        "</div>" +
+        '<div class="grid" style="gap:12px">' +
+          '<div class="value reveal"><h3>سعر واضح من الأول</h3><p>عرض سعر مكتوب قبل أي شغل. مفيش مفاجآت في الآخر.</p></div>' +
+          '<div class="value reveal"><h3>مواعيد بنلتزم بيها</h3><p>المدة بتتحدد في العرض، وبنبلّغك لو حصل أي تغيير.</p></div>' +
+          '<div class="value reveal"><h3>الملكية ليك</h3><p>بتاخد الملفات النهائية والمفتوحة، وتقدر تكمل بنفسك.</p></div>' +
+          '<div class="value reveal"><h3>عربي صح</h3><p>تصميم من اليمين للشمال، ونصوص مكتوبة بلغة عميلك.</p></div>' +
+        "</div>" +
+      "</div>" +
+    "</div></section>" +
+    '<section class="section section--tight"><div class="wrap">' +
+      '<div class="reveal"><span class="eyebrow">إزاي بنشتغل</span><h2 class="h2">أربع خطوات بس</h2></div>' +
+      '<div class="steps" style="margin-top:24px">' + S.steps.map(function (s) {
+        return '<div class="step reveal"><h3>' + esc(s.title) + "</h3><p>" + esc(s.desc) + "</p></div>";
+      }).join("") + "</div>" +
+    "</div></section>" +
+    '<section class="section section--tight"><div class="wrap">' + ctaBand() + "</div></section>";
+  };
+
+  PAGES["/services"] = function () {
+    return '<section class="section"><div class="wrap">' +
+      '<div class="reveal"><span class="eyebrow">الخدمات</span><h1 class="h2">ثمانية خدمات، وكل واحدة ليها تسليم واضح</h1>' +
+      '<p class="lead">اختار الخدمة اللي تهمك وشوف التفاصيل، أو ابعت طلبك على طول.</p></div>' +
+      '<div style="margin-top:30px">' + serviceCards() + "</div>" +
+    "</div></section>" +
+    '<section class="section section--tight"><div class="wrap">' + ctaBand() + "</div></section>";
+  };
+
+  PAGES["/services/:id"] = function (id) {
+    var s = serviceById(id);
+    if (!s) return PAGES["/services"]();
+    return '<section class="section"><div class="wrap">' +
+      '<a href="#/services" style="font-size:13.5px;color:var(--muted)">→ كل الخدمات</a>' +
+      '<div class="about-grid" style="margin-top:18px">' +
+        "<div>" +
+          '<div class="card__ico">' + icon(s.icon) + "</div>" +
+          '<h1 class="h2">' + esc(s.title) + "</h1>" +
+          '<p class="lead">' + esc(s.short) + "</p>" +
+          '<div class="aside-card" style="margin-top:24px"><h3>اللي بتاخده</h3><ol>' +
+            s.bullets.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") +
+          "</ol></div>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px">' +
+            '<a class="btn btn--primary" href="#/request?service=' + s.id + '">اطلب الخدمة دي</a>' +
+            '<a class="btn btn--wa" href="' + waLink("مرحبًا، عايز أستفسر عن خدمة: " + s.title) + '" target="_blank" rel="noopener">' + icon("wa") + " اسأل على واتساب</a>" +
+          "</div>" +
+        "</div>" +
+        '<div class="grid" style="gap:12px;align-content:start">' +
+          '<div class="value"><h3>السعر</h3><p>بيتحدد في عرض سعر مكتوب بعد ما نشوف تفاصيل طلبك.</p></div>' +
+          '<div class="value"><h3>المدة</h3><p>بتتكتب في نفس العرض، وبتتفق عليها قبل البدء.</p></div>' +
+          '<div class="value"><h3>الملفات</h3><p>بتستلمها بصيغتها النهائية + الملفات المفتوحة.</p></div>' +
+          '<div class="value"><h3>التعديلات</h3><p>جولة تعديلات مشمولة قبل التسليم النهائي.</p></div>' +
+        "</div>" +
+      "</div>" +
+    "</div></section>";
+  };
+
+  PAGES["/portfolio"] = function () {
+    return '<section class="section"><div class="wrap">' +
+      '<div class="reveal"><span class="eyebrow">معرض الأعمال</span><h1 class="h2">شغل اتنفذ فعلاً</h1>' +
+      '<p class="lead">كتب مطبوعة، فيديوهات منشورة، وتطبيق شغال. دوس على أي عمل تشوفه من الأصل.</p></div>' +
+      '<div class="grid grid--2" style="margin-top:30px">' + S.portfolio.map(function (w) { return workCard(w, true); }).join("") + "</div>" +
+    "</div></section>" +
+    '<section class="section section--tight"><div class="wrap">' + ctaBand() + "</div></section>";
+  };
+
+  PAGES["/tools"] = function () {
+    return '<section class="section"><div class="wrap">' +
+      '<div class="reveal"><span class="eyebrow">أدوات الذكاء الاصطناعي</span><h1 class="h2">أدوات بنستخدمها فعلاً — وكلها ليها نسخة مجانية</h1>' +
+      '<p class="lead">مش محتاج تدفع عشان تبدأ. دي الأدوات اللي بنشتغل بيها في الشغل اليومي، ومكتبة برومبتات جاهزة تنسخها وتستخدمها.</p></div>' +
+      '<div class="grid grid--2" style="margin-top:28px">' + S.tools.map(function (t, i) {
+        return '<a class="tool reveal" href="' + esc(t.url) + '" target="_blank" rel="noopener">' +
+          '<div class="tool__ico">' + (i + 1) + "</div>" +
+          "<div><h3>" + esc(t.name) + '<span class="pill">' + esc(t.tag) + "</span></h3>" +
+          "<p>" + esc(t.desc) + "</p></div></a>";
+      }).join("") + "</div>" +
+    "</div></section>" +
+    '<section class="section section--tight"><div class="wrap">' +
+      '<div class="reveal"><span class="eyebrow">مكتبة البرومبتات</span><h2 class="h2">برومبتات جاهزة انسخها</h2>' +
+      '<p class="lead">غيّر اللي بين الأقواس [ ] وحط تفاصيلك. دوس «نسخ» وروح الصقها في أي أداة.</p></div>' +
+      '<div class="grid grid--2" style="margin-top:24px">' + S.prompts.map(function (p, i) {
+        return '<div class="prompt reveal">' +
+          '<div class="prompt__head"><div><h3>' + esc(p.title) + '</h3><div class="prompt__use">' + esc(p.use) + "</div></div>" +
+          '<button class="copy" data-copy="p' + i + '">نسخ</button></div>' +
+          '<div class="prompt__text" id="p' + i + '">' + esc(p.text) + "</div>" +
+        "</div>";
+      }).join("") + "</div>" +
+    "</div></section>" +
+    '<section class="section section--tight"><div class="wrap">' + ctaBand() + "</div></section>";
+  };
+
+  PAGES["/academy"] = function () {
+    return '<section class="section"><div class="wrap">' +
+      '<div class="reveal"><span class="eyebrow">الأكاديمية</span><h1 class="h2">اتعلم تستخدم الأدوات بنفسك</h1>' +
+      '<p class="lead">تدريب عملي على مشروعك أنت، مش أمثلة نظرية. فردي أو لفريق العمل، أونلاين أو حضوري في القاهرة.</p></div>' +
+      '<div class="grid grid--2" style="margin-top:30px">' + S.academy.map(function (c) {
+        return '<div class="course reveal"><h3>' + esc(c.title) + "</h3><p>" + esc(c.desc) + "</p>" +
+          "<ul>" + c.items.map(function (it) { return "<li>" + esc(it) + "</li>"; }).join("") + "</ul></div>";
+      }).join("") + "</div>" +
+      '<div class="band reveal" style="margin-top:32px">' +
+        "<h2>عايز تحجز مكان؟</h2><p>ابعت طلب تدريب وفيه: مجالك، عدد الأشخاص، والمستوى الحالي. وهنبعتلك الخطة والمواعيد والسعر.</p>" +
+        '<div class="band__actions"><a class="btn btn--primary" href="#/request?service=training">اطلب تدريب</a></div>' +
+      "</div>" +
+    "</div></section>";
+  };
+
+  PAGES["/contact"] = function () {
+    var c = S.contact;
+    return '<section class="section"><div class="wrap">' +
+      '<div class="reveal"><span class="eyebrow">تواصل</span><h1 class="h2">كلمنا على واتساب</h1>' +
+      '<p class="lead">أسرع طريقة للرد. ولو عندك طلب كامل، ابعت من صفحة «اطلب خدمتك» وهتاخد رقم طلب في نفس اللحظة.</p></div>' +
+      '<div class="grid grid--2" style="margin-top:30px">' +
+        '<a class="contact-card reveal" href="' + waLink("مرحبًا، عايز أستفسر عن خدمة") + '" target="_blank" rel="noopener"><div class="contact-card__ico">' + icon("wa") + "</div><div><h3>واتساب</h3><b>" + esc(c.phoneDisplay) + "</b></div></a>" +
+        '<a class="contact-card reveal" href="' + telLink() + '"><div class="contact-card__ico">' + icon("phone") + "</div><div><h3>اتصال</h3><b>" + esc(c.phoneDisplay) + "</b></div></a>" +
+        (c.emailPublic
+          ? '<a class="contact-card reveal" href="mailto:' + esc(c.emailPublic) + '"><div class="contact-card__ico">' + icon("mail") + "</div><div><h3>إيميل</h3><b>" + esc(c.emailPublic) + "</b></div></a>"
+          : '<div class="contact-card reveal"><div class="contact-card__ico">' + icon("mail") + '</div><div><h3>إيميل</h3><b style="font-size:14px;color:var(--muted)">قريبًا — كلمنا على واتساب في الوقت الحالي</b></div></div>') +
+        '<div class="contact-card reveal"><div class="contact-card__ico">' + icon("clock") + "</div><div><h3>مواعيد</h3><b>" + esc(c.hours) + "</b></div></div>" +
+        '<div class="contact-card reveal"><div class="contact-card__ico">' + icon("pin") + "</div><div><h3>المكان</h3><b>" + esc(c.location) + "</b></div></div>" +
+        '<a class="contact-card reveal" href="#/request"><div class="contact-card__ico">' + icon("bolt") + "</div><div><h3>طلب خدمة</h3><b>ابعت الطلب من الموقع</b></div></a>" +
+      "</div>" +
+    "</div></section>";
+  };
+
+  /* ---------- request page ---------- */
+  var selectedFiles = [];
+
+  PAGES["/request"] = function (query) {
+    var pre = (query && query.service) || "";
+    return '<section class="section"><div class="wrap">' +
+      '<div class="reveal" style="margin-bottom:26px"><span class="eyebrow">اطلب خدمتك</span><h1 class="h2">ابعت طلبك، وهتاخد رقم طلب في نفس اللحظة</h1>' +
+      '<p class="lead">اكتب تفاصيلك وارفع أي ملفات تساعدنا نفهم طلبك. بنراجع الطلب ونبعتلك عرض سعر مكتوب على واتساب.</p></div>' +
+      '<div class="form-wrap">' +
+        '<div class="form" id="formBox">' +
+          '<form id="reqForm" novalidate>' +
+            '<div class="field"><label for="f-service">الخدمة <span class="req">*</span></label>' +
+              '<select class="select" id="f-service" name="service" required>' +
+                '<option value="">اختار الخدمة</option>' +
+                S.services.map(function (s) {
+                  return '<option value="' + s.id + '"' + (s.id === pre ? " selected" : "") + ">" + esc(s.title) + "</option>";
+                }).join("") +
+                '<option value="other"' + (pre === "other" ? " selected" : "") + ">حاجة تانية / مش متأكد</option>" +
+              "</select></div>" +
+            '<div class="row">' +
+              '<div class="field"><label for="f-name">الاسم <span class="req">*</span></label><input class="input" id="f-name" name="name" autocomplete="name" required></div>' +
+              '<div class="field"><label for="f-phone">رقم واتساب <span class="req">*</span></label><input class="input" id="f-phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr" required></div>' +
+            "</div>" +
+            '<div class="row">' +
+              '<div class="field"><label for="f-email">إيميل <span class="hint">(اختياري)</span></label><input class="input" id="f-email" name="email" type="email" autocomplete="email" dir="ltr"></div>' +
+              '<div class="field"><label for="f-budget">الميزانية <span class="hint">(اختياري)</span></label>' +
+                '<select class="select" id="f-budget" name="budget">' +
+                  '<option value="">مش محدد</option><option>أقل من ٢٠٠٠ جنيه</option><option>٢٠٠٠ – ٥٠٠٠ جنيه</option>' +
+                  "<option>٥٠٠٠ – ١٠٠٠٠ جنيه</option><option>أكتر من ١٠٠٠٠ جنيه</option><option>محتاج أقترح عليّا</option>" +
+                "</select></div>" +
+            "</div>" +
+            '<div class="field"><label for="f-deadline">محتاجه إمتى؟ <span class="hint">(اختياري)</span></label><input class="input" id="f-deadline" name="deadline" type="date"></div>' +
+            '<div class="field"><label for="f-details">تفاصيل الطلب <span class="req">*</span></label>' +
+              '<textarea class="textarea" id="f-details" name="details" placeholder="اكتب: المشروع/المنتج، الجمهور، واللي محتاجه بالظبط. كل تفصيلة بتساعدنا نجيب السعر صح من أول مرة." required></textarea></div>' +
+            '<div class="field"><label>ملفات <span class="hint">(صور، لوجو، PDF — لحد ' + S.form.maxFileMB + " ميجا)</span></label>" +
+              '<label class="drop" id="drop"><input type="file" id="f-files" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.zip,.txt,.ai,.psd"><b>اختار ملفات أو اسحبها هنا</b><span>لحد ' + S.form.maxFiles + " ملفات · " + S.form.maxFileMB + " ميجا إجمالي</span></label>" +
+              '<div class="files" id="fileList"></div></div>' +
+            '<input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+            '<div class="err" id="formErr"></div>' +
+            '<button class="btn btn--primary btn--block" type="submit" id="submitBtn">ابعت الطلب</button>' +
+            '<p class="form__note">بالضغط على «ابعت الطلب» بياناتك بتوصلنا على واتساب/إيميل عشان نقدر نرد عليك. مش بنشاركها مع حد تاني.</p>' +
+          "</form>" +
+        "</div>" +
+        '<div class="grid" style="gap:12px;align-content:start">' +
+          '<div class="aside-card"><h3>إيه اللي بيحصل بعد كده</h3><ol>' +
+            "<li><b>١. رقم طلب فوري</b>بيظهر على الشاشة، وتقدر تحتفظ بيه وتتابع بيه.</li>" +
+            "<li><b>٢. مراجعة</b>بنقرا طلبك وملفاتك، ولو فيه حاجة ناقصة بنسأل.</li>" +
+            "<li><b>٣. عرض سعر</b>مكتوب: الشغل بالتفصيل، المدة، والسعر النهائي.</li>" +
+            "<li><b>٤. الموافقة والبدء</b>مفيش شغل قبل ما توافق على العرض.</li>" +
+          "</ol></div>" +
+          '<div class="aside-card"><h3>متابعة طلب قديم</h3>' +
+            '<p style="font-size:13px;color:var(--muted);margin-bottom:10px">اكتب رقم الطلب اللي خدته (مثال: ' + esc(S.form.requestPrefix) + '-261219-4821).</p>' +
+            '<div style="display:flex;gap:8px"><input class="input" id="trackInput" placeholder="' + esc(S.form.requestPrefix) + '-..." dir="ltr" style="flex:1"><button class="btn btn--ghost" id="trackBtn">اعرف الحالة</button></div>' +
+            '<div id="trackOut"></div>' +
+          "</div>" +
+        "</div>" +
+      "</div>" +
+    "</div></section>";
+  };
+
+  /* ---------- form behaviour ---------- */
+  function makeRequestNumber() {
+    var d = new Date();
+    var p = function (n) { return (n < 10 ? "0" : "") + n; };
+    var rnd = Math.floor(1000 + Math.random() * 9000);
+    return S.form.requestPrefix + "-" + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + "-" + rnd;
+  }
+
+  function totalSize(files) {
+    var t = 0;
+    for (var i = 0; i < files.length; i++) t += files[i].size;
+    return t;
+  }
+
+  function renderFiles() {
+    var box = document.getElementById("fileList");
+    if (!box) return;
+    box.innerHTML = selectedFiles.map(function (f, i) {
+      return '<div class="file"><span>' + (f.type.indexOf("image") === 0 ? "🖼" : "📄") + '</span><span class="file__n">' + esc(f.name) +
+        '</span><span style="color:var(--muted)">' + (f.size / 1048576).toFixed(1) + ' MB</span><button type="button" class="file__x" data-i="' + i + '">×</button></div>';
+    }).join("");
+    Array.prototype.forEach.call(box.querySelectorAll(".file__x"), function (b) {
+      b.addEventListener("click", function () {
+        selectedFiles.splice(Number(b.getAttribute("data-i")), 1);
+        renderFiles();
+      });
+    });
+  }
+
+  function showErr(msg) {
+    var e = document.getElementById("formErr");
+    if (!e) return;
+    e.textContent = msg;
+    e.classList.add("show");
+    e.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+  function clearErr() {
+    var e = document.getElementById("formErr");
+    if (e) e.classList.remove("show");
+  }
+
+  function bindForm() {
+    selectedFiles = [];
+    var input = document.getElementById("f-files");
+    var drop = document.getElementById("drop");
+    var form = document.getElementById("reqForm");
+    if (!form) return;
+
+    input.addEventListener("change", function () {
+      addFiles(input.files);
+      input.value = "";
+    });
+    ["dragenter", "dragover"].forEach(function (ev) {
+      drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add("is-over"); });
+    });
+    ["dragleave", "drop"].forEach(function (ev) {
+      drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove("is-over"); });
+    });
+    drop.addEventListener("drop", function (e) {
+      if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
+    });
+
+    function addFiles(list) {
+      clearErr();
+      for (var i = 0; i < list.length; i++) {
+        if (selectedFiles.length >= S.form.maxFiles) { showErr("أقصى عدد ملفات " + S.form.maxFiles + " ملفات."); break; }
+        selectedFiles.push(list[i]);
+      }
+      var total = totalSize(selectedFiles) / 1048576;
+      if (total > S.form.maxFileMB) {
+        showErr("حجم الملفات " + total.toFixed(1) + " ميجا، والحد الأقصى " + S.form.maxFileMB + " ميجا. شيل ملف أو ابعته على واتساب بعد الطلب.");
+      }
+      renderFiles();
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      clearErr();
+      var service = document.getElementById("f-service").value;
+      var name = document.getElementById("f-name").value.trim();
+      var phone = document.getElementById("f-phone").value.trim();
+      var email = document.getElementById("f-email").value.trim();
+      var details = document.getElementById("f-details").value.trim();
+      var budget = document.getElementById("f-budget").value;
+      var deadline = document.getElementById("f-deadline").value;
+
+      if (!service) return showErr("اختار الخدمة الأول.");
+      if (name.length < 2) return showErr("اكتب اسمك.");
+      if (!/^[0-9+\s()-]{8,20}$/.test(phone)) return showErr("رقم الواتساب مش صحيح. اكتبه بالشكل ده: 01xxxxxxxxx");
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showErr("الإيميل مش صحيح.");
+      if (details.length < 15) return showErr("اكتب تفاصيل أوضح (١٥ حرف على الأقل) عشان نقدر نسعّر صح.");
+      if (totalSize(selectedFiles) / 1048576 > S.form.maxFileMB) return showErr("حجم الملفات أكبر من الحد المسموح. شيل ملف كبير وابعته على واتساب.");
+
+      var svcTitle = service === "other" ? "طلب عام / مش متأكد" : (serviceById(service) || {}).title;
+      var reqNo = makeRequestNumber();
+      var btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spin"></span> بنبعت...';
+
+      var fd = new FormData();
+      fd.append("request_number", reqNo);
+      fd.append("service", svcTitle);
+      fd.append("name", name);
+      fd.append("phone", phone);
+      fd.append("email", email || "—");
+      fd.append("budget", budget || "—");
+      fd.append("deadline", deadline || "—");
+      fd.append("details", details);
+      fd.append("_subject", "طلب جديد " + reqNo + " — " + svcTitle);
+      fd.append("_template", "table");
+      fd.append("_captcha", "false");
+      fd.append("_replyto", email || "");
+      for (var i = 0; i < selectedFiles.length; i++) fd.append("attachment", selectedFiles[i]);
+
+      fetch(S.form.endpoint, { method: "POST", body: fd, headers: { Accept: "application/json" } })
+        .then(function (r) { return r.json().catch(function () { return { success: "false" }; }); })
+        .then(function (res) {
+          if (String(res.success) === "true") {
+            try { localStorage.setItem("lastRequest", reqNo); } catch (err) {}
+            showDone(reqNo, svcTitle, name, phone, details);
+          } else {
+            fail(reqNo, svcTitle, name, phone, details, res.message);
+          }
+        })
+        .catch(function () { fail(reqNo, svcTitle, name, phone, details); });
+    });
+
+    function fail(reqNo, svcTitle, name, phone, details, msg) {
+      var btn = document.getElementById("submitBtn");
+      btn.disabled = false;
+      btn.textContent = "ابعت الطلب";
+      var text = "طلب " + reqNo + "\nالخدمة: " + svcTitle + "\nالاسم: " + name + "\nواتساب: " + phone + "\n\n" + details;
+      showErr("الطلب ماقدرش يوصل من الفورم دلوقتي. رقم طلبك جاهز — ابعته على واتساب بضغطة واحدة وهيوصلنا: " + (msg || ""));
+      var e = document.getElementById("formErr");
+      e.innerHTML += '<div style="margin-top:10px"><a class="btn btn--wa" href="' + waLink(text) + '" target="_blank" rel="noopener">ابعت الطلب على واتساب</a></div>';
+    }
+
+    function showDone(reqNo, svcTitle, name, phone, details) {
+      var text = "طلب " + reqNo + "\nالخدمة: " + svcTitle + "\nالاسم: " + name;
+      document.getElementById("formBox").innerHTML =
+        '<div class="done">' +
+          '<div class="done__ico"><svg viewBox="0 0 24 24">' + ICONS.check + "</svg></div>" +
+          "<h2>وصلنا طلبك</h2>" +
+          "<p>احتفظ برقم الطلب ده، وهو اللي هتتابع بيه.</p>" +
+          '<div class="reqno"><span style="color:var(--muted);font-size:13px">رقم الطلب</span><b id="reqNo">' + esc(reqNo) + '</b><button class="copy" id="copyNo">نسخ</button></div>' +
+          "<p>هنراجع الطلب ونبعتلك عرض سعر مكتوب على واتساب.</p>" +
+          '<div class="done__actions">' +
+            '<a class="btn btn--wa" href="' + waLink(text) + '" target="_blank" rel="noopener">' + icon("wa") + " تابع على واتساب</a>" +
+            '<a class="btn btn--ghost" href="#/">الرئيسية</a>' +
+          "</div>" +
+        "</div>";
+      var c = document.getElementById("copyNo");
+      c.addEventListener("click", function () {
+        copyText(reqNo, c);
+      });
+    }
+
+    var tb = document.getElementById("trackBtn");
+    if (tb) {
+      var ti = document.getElementById("trackInput");
+      try {
+        var last = localStorage.getItem("lastRequest");
+        if (last && !ti.value) ti.value = last;
+      } catch (err) {}
+      tb.addEventListener("click", function () { track(ti.value.trim()); });
+      ti.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); track(ti.value.trim()); } });
+    }
+  }
+
+  function copyText(txt, btn) {
+    var done = function () {
+      if (!btn) return;
+      var old = btn.textContent;
+      btn.textContent = "تم النسخ ✓";
+      btn.classList.add("is-done");
+      setTimeout(function () { btn.textContent = old; btn.classList.remove("is-done"); }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done).catch(function () { legacyCopy(txt); done(); });
+    } else { legacyCopy(txt); done(); }
+  }
+  function legacyCopy(txt) {
+    var ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  var STATUS_LABELS = {
+    new: "تم الاستلام",
+    reviewing: "تحت المراجعة",
+    quote_sent: "اتبعث عرض السعر",
+    approved: "تمت الموافقة — جاري التنفيذ",
+    in_progress: "جاري التنفيذ",
+    delivered: "تم التسليم",
+    cancelled: "ملغي"
+  };
+
+  function track(no) {
+    var out = document.getElementById("trackOut");
+    if (!out) return;
+    if (!no) { out.innerHTML = '<div class="status">اكتب رقم الطلب الأول.</div>'; return; }
+    out.innerHTML = '<div class="status">بندوّر على الطلب…</div>';
+    fetch("status.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        var rec = (data.requests || {})[no.toUpperCase()] || (data.requests || {})[no];
+        if (!rec) {
+          out.innerHTML = '<div class="status">مفيش تحديث مسجل بالرقم ده لحد الآن. لو لسه بعت الطلب، ممكن يكون تحت المراجعة — كلمنا على واتساب واكتب الرقم.<br><a class="btn btn--ghost" style="margin-top:12px" href="' +
+            waLink("متابعة طلب رقم " + no) + '" target="_blank" rel="noopener">متابعة على واتساب</a></div>';
+          return;
+        }
+        var label = STATUS_LABELS[rec.status] || rec.status;
+        out.innerHTML = '<div class="status"><div class="status__row"><span class="status__badge">' + esc(label) + "</span>" +
+          (rec.updated ? '<span style="color:var(--muted);font-size:12px">' + esc(rec.updated) + "</span>" : "") + "</div>" +
+          (rec.note ? "<div>" + esc(rec.note) + "</div>" : "") + "</div>";
+      })
+      .catch(function () {
+        out.innerHTML = '<div class="status">مش قادرين نقرا الحالة دلوقتي. كلمنا على واتساب واكتب رقم الطلب.</div>';
+      });
+  }
+
+  /* ---------- router ---------- */
+  function parseHash() {
+    var seed = "";
+    try { seed = new URLSearchParams(location.search).get("r") || ""; } catch (e) {}
+    var h = seed ? seed : (location.hash.replace(/^#/, "") || "/");
+    var qi = h.indexOf("?");
+    var path = qi >= 0 ? h.slice(0, qi) : h;
+    var query = {};
+    if (qi >= 0) {
+      h.slice(qi + 1).split("&").forEach(function (kv) {
+        var p = kv.split("=");
+        query[decodeURIComponent(p[0])] = decodeURIComponent(p[1] || "");
+      });
+    }
+    if (path === "" || path === "/") return { path: "/", key: "/", query: query };
+    return { path: path, key: path, query: query };
+  }
+
+  function render() {
+    var r = parseHash();
+    var html;
+    if (PAGES[r.key]) html = PAGES[r.key](r.query);
+    else if (/^\/services\/[^/]+$/.test(r.key)) html = PAGES["/services/:id"](r.key.split("/")[2]);
+    else html = '<section class="section"><div class="wrap center"><h1 class="h2">الصفحة مش موجودة</h1><p class="lead">بس تقدر تروح للرئيسية.</p><a class="btn btn--primary" style="margin-top:20px" href="#/">الرئيسية</a></div></section>';
+
+    app.innerHTML = html;
+
+    var activeKey = r.key.indexOf("/services") === 0 ? "#/services" : "#" + r.key;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"), function (a) {
+      a.classList.toggle("is-active", a.getAttribute("data-nav") === activeKey);
+    });
+
+    window.scrollTo({ top: 0, behavior: "auto" });
+    document.body.classList.remove("nav-open");
+
+    if (r.key === "/request") bindForm();
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (b) {
+      b.addEventListener("click", function () {
+        var el = document.getElementById(b.getAttribute("data-copy"));
+        copyText(el.textContent, b);
+      });
+    });
+
+    observe();
+    setTitle(r.key);
+  }
+
+  function setTitle(key) {
+    var b = S.brand;
+    var map = {
+      "/": b.nameAr + " — " + b.tagline,
+      "/about": "من نحن — " + b.nameAr,
+      "/services": "الخدمات — " + b.nameAr,
+      "/portfolio": "معرض الأعمال — " + b.nameAr,
+      "/tools": "أدوات الذكاء الاصطناعي — " + b.nameAr,
+      "/academy": "الأكاديمية — " + b.nameAr,
+      "/request": "اطلب خدمتك — " + b.nameAr,
+      "/contact": "تواصل معنا — " + b.nameAr
+    };
+    document.title = map[key] || b.nameAr + " — " + b.tagline;
+  }
+
+  var io = null;
+  function observe() {
+    if (!("IntersectionObserver" in window)) {
+      Array.prototype.forEach.call(document.querySelectorAll(".reveal"), function (e) { e.classList.add("in"); });
+      return;
+    }
+    if (!io) {
+      io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+        });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll(".reveal:not(.in)"), function (e) { io.observe(e); });
+  }
+
+  /* ---------- boot ---------- */
+  renderChrome();
+  window.addEventListener("hashchange", render);
+  render();
+})();
