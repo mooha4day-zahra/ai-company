@@ -228,6 +228,18 @@ window.SITE = {
       asin: "B0HVXN72CS",
       seller: "مس هند محمد",
       sellerCode: "ZAKA"
+    },
+    {
+      title: "Coloring Book: Animals and Fruits",
+      sub: "كراسة تلوين · حيوانات وفواكه · ١٣ صفحة",
+      desc: "زهرة مع القطة والأرنب والفيل وسلة فواكه للتلوين. رسومات كبيرة وواضحة، وكل رسمة في صفحة لوحدها.",
+      price: "$9.99",
+      image: "assets/product-fruits.jpg",
+      contact: "https://www.amazon.com/dp/B0HTDK5XJK",
+      amazon: "https://www.amazon.com/dp/B0HTDK5XJK",
+      asin: "B0HTDK5XJK",
+      seller: "مس هند محمد",
+      sellerCode: "ZAKA"
     }
   ],
 
