@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>دليل التشغيل — ذكاء مصر</title>
+<meta name="theme-color" content="#070B18">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=7">
+<style>
+  .guide{max-width:760px;margin:0 auto;padding:34px 20px 70px}
+  .guide__top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:30px}
+  .guide h1{font-size:clamp(26px,6vw,36px);line-height:1.25;margin-bottom:12px}
+  .guide .lead{font-size:15.5px}
+  .step-card{padding:22px;border-radius:var(--radius);background:rgba(255,255,255,.03);border:1px solid var(--line);margin-top:16px}
+  .step-card h2{font-size:18px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+  .step-card h2 span{width:28px;height:28px;flex:none;border-radius:9px;display:grid;place-items:center;font-size:14px;font-weight:600;color:#0A0F1F;background:linear-gradient(140deg,var(--brand-2),#8EF0FF)}
+  .step-card p{font-size:14.5px;color:#C4CFE8;margin-bottom:10px}
+  .step-card ol,.step-card ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+  .step-card li{font-size:14px;color:#C4CFE8;padding-inline-start:22px;position:relative;line-height:1.8}
+  .step-card li::before{content:"•";position:absolute;inset-inline-start:6px;color:var(--brand-2)}
+  .step-card b{color:#fff;font-weight:500}
+  .kbd{display:inline-block;padding:2px 8px;border-radius:7px;background:rgba(255,255,255,.08);border:1px solid var(--line-2);font-family:ui-monospace,Menlo,monospace;font-size:12.5px;direction:ltr}
+  .tip{padding:14px 16px;border-radius:12px;background:rgba(255,196,77,.10);border:1px solid rgba(255,196,77,.32);font-size:13.5px;color:#F4DFAE;margin-top:12px}
+  .guide__foot{margin-top:30px;font-size:12.5px;color:var(--muted);text-align:center}
+  pre{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;direction:ltr;text-align:left;font-size:12.5px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<div class="guide">
+  <div class="guide__top">
+    <a class="brand" href="index.html">
+      <img class="brand__mark" src="assets/logo.svg" alt="" width="36" height="36">
+      <span class="brand__txt"><span class="brand__name" data-brand-name>ذكاء مصر</span><span class="brand__en" data-brand-en>Zaka Masr</span></span>
+    </a>
+    <a class="btn btn--ghost" href="index.html">الموقع</a>
+  </div>
+
+  <h1>دليل التشغيل</h1>
+  <p class="lead">كل اللي محتاج تعرفه عشان تدير الموقع: الطلبات، الأسعار، الأعمال، والتعديلات. مش محتاج أي خبرة تقنية.</p>
+
+  <div class="step-card">
+    <h2><span>١</span> إزاي الطلب بيوصلك</h2>
+    <p>لما حد يدوس «اطلب خدمتك» ويكتب طلبه، بيجيلك <b>إيميل</b> على بريدك عنوانه:</p>
+    <ul>
+      <li><b>طلب جديد ZM-261219-4574 — اسم الخدمة</b></li>
+      <li>جوه الإيميل: رقم الطلب، الخدمة، اسم العميل، رقم واتسابه، الميزانية، الموعد، وتفاصيل الطلب.</li>
+      <li>العميل نفسه بيشوف رقم الطلب على الشاشة، ومكتوبله يبعته لك على واتساب.</li>
+    </ul>
+    <div class="tip">الملفات مش بتترفع على الموقع. العميل بياخد الرقم ويبعت الملفات على واتساب وهو كاتبه في أول الرسالة — كده بتوصل كاملة ومن غير حد أقصى للحجم.</div>
+  </div>
+
+  <div class="step-card">
+    <h2><span>٢</span> إزاي ترد بعرض سعر</h2>
+    <ol>
+      <li>اقرا الطلب في الإيميل.</li>
+      <li>كلّم العميل على واتساب على الرقم اللي كتبه (أو دوس <b>Reply</b> على الإيميل لو هو كتب إيميله).</li>
+      <li>ابعتله عرض مكتوب: الشغل بالتفصيل، المدة، والسعر النهائي.</li>
+      <li>مفيش شغل قبل ما العميل يوافق على العرض.</li>
+    </ol>
+  </div>
+
+  <div class="step-card">
+    <h2><span>٣</span> إزاي تحدد حالة الطلب</h2>
+    <p>عشان العميل يعرف طلبه وصل لفين، فيه صفحة «متابعة طلب قديم» في صفحة الطلبات. أسهل طريقة: <b>ابعتلي رقم الطلب والحالة</b> وأنا أظبطها في دقيقة.</p>
+    <p>ولو عايز تعملها بنفسك:</p>
+    <ol>
+      <li>افتح ملف <span class="kbd">status.json</span> في حساب الموقع على GitHub.</li>
+      <li>دوس علامة القلم، وضيف سطر بالرقم والحالة، ودوس <b>Commit changes</b>.</li>
+      <li>بعد دقيقة هتظهر للعميل.</li>
+    </ol>
+    <pre>{
+  "requests": {
+    "ZM-261219-4574": {
+      "status": "quote_sent",
+      "updated": "2026-12-19",
+      "note": "العرض اتبعت على واتساب"
+    }
+  }
+}</pre>
+    <p style="margin-top:12px">الحالات: <span class="kbd">new</span> تم الاستلام · <span class="kbd">reviewing</span> تحت المراجعة · <span class="kbd">quote_sent</span> اتبعث عرض السعر · <span class="kbd">in_progress</span> جاري التنفيذ · <span class="kbd">delivered</span> تم التسليم · <span class="kbd">cancelled</span> ملغي.</p>
+  </div>
+
+  <div class="step-card">
+    <h2><span>٤</span> إزاي تضيف عمل للمعرض</h2>
+    <p>أبسط طريقة: ابعتلي صورة العمل + اسمه + سطر وصف، وأنا أضيفه في دقايق.</p>
+    <p>ولو عايز تعملها بنفسك، كل حاجة في ملف واحد اسمه <span class="kbd">config.js</span>:</p>
+    <ol>
+      <li>حط الصورة في فولدر <span class="kbd">assets</span> باسم إنجليزي بسيط، مثال <span class="kbd">work-new.jpg</span>.</li>
+      <li>افتح <span class="kbd">config.js</span> ودور على <span class="kbd">portfolio</span>.</li>
+      <li>انسخ أي عمل موجود وغيّر الاسم والوصف والصورة.</li>
+      <li>دوس <b>Commit changes</b> واستنى دقيقة.</li>
+    </ol>
+  </div>
+
+  <div class="step-card">
+    <h2><span>٥</span> إزاي تغيّر خدمة أو تضيف واحدة</h2>
+    <p>نفس الملف <span class="kbd">config.js</span>، ودور على <span class="kbd">services</span>. كل خدمة سطر بالشكل ده:</p>
+    <pre>{ id: "images", icon: "image",
+  title: "اسم الخدمة",
+  short: "سطر وصف قصير",
+  bullets: ["نقطة أولى", "نقطة تانية"] }</pre>
+    <p style="margin-top:12px">الخدمة بتظهر لوحدها في: الرئيسية، صفحة الخدمات، القائمة، والفورم. الأيقونات المتاحة: <span class="kbd">image</span> <span class="kbd">play</span> <span class="kbd">pen</span> <span class="kbd">palette</span> <span class="kbd">code</span> <span class="kbd">bolt</span> <span class="kbd">chip</span> <span class="kbd">cap</span>.</p>
+  </div>
+
+  <div class="step-card">
+    <h2><span>٦</span> إزاي تغيّر اسم الشركة أو الأرقام</h2>
+    <p>نفس الملف، أول جزء فيه:</p>
+    <pre>brand: { nameAr: "ذكاء مصر", nameEn: "Zaka Masr" },
+contact: { phoneDisplay: "+20 100 478 2573",
+           whatsapp: "201004782573" }</pre>
+    <p style="margin-top:12px">الاسم بيتغيّر في الموقع كله من السطر ده لوحده: العنوان، اللوجو، الفوتر، وعنوان الإيميل.</p>
+  </div>
+
+  <div class="step-card">
+    <h2><span>٧</span> إزاي تنشر أي تعديل</h2>
+    <ol>
+      <li>افتح حساب الموقع على GitHub، ودوس على الملف اللي عايز تعدله.</li>
+      <li>علامة القلم → عدّل → <b>Commit changes</b>.</li>
+      <li>استنى دقيقة، واعمل تحديث للصفحة.</li>
+    </ol>
+  </div>
+
+  <div class="step-card">
+    <h2><span>٨</span> لو حصلت مشكلة</h2>
+    <ul>
+      <li><b>الطلب مش بيوصل:</b> ابعت طلب تجريبي من الموقع بنفسك وشوف الإيميل (بص في الـSpam كمان).</li>
+      <li><b>الموقع مش بيفتح:</b> قوللي وأنا أشوف آخر نشر.</li>
+      <li><b>عايز حاجة مش موجودة هنا:</b> قول اللي عايزه وأنا أعمله.</li>
+    </ul>
+  </div>
+
+  <p class="guide__foot">دي صفحة داخلية — مش مربوطة بقائمة الموقع ومش بتظهر في نتايج البحث.</p>
+</div>
+
+<script src="config.js?v=7"></script>
+<script>
+  Array.prototype.forEach.call(document.querySelectorAll('[data-brand-name]'), function(e){ e.textContent = window.SITE.brand.nameAr; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-brand-en]'), function(e){ e.textContent = window.SITE.brand.nameEn; });
+  document.title = 'دليل التشغيل — ' + window.SITE.brand.nameAr;
+</script>
+</body>
+</html>
