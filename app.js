@@ -436,6 +436,9 @@
             '<div class="err" id="formErr"></div>' +
             '<button class="btn btn--primary btn--block" type="submit" id="submitBtn">ابعت الطلب</button>' +
             '<p class="form__note">بالضغط على «ابعت الطلب» بياناتك بتوصلنا على واتساب/إيميل عشان نقدر نرد عليك. مش بنشاركها مع حد تاني.</p>' +
+            (S.contact.emailPublic
+              ? '<p class="form__alt">مش مرتاح للفورم؟ ابعت طلبك على إيميل <a href="mailto:' + esc(S.contact.emailPublic) + "?subject=" + encodeURIComponent("طلب خدمة — " + S.brand.nameAr) + '" dir="ltr">' + esc(S.contact.emailPublic) + "</a> واكتب فيه تفاصيل المشروع ورقم واتسابك.</p>"
+              : "") +
           "</form>" +
         "</div>" +
         '<div class="grid" style="gap:12px;align-content:start">' +
