@@ -532,15 +532,17 @@ self.onmessage = async function (ev) {
         ln.style.width = ((960 - d.x) * u) + 'px';
       }
     });
-    // keep every label inside the screen by shortening its leader line
+    // keep every label inside the screen: shorten the leader line, then shift the row
     labels.forEach(function (el) {
       var ln = el.querySelector('.ln');
-      var over = el.offsetLeft + el.offsetWidth - (W - 8);
+      var over = el.offsetLeft + el.offsetWidth - (W - 12);
       if (over > 0) {
         var cur = parseFloat(ln.style.width) || 0;
-        ln.style.width = Math.max(4, cur - over) + 'px';
+        var cut = Math.min(over, Math.max(0, cur - 4));
+        ln.style.width = (cur - cut) + 'px';
+        over -= cut;
       }
-      if (el.offsetLeft < 8) el.style.left = '8px';
+      if (over > 0) el.style.left = Math.max(8, el.offsetLeft - over) + 'px';
     });
   }
 
