@@ -359,7 +359,7 @@
     var pre = (query && query.service) || "";
     return '<section class="section"><div class="wrap">' +
       '<div class="reveal" style="margin-bottom:26px"><span class="eyebrow">اطلب خدمتك</span><h1 class="h2">ابعت طلبك، وهتاخد رقم طلب في نفس اللحظة</h1>' +
-      '<p class="lead">اكتب تفاصيلك وارفع أي ملفات تساعدنا نفهم طلبك. بنراجع الطلب ونبعتلك عرض سعر مكتوب على واتساب.</p></div>' +
+      '<p class="lead">اكتب تفاصيل طلبك هنا، وهيظهرلك رقم طلب على طول. بعدها ابعت الملفات على واتساب واكتب الرقم في أول الرسالة، وعرض السعر بيوصلك على واتساب.</p></div>' +
       '<div class="form-wrap">' +
         '<div class="form" id="formBox">' +
           '<form id="reqForm" method="post" enctype="multipart/form-data" action="' + esc(S.form.endpoint) + '" novalidate>' +
