@@ -405,3 +405,18 @@ bdi{unicode-bidi:isolate}
   .reveal{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+
+/* ---------- pricing ---------- */
+.price-card{padding:22px;border-radius:var(--radius);background:linear-gradient(170deg,rgba(18,26,51,.8),rgba(9,13,28,.8));border:1px solid var(--line);display:flex;flex-direction:column}
+.price-card h3{font-size:16.5px;margin-bottom:10px}
+.price-card__from{font-size:13.5px;color:var(--muted)}
+.price-card__from b{display:block;font-size:19px;font-weight:600;color:#fff;margin-top:3px;line-height:1.4}
+.price-card__note{font-size:12.5px;color:var(--brand-2);margin-top:6px}
+.price-card__list{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.price-card__list li{font-size:13.2px;color:#C9D4EC;padding-inline-start:16px;position:relative;line-height:1.7}
+.price-card__list li::before{content:"•";position:absolute;inset-inline-start:2px;color:var(--brand-2)}
+.price-card__not{margin-top:auto;padding-top:14px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);margin-top:16px}
+.price-card__not b{color:#E4B9B9;font-weight:500}
+.price-strong{font-size:16px;font-weight:600;color:#fff;line-height:1.5}
+.svc-hint{font-size:12.8px;color:var(--brand-2);margin-top:8px;min-height:0}
+.svc-hint:empty{display:none}
