@@ -263,26 +263,33 @@
       (/wa\.me|whatsapp/.test(p.contact || "") ? "" : " · اكتب الكود في أول رسالتك للبائع") + "</div>";
   }
 
+  function productCard(p) {
+    return '<article class="product reveal">' +
+      '<a class="product__cover" href="' + esc(p.contact || p.amazon || "#") + '" target="_blank" rel="noopener"><img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy" decoding="async"></a>' +
+      '<div class="product__body">' +
+        "<h3>" + esc(p.title) + "</h3>" +
+        '<div class="product__sub">' + esc(p.sub) + (p.format ? " · " + esc(p.format) : "") + "</div>" +
+        "<p>" + esc(p.desc) + "</p>" +
+        '<div class="product__foot">' +
+          '<span class="product__price"><bdi dir="ltr">' + esc(p.price) + "</bdi></span>" +
+          '<a class="btn btn--primary btn--sm" href="' + esc(codedLink(p)) + '" target="_blank" rel="noopener">كلم البائع</a>' +
+        "</div>" +
+        sellerCodeLine(p) +
+        (p.amazon ? '<a class="product__amazon" href="' + esc(p.amazon) + '" target="_blank" rel="noopener">شوفه على أمازون ↗</a>' : "") +
+      "</div></article>";
+  }
+
   function productsBlock() {
     return '<div class="reveal" style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between">' +
         "<div><span class=\"eyebrow\">منتجاتنا</span><h2 class=\"h2\">كتب منشورة على أمازون</h2>" +
         '<p class="lead">كتب أطفال اتعملت هنا واتنشرت على أمازون. الشراء من أمازون مباشرة.</p></div>' +
       "</div>" +
-      '<div class="grid grid--3" style="margin-top:26px">' + S.products.map(function (p) {
-        return '<article class="product reveal">' +
-          '<a class="product__cover" href="' + esc(p.contact || p.amazon || "#") + '" target="_blank" rel="noopener"><img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy" decoding="async"></a>' +
-          '<div class="product__body">' +
-            "<h3>" + esc(p.title) + "</h3>" +
-            '<div class="product__sub">' + esc(p.sub) + (p.seller ? " · " + esc(p.seller) : "") + "</div>" +
-            "<p>" + esc(p.desc) + "</p>" +
-            '<div class="product__foot">' +
-              '<span class="product__price"><bdi dir="ltr">' + esc(p.price) + "</bdi></span>" +
-              '<a class="btn btn--primary btn--sm" href="' + esc(codedLink(p)) + '" target="_blank" rel="noopener">كلم البائع</a>' +
-            "</div>" +
-            sellerCodeLine(p) +
-            (p.amazon ? '<a class="product__amazon" href="' + esc(p.amazon) + '" target="_blank" rel="noopener">شوفه على أمازون ↗</a>' : "") +
-          "</div></article>";
-      }).join("") + "</div>" +
+      S.productKinds.map(function (kind) {
+        var items = S.products.filter(function (p) { return (p.kind || "") === kind.key; });
+        if (!items.length) return "";
+        return '<h3 class="products__group">' + esc(kind.label) + "</h3>" +
+          '<div class="grid grid--3" style="margin-top:16px">' + items.map(productCard).join("") + "</div>";
+      }).join("") +
       '<p class="muted" style="font-size:12.5px;margin-top:14px">إحنا بنعرض المنتج بس: السعر زي ما البائع حاطه، والبيع والدفع بينك وبين البائع مباشرة. الموقع مش بيستلم أي فلوس من المشتري.</p>' +
       '<div class="seller-cta reveal">' +
         '<div><h3>عندك منتج تعرضه؟</h3>' +
