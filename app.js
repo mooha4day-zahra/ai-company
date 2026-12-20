@@ -119,12 +119,20 @@
         '<a class="btn btn--primary hdr__cta" href="#/request" data-nav="#/request">اطلب خدمتك</a>' +
         '<button class="burger" id="burger" type="button" aria-label="القائمة" aria-controls="mnav" aria-expanded="false"><span></span></button>' +
       "</div>" +
-      '<span class="scroll-progress" id="scrollProgress" aria-hidden="true"></span>' +
-      '<nav class="mnav" id="mnav" aria-label="قائمة الموبايل">' +
-        NAV.map(function (n) { return '<a href="' + n[0] + '">' + esc(n[1]) + "<span>" + icon("arrowLeft") + "</span></a>"; }).join("") +
-        '<a href="#/request">اطلب خدمتك<span>' + icon("arrowLeft") + "</span></a>" +
-        '<a class="btn btn--ghost btn--block" href="' + esc(fbLink()) + '" target="_blank" rel="noopener">كلّمنا على فيسبوك</a>' +
-      "</nav>";
+      '<span class="scroll-progress" id="scrollProgress" aria-hidden="true"></span>';
+
+    var prevMnav = document.getElementById("mnav");
+    if (prevMnav) prevMnav.remove();
+    var mnav = document.createElement("nav");
+    mnav.className = "mnav";
+    mnav.id = "mnav";
+    mnav.setAttribute("aria-label", "قائمة الموبايل");
+    mnav.setAttribute("aria-hidden", "true");
+    mnav.innerHTML =
+      NAV.map(function (n) { return '<a href="' + n[0] + '" data-nav="' + n[0] + '">' + esc(n[1]) + "<span>" + icon("arrowLeft") + "</span></a>"; }).join("") +
+      '<a href="#/request" data-nav="#/request">اطلب خدمتك<span>' + icon("arrowLeft") + "</span></a>" +
+      '<a class="btn btn--ghost btn--block" href="' + esc(fbLink()) + '" target="_blank" rel="noopener">كلّمنا على فيسبوك</a>';
+    header.insertAdjacentElement("afterend", mnav);
 
     var year = new Date().getFullYear();
     footer.innerHTML =
@@ -161,12 +169,14 @@
     function closeNav() {
       document.body.classList.remove("nav-open");
       burger.setAttribute("aria-expanded", "false");
+      mnav.setAttribute("aria-hidden", "true");
     }
     burger.addEventListener("click", function () {
       var open = document.body.classList.toggle("nav-open");
       burger.setAttribute("aria-expanded", open ? "true" : "false");
+      mnav.setAttribute("aria-hidden", open ? "false" : "true");
     });
-    document.getElementById("mnav").addEventListener("click", function (e) {
+    mnav.addEventListener("click", function (e) {
       if (e.target.closest("a")) closeNav();
     });
     document.addEventListener("keydown", function (e) {
@@ -389,7 +399,7 @@
     var s = serviceById(id);
     if (!s) return PAGES["/services"]();
     return '<section class="section"><div class="wrap">' +
-      '<a href="#/services" style="font-size:13.5px;color:var(--muted)">→ كل الخدمات</a>' +
+      '<a href="#/services" style="display:inline-flex;align-items:center;min-height:40px;font-size:13.5px;color:var(--muted)">→ كل الخدمات</a>' +
       '<div class="about-grid" style="margin-top:18px">' +
         "<div>" +
           '<div class="card__ico">' + icon(s.icon) + "</div>" +
@@ -571,8 +581,8 @@
             '<div class="field"><label for="f-details">تفاصيل الطلب <span class="req">*</span></label>' +
               '<textarea class="textarea" id="f-details" name="details" placeholder="اكتب: المشروع/المنتج، الجمهور، واللي محتاجه بالظبط. كل تفصيلة بتساعدنا نجيب السعر صح من أول مرة." required></textarea></div>' +
             '<div class="field"><label for="f-files">ملفات المشروع <span class="hint">(اختياري — صور أو PDF)</span></label>' +
-              '<input class="input input--file" type="file" id="f-files" name="attachment" multiple accept="image/*,application/pdf">' +
-              '<div class="field__hint">لحد ' + arNum(S.form.maxFiles) + ' ملفات، ومجموعهم ما يعدّيش ' + arNum(S.form.maxTotalMB) + ' ميجا في الطلب الواحد.</div>' +
+              '<input class="input input--file" type="file" id="f-files" name="attachment" multiple accept="image/*,application/pdf" aria-describedby="filesHint">' +
+              '<div class="field__hint" id="filesHint">لحد ' + arNum(S.form.maxFiles) + ' ملفات، ومجموعهم ما يعدّيش ' + arNum(S.form.maxTotalMB) + ' ميجا في الطلب الواحد.</div>' +
               '<ul class="file-list" id="fileList"></ul>' +
               '<div class="upload-note"><p><b>ملفات أكبر من ' + arNum(S.form.maxTotalMB) + ' ميجا؟</b> ابعت الطلب من غيرها وخد رقمك، وبعدها ابعت الملفات على الإيميل <bdi dir="ltr">' + esc(S.contact.emailPublic) + '</bdi> واكتب رقم الطلب في الموضوع — أو ابعت لينك درايف/وي ترانسفر على نفس الإيميل.</p>' +
               '<a class="btn btn--ghost" href="' + esc(mailLink("ملفات طلب — اكتب رقم الطلب هنا")) + '">' + icon("mail") + ' ابعت الملفات على الإيميل</a></div></div>' +
@@ -626,9 +636,9 @@
       el.classList.add("is-invalid");
       el.setAttribute("aria-invalid", "true");
       try { el.focus({ preventScroll: true }); } catch (err) {}
-      el.scrollIntoView({ block: "center", behavior: "smooth" });
+      el.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" });
     } else {
-      e.scrollIntoView({ block: "center", behavior: "smooth" });
+      e.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" });
     }
   }
   function clearErr() {
@@ -868,6 +878,13 @@
     return { path: path, key: path, query: query };
   }
 
+  var hasRendered = false;
+  var artCard = null;
+  var scrollMax = 1;
+  function updateScrollMetrics() {
+    scrollMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  }
+
   function render() {
     var r = parseHash();
     var html;
@@ -875,7 +892,9 @@
     else if (/^\/services\/[^/]+$/.test(r.key)) html = PAGES["/services/:id"](r.key.split("/")[2]);
     else html = '<section class="section"><div class="wrap center"><h1 class="h2">الصفحة مش موجودة</h1><p class="lead">بس تقدر تروح للرئيسية.</p><a class="btn btn--primary" style="margin-top:20px" href="#/">الرئيسية</a></div></section>';
 
+    if (io) io.disconnect();
     app.innerHTML = html;
+    artCard = app.querySelector(".art-card");
 
     var activeKey = r.key.indexOf("/services") === 0 ? "#/services" : (r.key === "/samples" ? "#/portfolio" : "#" + r.key);
     Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"), function (a) {
@@ -892,6 +911,8 @@
     document.body.classList.remove("nav-open");
     var bg = document.getElementById("burger");
     if (bg) bg.setAttribute("aria-expanded", "false");
+    var mn = document.getElementById("mnav");
+    if (mn) mn.setAttribute("aria-hidden", "true");
 
     if (r.key === "/request") bindForm(!!(r.query && r.query.type === "seller"));
 
@@ -903,7 +924,13 @@
     });
 
     observe();
+    updateScrollMetrics();
     setTitle(r.key, r.query);
+    if (hasRendered) {
+      try { app.focus({ preventScroll: true }); } catch (e) {}
+    } else {
+      hasRendered = true;
+    }
   }
 
   var DESCRIPTIONS = {
@@ -954,7 +981,24 @@
   }
 
   var io = null;
-  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduceMQ = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  var reduceMotion = !!(reduceMQ && reduceMQ.matches);
+  function onReduceChange(e) {
+    reduceMotion = !!e.matches;
+    if (reduceMotion) {
+      Array.prototype.forEach.call(document.querySelectorAll(".reveal:not(.in)"), function (el) {
+        el.classList.add("in");
+      });
+      if (io) io.disconnect();
+      if (artCard) artCard.style.setProperty("--hero-shift", "0px");
+      var prog = document.getElementById("scrollProgress");
+      if (prog) prog.style.setProperty("--scroll-p", "0");
+    }
+  }
+  if (reduceMQ) {
+    if (reduceMQ.addEventListener) reduceMQ.addEventListener("change", onReduceChange);
+    else if (reduceMQ.addListener) reduceMQ.addListener(onReduceChange);
+  }
   function observe() {
     var nodes = Array.prototype.slice.call(document.querySelectorAll(".reveal:not(.in)"));
     nodes.forEach(function (el) {
@@ -993,28 +1037,42 @@
         var y = window.scrollY || window.pageYOffset || 0;
         header.classList.toggle("is-scrolled", y > 12);
         if (!reduceMotion) {
-          var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-          var p = Math.min(1, Math.max(0, y / max));
+          var p = Math.min(1, Math.max(0, y / scrollMax));
           if (progress) progress.style.setProperty("--scroll-p", p.toFixed(4));
-          var art = document.querySelector(".art-card");
-          if (art && window.innerWidth >= 640) {
+          if (artCard && window.innerWidth >= 640 && y < window.innerHeight * 1.4) {
             var shift = Math.min(20, Math.max(-20, y * 0.045));
-            art.style.setProperty("--hero-shift", shift.toFixed(1) + "px");
+            artCard.style.setProperty("--hero-shift", shift.toFixed(1) + "px");
           }
         }
         ticking = false;
       });
     }
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", updateScrollMetrics, { passive: true });
+    if ("ResizeObserver" in window) {
+      var ro = new ResizeObserver(updateScrollMetrics);
+      ro.observe(app);
+    }
     onScroll();
 
-    if (!reduceMotion && window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    if (window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      var glowRaf = false;
+      var lastEl = null, lastX = 0, lastY = 0;
       document.addEventListener("pointermove", function (e) {
+        if (reduceMotion) return;
         var el = e.target && e.target.closest ? e.target.closest(".card, .price-card, .course") : null;
         if (!el) return;
-        var r = el.getBoundingClientRect();
-        el.style.setProperty("--mx", (e.clientX - r.left).toFixed(0) + "px");
-        el.style.setProperty("--my", (e.clientY - r.top).toFixed(0) + "px");
+        lastEl = el; lastX = e.clientX; lastY = e.clientY;
+        if (glowRaf) return;
+        glowRaf = true;
+        requestAnimationFrame(function () {
+          if (lastEl) {
+            var r = lastEl.getBoundingClientRect();
+            lastEl.style.setProperty("--mx", (lastX - r.left).toFixed(0) + "px");
+            lastEl.style.setProperty("--my", (lastY - r.top).toFixed(0) + "px");
+          }
+          glowRaf = false;
+        });
       }, { passive: true });
     }
   }
