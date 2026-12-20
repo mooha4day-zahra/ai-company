@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=18">
+<link rel="stylesheet" href="styles.css?v=19">
 <style>
   .guide{max-width:760px;margin:0 auto;padding:34px 20px 70px}
   .guide__top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:30px}
@@ -100,8 +100,9 @@
 
   <div class="step-card">
     <h2><span>٥</span> إزاي تضيف كتاب في «منتجاتنا»</h2>
-    <p>كل كتبك اللي بتتباع على أمازون موجودة في صفحة <b>منتجاتنا</b>: الغلاف، السعر، لينك أمازون، وكود البائع <span class="kbd">ZAKA</span>. كلهم في <span class="kbd">config.js</span> تحت <span class="kbd">products</span>:</p>
-    <pre>{ title: "اسم الكتاب زي ما هو على أمازون",
+    <p>كل كتبك اللي بتتباع على أمازون موجودة في صفحة <b>منتجاتنا</b>: الغلاف، الاسم بالعربي، الاسم زي ما هو على أمازون، السعر، ولينك الشراء. كلهم في <span class="kbd">config.js</span> تحت <span class="kbd">products</span>:</p>
+    <pre>{ titleAr: "اسم الكتاب بالعربي",
+  title: "اسم الكتاب زي ما هو على أمازون",
   kind: "colouring",
   sub: "سطر صغير تحت الاسم",
   desc: "وصف في سطر أو اتنين",
@@ -114,7 +115,7 @@
       <li><b>price</b>: السعر زي ما هو ظاهر على أمازون بالدولار. مفيش سعر بنخترعه.</li>
       <li><b>image</b>: صورة الغلاف في فولدر <span class="kbd">assets</span>.</li>
     </ul>
-    <div class="tip">لو كتاب مش لاقي له صفحة على أمازون أو الـASIN غلط، سيبه برة لحد ما نتأكد منه. والقسم بيتقسم لوحده تحت عناوين: كراسات تعليمية / كتب تلوين.</div>
+    <div class="tip">لو كتاب مش لاقي له صفحة على أمازون، سيبه برة لحد ما نتأكد منه. وكل كتاب لازم يكون فيه لينك صفحته (amazon.com/dp/…) عشان زر «اشترِ من أمازون» يشتغل.</div>
   </div>
 
   <div class="step-card">
@@ -143,7 +144,7 @@
       <li><b>notIncluded</b>: اللي مش داخل في السعر.</li>
     </ul>
     <p style="margin-top:12px">غيّر الأرقام بس، وكل حاجة بتتحدّث لوحدها في ثلاث أماكن: صفحة <b>الأسعار</b>، صفحة الخدمة، وصفحة الطلب جنب اختيار الخدمة.</p>
-    <div class="tip">سيب الأرقام عربية زي ما هي (٢٥٠ مش 250) — الموقع بيضبط اتجاهها لوحده. ولو غيّرت رقم في مكان واحد بس، غيّره في السطر بتاعه هنا ومش هتحتاج تعدّل حاجة تانية.</div>
+    <div class="tip">سيب الأرقام عربية زي ما هي (٢٥٠ مش 250) — الموقع بيضبط اتجاهها لوحده. ولو غيّرت رقم في مكان واحد بس، غيّره في السطر بتاعه هنا ومش هتحتاج تعدّل شيء آخر.</div>
   </div>
 
   <div class="step-card">
@@ -176,7 +177,7 @@ contact: { emailPublic: "zakamasr@outlook.com",
   <p class="guide__foot">دي صفحة داخلية — مش مربوطة بقائمة الموقع ومش بتظهر في نتايج البحث.</p>
 </div>
 
-<script src="config.js?v=18"></script>
+<script src="config.js?v=19"></script>
 <script>
   Array.prototype.forEach.call(document.querySelectorAll('[data-brand-name]'), function(e){ e.textContent = window.SITE.brand.nameAr; });
   Array.prototype.forEach.call(document.querySelectorAll('[data-brand-en]'), function(e){ e.textContent = window.SITE.brand.nameEn; });
