@@ -606,7 +606,10 @@
 
     var fileInput = document.getElementById("f-files");
     var fileList = document.getElementById("fileList");
-    function mb(bytes) { return (bytes / 1048576).toFixed(1) + " ميجا"; }
+    function mb(bytes) {
+      if (bytes < 1048576) return Math.max(1, Math.round(bytes / 1024)) + " كيلو";
+      return (bytes / 1048576).toFixed(1) + " ميجا";
+    }
     function pickedFiles() { return fileInput && fileInput.files ? Array.prototype.slice.call(fileInput.files) : []; }
     function filesError() {
       var files = pickedFiles();
