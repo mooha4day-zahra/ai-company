@@ -195,6 +195,7 @@ window.SITE = {
   products: [
     {
       title: "Arabic Letters Workbook: My Arabic Letters with Zahra",
+      kind: "workbooks",
       sub: "كراسة الحروف العربية · ٢٨ حرف",
       desc: "كل حرف في صفحات لوحده: حرف كبير للتلوين، صور لكلمات بتبدأ بالحرف، وتدريب كتابة.",
       price: "$15.00",
@@ -202,11 +203,12 @@ window.SITE = {
       contact: "https://www.amazon.com/dp/B0HVVG16YS",
       amazon: "https://www.amazon.com/dp/B0HVVG16YS",
       asin: "B0HVVG16YS",
-      seller: "مس هند محمد",
+      seller: "ذكاء مصر",
       sellerCode: "ZAKA"
     },
     {
       title: "Animals with Zahra: 30 Animals to Colour and Learn",
+      kind: "colouring",
       sub: "٣٠ حيوان · صفحة ملونة + صفحة تلوين",
       desc: "كل حيوان له صفحة ملونة باسمه بحروف كبيرة، وقصادها نفس الرسمة خطوط للتلوين.",
       price: "$11.99",
@@ -214,23 +216,25 @@ window.SITE = {
       contact: "https://www.amazon.com/dp/B0HVXQFLJC",
       amazon: "https://www.amazon.com/dp/B0HVXQFLJC",
       asin: "B0HVXQFLJC",
-      seller: "مس هند محمد",
+      seller: "ذكاء مصر",
       sellerCode: "ZAKA"
     },
     {
-      title: "Zahra and Friends: A Christmas Colouring Book",
-      sub: "٢٤ صورة كريسماس · نسخة ملونة + خطوط",
-      desc: "كل مشهد مرتين: نسخة ملونة تتشاف مع بعض، ونفس المشهد خطوط للتلوين. من ٣ لـ٨ سنين.",
-      price: "$15.00",
-      image: "assets/product-christmas.jpg",
-      contact: "https://www.amazon.com/dp/B0HVXN72CS",
-      amazon: "https://www.amazon.com/dp/B0HVXN72CS",
-      asin: "B0HVXN72CS",
-      seller: "مس هند محمد",
+      title: "Toy Friends: Cartoon and Toys Coloring Book",
+      kind: "colouring",
+      sub: "ألعاب وشخصيات كرتون · كتاب تلوين",
+      desc: "شخصيات كرتون وألعاب للتلوين، برسومات كبيرة وواضحة تناسب الإيد الصغيرة.",
+      price: "$9.99",
+      image: "assets/product-toys.jpg",
+      contact: "https://www.amazon.com/dp/B0HTD3CYPG",
+      amazon: "https://www.amazon.com/dp/B0HTD3CYPG",
+      asin: "B0HTD3CYPG",
+      seller: "ذكاء مصر",
       sellerCode: "ZAKA"
     },
     {
       title: "Coloring Book: Animals and Fruits",
+      kind: "colouring",
       sub: "كراسة تلوين · حيوانات وفواكه · ١٣ صفحة",
       desc: "زهرة مع القطة والأرنب والفيل وسلة فواكه للتلوين. رسومات كبيرة وواضحة، وكل رسمة في صفحة لوحدها.",
       price: "$9.99",
@@ -238,10 +242,30 @@ window.SITE = {
       contact: "https://www.amazon.com/dp/B0HTDK5XJK",
       amazon: "https://www.amazon.com/dp/B0HTDK5XJK",
       asin: "B0HTDK5XJK",
-      seller: "مس هند محمد",
+      seller: "ذكاء مصر",
+      sellerCode: "ZAKA"
+    },
+    {
+      title: "Zahra and Friends: A Christmas Colouring Book",
+      kind: "colouring",
+      sub: "٢٤ صورة كريسماس · نسخة ملونة + خطوط",
+      desc: "كل مشهد مرتين: نسخة ملونة تتشاف مع بعض، ونفس المشهد خطوط للتلوين. من ٣ لـ٨ سنين.",
+      price: "$15.00",
+      image: "assets/product-christmas.jpg",
+      contact: "https://www.amazon.com/dp/B0HVXN72CS",
+      amazon: "https://www.amazon.com/dp/B0HVXN72CS",
+      asin: "B0HVXN72CS",
+      seller: "ذكاء مصر",
       sellerCode: "ZAKA"
     }
   ],
+
+  /* ترتيب أقسام منتجاتنا */
+  productKinds: [
+    { key: "workbooks", label: "كراسات تعليمية" },
+    { key: "colouring", label: "كتب تلوين" }
+  ],
+
 
   /* ---------- ٦ ب) نماذج أعمالنا ---------- */
   samples: [
