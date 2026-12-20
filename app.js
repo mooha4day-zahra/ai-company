@@ -145,7 +145,7 @@
   function ctaBand() {
     return '<div class="band reveal">' +
       "<h2>عندك فكرة أو مشروع؟ خلينا نبدأ</h2>" +
-      "<p>ابعت تفاصيل طلبك في دقيقة، وهيظهرلك رقم طلب على طول، وبنرد عليك في أقرب وقت.</p>" +
+      "<p>ابعت تفاصيل طلبك في دقيقة، وهيظهرلك رقم طلب على طول، وبنرد عليك خلال ٢٤ ساعة من أيام العمل (السبت–الخميس).</p>" +
       '<div class="band__actions">' +
         '<a class="btn btn--primary" href="#/request">اطلب خدمتك</a>' +
         '<a class="btn btn--ghost" href="' + fbLink() + '" target="_blank" rel="noopener">' + icon("facebook") + " كلّمنا على فيسبوك</a>" +
@@ -463,6 +463,7 @@
           '<div class="course__meta">' +
             '<div class="course__price">' + bdiNums(c.price || "") + "</div>" +
             (c.format ? '<div class="course__line">' + esc(c.format) + "</div>" : "") +
+            (c.duration ? '<div class="course__line">' + esc(c.duration) + "</div>" : "") +
             (c.bundle ? '<div class="course__line">' + bdiNums(c.bundle) + "</div>" : "") +
           "</div></div>";
       }).join("") + "</div>" +
@@ -477,7 +478,8 @@
     var c = S.contact;
     return '<section class="section"><div class="wrap">' +
       '<div class="reveal"><span class="eyebrow">تواصل</span><h1 class="h2">كلّمنا</h1>' +
-      '<p class="lead">أسرع طريقة للرد: ابعت من صفحة «اطلب خدمتك» وهتاخد رقم طلب في نفس اللحظة. ولو عندك سؤال بسيط، الإيميل أو صفحة فيسبوك بيوصلوا لنفس المكان.</p></div>' +
+      '<p class="lead">أسرع طريقة للرد: ابعت من صفحة «اطلب خدمتك» وهتاخد رقم طلب في نفس اللحظة. ولو عندك سؤال بسيط، الإيميل أو صفحة فيسبوك بيوصلوا لنفس المكان.</p>' +
+      '<p class="lead" style="margin-top:10px">بنرد على أي طلب خلال ٢٤ ساعة من أيام العمل (السبت–الخميس).</p></div>' +
       '<div class="grid grid--2" style="margin-top:30px">' +
         '<a class="contact-card reveal" href="' + mailLink("استفسار عن خدمة") + '"><div class="contact-card__ico">' + icon("mail") + '</div><div><h3>إيميل</h3><b dir="ltr">' + esc(c.emailPublic) + "</b></div></a>" +
         '<a class="contact-card reveal" href="' + fbLink() + '" target="_blank" rel="noopener"><div class="contact-card__ico">' + icon("facebook") + '</div><div><h3>فيسبوك</h3><b>ابعت لنا رسالة على الصفحة</b></div></a>' +
