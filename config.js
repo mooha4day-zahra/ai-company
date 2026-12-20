@@ -294,7 +294,7 @@ window.SITE = {
     {
       title: "تصميم إعلان",
       caption: "بوستر إعلان لمنتج قهوة بمقاس منشور إنستجرام.",
-      images: ["assets/sample-ad.jpg"],
+      images: ["assets/sample-ad-v2.jpg"],
       alt: "نموذج بوستر إعلاني لمنتج قهوة"
     },
     {
