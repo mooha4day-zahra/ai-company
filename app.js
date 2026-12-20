@@ -288,7 +288,7 @@
         var items = S.products.filter(function (p) { return (p.kind || "") === kind.key; });
         if (!items.length) return "";
         return '<h3 class="products__group">' + esc(kind.label) + "</h3>" +
-          '<div class="grid grid--3" style="margin-top:16px">' + items.map(productCard).join("") + "</div>";
+          '<div class="products__grid">' + items.map(productCard).join("") + "</div>";
       }).join("") +
       '<p class="muted" style="font-size:12.5px;margin-top:14px">إحنا بنعرض المنتج بس: السعر زي ما البائع حاطه، والبيع والدفع بينك وبين البائع مباشرة. الموقع مش بيستلم أي فلوس من المشتري.</p>' +
       '<div class="seller-cta reveal">' +
