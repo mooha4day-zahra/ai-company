@@ -541,3 +541,13 @@ bdi{unicode-bidi:isolate}
 @media (max-width:639px){
   .hero__art{display:none}
 }
+
+/* ---- ملفات الطلب ---- */
+.input--file{padding:9px 12px;cursor:pointer;font-size:13.5px;color:#C9D4EC}
+.input--file::file-selector-button{margin-inline-end:10px;padding:7px 14px;border:1px solid var(--line-2);border-radius:10px;background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:13px;cursor:pointer}
+.input--file::file-selector-button:hover{background:rgba(255,255,255,.12)}
+.file-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.file-list:empty{display:none}
+.file-list li{display:flex;justify-content:space-between;gap:12px;font-size:12.8px;color:var(--muted);border-bottom:1px dashed rgba(255,255,255,.08);padding-bottom:6px}
+.file-list li b{color:#fff;font-weight:500;word-break:break-word}
+.file-list__total{border-bottom:0;color:#fff}

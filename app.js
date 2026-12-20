@@ -503,7 +503,7 @@
     return '<section class="section"><div class="wrap">' +
       '<div class="reveal" style="margin-bottom:26px"><span class="eyebrow">اطلب خدمتك</span><h1 class="h2">ابعت طلبك، وهتاخد رقم طلب في نفس اللحظة</h1>' +
       (seller ? '<div class="seller-note">ده طلب عرض منتج للبيع. اكتب اسم المنتج، وصفه في سطر، السعر، ولينك الشراء لو موجود — وهيوصلك على الإيميل بنفس الرقم.</div>' : '') +
-      '<p class="lead">اكتب تفاصيل طلبك هنا، وهيظهرلك رقم طلب على طول. بعدها ابعت الملفات على الإيميل واكتب الرقم في الموضوع، وعرض السعر بيوصلك على الإيميل أو فيسبوك.</p></div>' +
+      '<p class="lead">اكتب تفاصيل طلبك هنا، وتقدر ترفع ملفاتك مع الطلب على طول، وهيظهرلك رقم طلب في نفس اللحظة. عرض السعر بيوصلك على الإيميل أو فيسبوك.</p></div>' +
       '<div class="form-wrap">' +
         '<div class="form" id="formBox">' +
           '<form id="reqForm" method="post" enctype="multipart/form-data" action="' + esc(S.form.endpoint) + '" novalidate>' +
@@ -531,8 +531,11 @@
             '<div class="field"><label for="f-deadline">محتاجه إمتى؟ <span class="hint">(اختياري)</span></label><input class="input" id="f-deadline" name="deadline" type="text" inputmode="numeric" placeholder="يوم / شهر / سنة" autocomplete="off"><div class="field__hint">مثال: <bdi dir="ltr">٢٥ / ١٢ / ٢٠٢٦</bdi> — أو اكتب «مش مستعجل».</div></div>' +
             '<div class="field"><label for="f-details">تفاصيل الطلب <span class="req">*</span></label>' +
               '<textarea class="textarea" id="f-details" name="details" placeholder="اكتب: المشروع/المنتج، الجمهور، واللي محتاجه بالظبط. كل تفصيلة بتساعدنا نجيب السعر صح من أول مرة." required></textarea></div>' +
-            '<div class="field"><label>ملفات المشروع <span class="hint">(اختياري)</span></label>' +
-              '<div class="upload-note"><p><b>إمتى تبعت الملفات؟</b> ابعت الطلب الأول وخد رقمك، وبعدها ابعت الملفات على الإيميل <bdi dir="ltr">' + esc(S.contact.emailPublic) + '</bdi> واكتب رقم الطلب في موضوع الرسالة — كده الملفات بتوصل مربوطة برقم طلبك. لو الملفات كبيرة، ابعت لينك درايف أو وي ترانسفر على نفس الإيميل.</p>' +
+            '<div class="field"><label for="f-files">ملفات المشروع <span class="hint">(اختياري — صور أو PDF)</span></label>' +
+              '<input class="input input--file" type="file" id="f-files" name="attachment" multiple accept="image/*,application/pdf">' +
+              '<div class="field__hint">لحد ' + arNum(S.form.maxFiles) + ' ملفات، ومجموعهم ما يعدّيش ' + arNum(S.form.maxTotalMB) + ' ميجا في الطلب الواحد.</div>' +
+              '<ul class="file-list" id="fileList"></ul>' +
+              '<div class="upload-note"><p><b>ملفات أكبر من ' + arNum(S.form.maxTotalMB) + ' ميجا؟</b> ابعت الطلب من غيرها وخد رقمك، وبعدها ابعت الملفات على الإيميل <bdi dir="ltr">' + esc(S.contact.emailPublic) + '</bdi> واكتب رقم الطلب في الموضوع — أو ابعت لينك درايف/وي ترانسفر على نفس الإيميل.</p>' +
               '<a class="btn btn--ghost" href="' + esc(mailLink("ملفات طلب — اكتب رقم الطلب هنا")) + '">' + icon("mail") + ' ابعت الملفات على الإيميل</a></div></div>' +
             '<input type="hidden" name="_subject" id="f-subject" value="طلب جديد">' +
             '<input type="hidden" name="_next" id="f-next" value="">' +
@@ -552,7 +555,7 @@
         "</div>" +
         '<div class="grid" style="gap:12px;align-content:start">' +
           '<div class="aside-card"><h3>إيه اللي بيحصل بعد كده</h3><ol>' +
-            "<li><b>١. رقم طلب فوري</b>بيظهر على الشاشة، وتقدر تحتفظ بيه وتتابع بيه. وابعت الملفات بعدها على الإيميل بنفس الرقم.</li>" +
+            "<li><b>١. رقم طلب فوري</b>بيظهر على الشاشة، وتقدر تحتفظ بيه وتتابع بيه. وملفاتك بتروح مع الطلب على طول.</li>" +
             "<li><b>٢. مراجعة</b>بنقرأ طلبك وملفاتك، ولو فيه حاجة ناقصة بنسأل.</li>" +
             "<li><b>٣. عرض سعر</b>مكتوب: الشغل بالتفصيل، المدة، والسعر النهائي.</li>" +
             "<li><b>٤. الموافقة والبدء</b>مفيش شغل قبل ما توافق على العرض.</li>" +
@@ -601,8 +604,48 @@
     }
     if (svcSel) { svcSel.addEventListener("change", refreshHint); refreshHint(); }
 
+    var fileInput = document.getElementById("f-files");
+    var fileList = document.getElementById("fileList");
+    function mb(bytes) { return (bytes / 1048576).toFixed(1) + " ميجا"; }
+    function pickedFiles() { return fileInput && fileInput.files ? Array.prototype.slice.call(fileInput.files) : []; }
+    function filesError() {
+      var files = pickedFiles();
+      if (!files.length) return "";
+      if (files.length > S.form.maxFiles) {
+        return "أقصى عدد ملفات " + arNum(S.form.maxFiles) + " — شيل " + arNum(files.length - S.form.maxFiles) + " ملف وكمل.";
+      }
+      for (var i = 0; i < files.length; i++) {
+        if (files[i].size > S.form.maxFileMB * 1048576) {
+          return "الملف «" + files[i].name + "» أكبر من " + arNum(S.form.maxFileMB) + " ميجا. شيله وابعته على الإيميل بعد الطلب.";
+        }
+      }
+      var total = files.reduce(function (a, f) { return a + f.size; }, 0);
+      if (total > S.form.maxTotalMB * 1048576) {
+        return "مجموع الملفات " + mb(total) + " — الحد " + arNum(S.form.maxTotalMB) + " ميجا في الطلب الواحد. شيل ملف أو ابعتهم على الإيميل.";
+      }
+      return "";
+    }
+    function renderFiles() {
+      if (!fileList) return;
+      var files = pickedFiles();
+      if (!files.length) { fileList.innerHTML = ""; return; }
+      var total = files.reduce(function (a, f) { return a + f.size; }, 0);
+      fileList.innerHTML = files.map(function (f) {
+        return "<li><b>" + esc(f.name) + "</b><span>" + mb(f.size) + "</span></li>";
+      }).join("") + "<li class=\"file-list__total\"><b>الإجمالي</b><span>" + mb(total) + "</span></li>";
+    }
+    if (fileInput) {
+      fileInput.addEventListener("change", function () {
+        renderFiles();
+        var fe = filesError();
+        if (fe) showErr(fe); else clearErr();
+      });
+    }
+
     form.addEventListener("submit", function (e) {
       clearErr();
+      var fileErr = filesError();
+      if (fileErr) { e.preventDefault(); return showErr(fileErr); }
       var service = document.getElementById("f-service").value;
       var name = document.getElementById("f-name").value.trim();
       var phoneEl = document.getElementById("f-phone");
