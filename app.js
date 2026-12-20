@@ -45,21 +45,23 @@
   }
 
   var ICONS = {
-    image: '<path d="M3 5.5A2.5 2.5 0 0 1 5.5 3h13A2.5 2.5 0 0 1 21 5.5v13A2.5 2.5 0 0 1 18.5 21h-13A2.5 2.5 0 0 1 3 18.5v-13Z"/><circle cx="8.5" cy="9" r="1.6"/><path d="m4 17 4.5-4.5 3 3L15 11l5 5"/>',
-    play: '<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m10 9.5 4.5 2.5L10 14.5z"/>',
-    pen: '<path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="m14.5 6.5 3 3"/>',
-    palette: '<circle cx="12" cy="12" r="9"/><circle cx="9" cy="9.5" r="1.2"/><circle cx="15" cy="9.5" r="1.2"/><circle cx="9.5" cy="15" r="1.2"/><path d="M12 21a3 3 0 0 1 0-6"/>',
-    code: '<path d="m9 8-4 4 4 4"/><path d="m15 8 4 4-4 4"/>',
-    bolt: '<path d="M13 2 4.5 13.5H11l-1 8.5L19 10h-6.5L13 2Z"/>',
-    chip: '<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v3M14 3v3M10 18v3M14 18v3M3 10h3M3 14h3M18 10h3M18 14h3"/>',
-    cap: '<path d="m2.5 8.5 9.5-5 9.5 5-9.5 5-9.5-5Z"/><path d="M6.5 10.8V16c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-5.2"/>',
-    web: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18Z"/>',
+    image: '<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m4.2 17.5 4.8-4.8a1.5 1.5 0 0 1 2.1 0L14 15.6l2.4-2.4a1.5 1.5 0 0 1 2.1 0l2 2"/>',
+    play: '<rect x="2.5" y="4.5" width="19" height="15" rx="3.5"/><path d="M10.2 9.2v5.6a.6.6 0 0 0 .92.5l4.4-2.8a.6.6 0 0 0 0-1l-4.4-2.8a.6.6 0 0 0-.92.5Z"/>',
+    pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/><path d="m14.5 5.5 3 3"/>',
+    palette: '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.2 0-1.1.9-2 2-2h2.2a3.8 3.8 0 0 0 3.8-3.8C21 6.3 17 3 12 3Z"/><circle cx="8.2" cy="10.2" r="1"/><circle cx="11.5" cy="7.2" r="1"/><circle cx="15.8" cy="8.5" r="1"/>',
+    code: '<path d="m8.5 8-4.5 4 4.5 4"/><path d="m15.5 8 4.5 4-4.5 4"/><path d="m13.5 5.5-3 13"/>',
+    bolt: '<path d="M13.2 2.5 4.8 13.1a.6.6 0 0 0 .47.97h5.4l-1.1 7.43a.5.5 0 0 0 .9.37l8.73-10.97a.6.6 0 0 0-.47-.97h-5.4l.77-6.98a.5.5 0 0 0-.9-.45Z"/>',
+    chip: '<rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/><rect x="10" y="10" width="4" height="4" rx=".8"/><path d="M9.5 3v3.5M14.5 3v3.5M9.5 17.5V21M14.5 17.5V21M3 9.5h3.5M3 14.5h3.5M17.5 9.5H21M17.5 14.5H21"/>',
+    cap: '<path d="m2.5 9 9.5-4.5L21.5 9 12 13.5 2.5 9Z"/><path d="M6.5 11v4.8c0 1.8 2.5 3.2 5.5 3.2s5.5-1.4 5.5-3.2V11"/><path d="M21.5 9v5.5"/>',
+    web: '<circle cx="12" cy="12" r="9"/><path d="M3.2 12h17.6"/><path d="M12 3c2.5 2.4 3.8 5.6 3.8 9s-1.3 6.6-3.8 9c-2.5-2.4-3.8-5.6-3.8-9S9.5 5.4 12 3Z"/>',
     phone: '<path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3.5 5.2 2 2 0 0 1 5.5 3Z"/>',
-    mail: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/>',
-    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3.5 2"/>',
-    pin: '<path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7.2 7.4 5.2a1.9 1.9 0 0 0 2.2 0l7.4-5.2"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7.2V12l3.2 2"/>',
+    pin: '<path d="M12 21s6.8-5.4 6.8-10.8a6.8 6.8 0 1 0-13.6 0C5.2 15.6 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/>',
     wa: '<path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3.5 20.5l1.4-4.3A8.5 8.5 0 1 1 20.5 11.6Z"/><path d="M8.8 8.2c.3-.6.6-.6 1-.6h.5c.2 0 .4 0 .6.5l.7 1.6c.1.3 0 .5-.1.7l-.4.5c-.2.2-.2.4 0 .7a6 6 0 0 0 2.6 2.2c.3.1.5.1.7-.1l.5-.6c.2-.2.4-.2.7-.1l1.5.7c.3.1.5.2.5.4a1.7 1.7 0 0 1-1.2 1.6 3.4 3.4 0 0 1-2-.2 10 10 0 0 1-4.9-4.3 3.4 3.4 0 0 1-.3-2.4Z"/>',
-    check: '<path d="m4 12.5 5 5L20 6.5"/>',
+    check: '<circle cx="12" cy="12" r="9"/><path d="m8.4 12.2 2.4 2.4 4.8-4.9"/>',
+    arrowLeft: '<path d="M19 12H5"/><path d="m11 6-6 6 6 6"/>',
+    arrowUpRight: '<path d="M7 17 17 7"/><path d="M8 7h9v9"/>',
     facebook: '<path d="M14.6 4.2h-2.1c-1.8 0-2.8 1.1-2.8 2.9V10H7.4v2.7h2.3V21h2.9v-8.3h2.6l.4-2.7h-3V7.4c0-.5.2-.7.8-.7h2.2V4.2Z"/>'
   };
   var IMG_SIZES = {
@@ -84,7 +86,7 @@
     return d ? ' width="' + d[0] + '" height="' + d[1] + '"' : "";
   }
   function icon(name, cls) {
-    return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"' + (cls ? ' class="' + cls + '"' : "") + ">" + (ICONS[name] || ICONS.bolt) + "</svg>";
+    return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"' + (cls ? ' class="' + cls + '"' : "") + ">" + (ICONS[name] || ICONS.bolt) + "</svg>";
   }
 
   /* ---------- header / footer ---------- */
@@ -117,9 +119,10 @@
         '<a class="btn btn--primary hdr__cta" href="#/request" data-nav="#/request">اطلب خدمتك</a>' +
         '<button class="burger" id="burger" type="button" aria-label="القائمة" aria-controls="mnav" aria-expanded="false"><span></span></button>' +
       "</div>" +
+      '<span class="scroll-progress" id="scrollProgress" aria-hidden="true"></span>' +
       '<nav class="mnav" id="mnav" aria-label="قائمة الموبايل">' +
-        NAV.map(function (n) { return '<a href="' + n[0] + '">' + esc(n[1]) + "<span>←</span></a>"; }).join("") +
-        '<a href="#/request">اطلب خدمتك<span>←</span></a>' +
+        NAV.map(function (n) { return '<a href="' + n[0] + '">' + esc(n[1]) + "<span>" + icon("arrowLeft") + "</span></a>"; }).join("") +
+        '<a href="#/request">اطلب خدمتك<span>' + icon("arrowLeft") + "</span></a>" +
         '<a class="btn btn--ghost btn--block" href="' + esc(fbLink()) + '" target="_blank" rel="noopener">كلّمنا على فيسبوك</a>' +
       "</nav>";
 
@@ -183,18 +186,19 @@
       "<h2>عندك فكرة أو مشروع؟ خلينا نبدأ</h2>" +
       "<p>ابعت تفاصيل طلبك في دقيقة، وهيظهرلك رقم طلب على طول، وبنرد عليك خلال ٢٤ ساعة من أيام العمل (السبت–الخميس).</p>" +
       '<div class="band__actions">' +
-        '<a class="btn btn--primary" href="#/request">اطلب خدمتك</a>' +
-        '<a class="btn btn--ghost" href="' + esc(fbLink()) + '" target="_blank" rel="noopener">' + icon("facebook") + " كلّمنا على فيسبوك</a>" +
+        '<a class="btn btn--primary btn--lg" href="#/request">اطلب خدمتك ' + icon("arrowLeft", "btn__arrow") + '</a>' +
+        '<a class="btn btn--ghost btn--lg" href="' + esc(fbLink()) + '" target="_blank" rel="noopener">' + icon("facebook") + " كلّمنا على فيسبوك</a>" +
       "</div></div>";
   }
 
   function serviceCards() {
-    return '<div class="grid grid--4">' + S.services.map(function (s) {
+    return '<div class="grid grid--4">' + S.services.map(function (s, idx) {
+      var num = (idx + 1 < 10 ? "0" : "") + (idx + 1);
       return '<a class="card reveal" href="#/services/' + esc(s.id) + '">' +
-        '<div class="card__ico">' + icon(s.icon) + "</div>" +
+        '<div class="card__top"><div class="card__ico">' + icon(s.icon) + '</div><span class="card__idx" aria-hidden="true">' + num + "</span></div>" +
         "<h3>" + esc(s.title) + "</h3>" +
         "<p>" + esc(s.short) + "</p>" +
-        '<span class="card__more">التفاصيل</span>' +
+        '<span class="card__more">التفاصيل ' + icon("arrowLeft") + "</span>" +
       "</a>";
     }).join("") + "</div>";
   }
@@ -205,13 +209,13 @@
   PAGES[""] = PAGES["/"] = function () {
     var b = S.brand;
     return '<section class="hero"><div class="wrap"><div class="hero__grid">' +
-      "<div>" +
+      '<div class="hero__copy">' +
         '<span class="badge-line"><span class="dot"></span> ' + esc(S.contact.replyNote) + "</span>" +
         "<h1>" + esc(b.tagline) + "</h1>" +
-        "<p>" + esc(b.shortDesc) + "</p>" +
+        '<p class="hero__lead">' + esc(b.shortDesc) + "</p>" +
         '<div class="hero__actions">' +
-          '<a class="btn btn--primary" href="#/request">اطلب خدمتك</a>' +
-          '<a class="btn btn--ghost" href="#/services">شوف الخدمات</a>' +
+          '<a class="btn btn--primary btn--lg" href="#/request">اطلب خدمتك ' + icon("arrowLeft", "btn__arrow") + "</a>" +
+          '<a class="btn btn--ghost btn--lg" href="#/services">شوف الخدمات</a>' +
         "</div>" +
         '<div class="hero__meta">' +
           "<span>" + icon("check") + "شغل عربي بالكامل</span>" +
@@ -223,13 +227,16 @@
           '<div class="stat"><b>٤٤</b><span>كتابًا في مكتبة زهرة</span></div>' +
         "</div>" +
       "</div>" +
-      '<div class="hero__art">' +
+      '<div class="hero__art" aria-hidden="true">' +
         '<div class="orb"></div>' +
+        '<div class="hero__ring"></div>' +
         '<div class="art-card">' +
-          '<div class="art-card__row"><div class="art-card__ico">' + icon("image") + '</div><div><div class="art-card__t">تصميم صور وإعلانات</div><div class="art-card__s">نماذج جاهزة للنشر</div></div><span class="art-card__badge">مطلوب</span></div>' +
-          '<div class="art-card__row"><div class="art-card__ico">' + icon("play") + '</div><div><div class="art-card__t">فيديو وريلز</div><div class="art-card__s">مشاهد + مونتاج + صوت</div></div><span class="art-card__badge">جاري</span></div>' +
+          '<div class="art-card__chrome"><div class="art-card__dots"><i></i><i></i><i></i></div><span class="art-card__label" dir="ltr">' + esc(b.nameEn) + "</span></div>" +
+          '<div class="art-card__row"><div class="art-card__ico">' + icon("image") + '</div><div><div class="art-card__t">تصميم صور وإعلانات</div><div class="art-card__s">نماذج جاهزة للنشر</div></div><span class="art-card__badge art-card__badge--hot">مطلوب</span></div>' +
+          '<div class="art-card__row"><div class="art-card__ico">' + icon("play") + '</div><div><div class="art-card__t">فيديو وريلز</div><div class="art-card__s">مشاهد + مونتاج + صوت</div></div><span class="art-card__badge art-card__badge--live">جاري</span></div>' +
           '<div class="art-card__row"><div class="art-card__ico">' + icon("web") + '</div><div><div class="art-card__t">موقع أو متجر</div><div class="art-card__s">بيشتغل على الموبايل</div></div><span class="art-card__badge">تم</span></div>' +
           '<div class="art-card__row"><div class="art-card__ico">' + icon("bolt") + '</div><div><div class="art-card__t">أتمتة المهام</div><div class="art-card__s">طلبات وردود وتقارير</div></div><span class="art-card__badge">تم</span></div>' +
+          '<div class="art-card__foot"><div class="art-card__meter"><i></i></div></div>' +
         "</div>" +
       "</div>" +
     "</div></div></section>" +
@@ -275,7 +282,7 @@
         '<span class="sample__tag">نموذج عمل</span>' +
         "<h3>" + esc(sm.title) + "</h3>" +
         "<p>" + esc(sm.caption) + "</p>" +
-        (sm.link ? '<a class="sample__link" href="' + esc(sm.link) + '" target="_blank" rel="noopener">' + esc(sm.linkLabel || "شوف النموذج") + " ↗</a>" : "") +
+        (sm.link ? '<a class="sample__link" href="' + esc(sm.link) + '" target="_blank" rel="noopener">' + esc(sm.linkLabel || "شوف النموذج") + " " + icon("arrowUpRight") + "</a>" : "") +
       "</div></article>";
   }
 
@@ -337,7 +344,7 @@
       '<div class="work__sub">' + esc(w.sub) + "</div>" +
       "<p>" + esc(w.desc) + "</p>" +
       '<div class="tags">' + (w.tags || []).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>" +
-      (w.link ? '<span class="work__link">' + esc(w.linkLabel || "زيارة") + " ↗</span>" : "") +
+      (w.link ? '<span class="work__link">' + esc(w.linkLabel || "زيارة") + " " + icon("arrowUpRight") + "</span>" : "") +
       "</div></a>";
   }
 
@@ -879,6 +886,9 @@
     });
 
     window.scrollTo({ top: 0, behavior: "auto" });
+    header.classList.remove("is-scrolled");
+    var prog = document.getElementById("scrollProgress");
+    if (prog) prog.style.setProperty("--scroll-p", "0");
     document.body.classList.remove("nav-open");
     var bg = document.getElementById("burger");
     if (bg) bg.setAttribute("aria-expanded", "false");
@@ -944,9 +954,17 @@
   }
 
   var io = null;
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function observe() {
     var nodes = Array.prototype.slice.call(document.querySelectorAll(".reveal:not(.in)"));
-    if (!("IntersectionObserver" in window)) {
+    nodes.forEach(function (el) {
+      var p = el.parentElement;
+      if (p && (p.classList.contains("grid") || p.classList.contains("steps") || p.classList.contains("products__grid") || p.classList.contains("samples"))) {
+        var idx = Array.prototype.indexOf.call(p.children, el);
+        if (idx > 0) el.style.setProperty("--d", Math.min(idx * 55, 280) + "ms");
+      }
+    });
+    if (reduceMotion || !("IntersectionObserver" in window)) {
       nodes.forEach(function (e) { e.classList.add("in"); });
       return;
     }
@@ -965,8 +983,45 @@
     });
   }
 
+  function initMotion() {
+    var progress = document.getElementById("scrollProgress");
+    var ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        var y = window.scrollY || window.pageYOffset || 0;
+        header.classList.toggle("is-scrolled", y > 12);
+        if (!reduceMotion) {
+          var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          var p = Math.min(1, Math.max(0, y / max));
+          if (progress) progress.style.setProperty("--scroll-p", p.toFixed(4));
+          var art = document.querySelector(".art-card");
+          if (art && window.innerWidth >= 640) {
+            var shift = Math.min(20, Math.max(-20, y * 0.045));
+            art.style.setProperty("--hero-shift", shift.toFixed(1) + "px");
+          }
+        }
+        ticking = false;
+      });
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    if (!reduceMotion && window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      document.addEventListener("pointermove", function (e) {
+        var el = e.target && e.target.closest ? e.target.closest(".card, .price-card, .course") : null;
+        if (!el) return;
+        var r = el.getBoundingClientRect();
+        el.style.setProperty("--mx", (e.clientX - r.left).toFixed(0) + "px");
+        el.style.setProperty("--my", (e.clientY - r.top).toFixed(0) + "px");
+      }, { passive: true });
+    }
+  }
+
   /* ---------- boot ---------- */
   renderChrome();
+  initMotion();
   window.addEventListener("hashchange", render);
   window.addEventListener("pageshow", function (e) {
     if (!e.persisted) return;
@@ -977,4 +1032,8 @@
     }
   });
   render();
+  if (!reduceMotion) {
+    var prog = document.getElementById("scrollProgress");
+    if (prog) prog.style.setProperty("--scroll-p", "0");
+  }
 })();
