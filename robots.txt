@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /ai-company/
+Disallow: /ai-company/thanks.html
+Disallow: /ai-company/404.html
+Disallow: /ai-company/guide.html
+
+Sitemap: https://mooha4day-zahra.github.io/ai-company/sitemap.xml
