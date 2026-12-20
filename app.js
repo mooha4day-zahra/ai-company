@@ -213,10 +213,6 @@
       '<div class="grid grid--3" style="margin-top:26px">' + S.portfolio.slice(0, 3).map(workCard).join("") + "</div>" +
     "</div></section>" +
 
-    '<section class="section"><div class="wrap">' + samplesBlock() + "</div></section>" +
-
-    '<section class="section"><div class="wrap">' + productsBlock() + "</div></section>" +
-
     '<section class="section section--tight"><div class="wrap">' +
       '<div class="reveal"><span class="eyebrow">بنشتغل إزاي</span><h2 class="h2">تلات خطوات وتبدأ</h2>' +
       '<p class="lead">من أول رسالة لحد أول نتيجة — من غير لف ودوران.</p></div>' +
@@ -224,6 +220,10 @@
         return '<div class="step reveal"><h3>' + esc(st.title) + "</h3><p>" + esc(st.desc) + "</p></div>";
       }).join("") + "</div>" +
     "</div></section>" +
+    '<section class="section"><div class="wrap">' + samplesBlock() + "</div></section>" +
+
+    '<section class="section"><div class="wrap">' + productsBlock() + "</div></section>" +
+
 
     '<section class="section section--tight"><div class="wrap">' + ctaBand() + "</div></section>";
   };
@@ -771,7 +771,6 @@
       "/portfolio": "أعمالنا — " + b.nameAr,
       "/samples": "نماذج من إنتاجنا — " + b.nameAr,
       "/products": "منتجاتنا — " + b.nameAr,
-      "/samples": "أعمالنا — " + b.nameAr,
       "/tools": "أدوات الذكاء الاصطناعي — " + b.nameAr,
       "/academy": "الأكاديمية — " + b.nameAr,
       "/request": "اطلب خدمتك — " + b.nameAr,
