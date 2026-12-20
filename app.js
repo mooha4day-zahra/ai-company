@@ -22,9 +22,14 @@
     return S.contact.facebook || "#/contact";
   }
   function bdiNums(str) {
-    return String(str == null ? "" : str).replace(/([\u0660-\u0669\u06F0-\u06F90-9]+(?:[-\u2013][\u0660-\u0669\u06F0-\u06F90-9]+)*)/g, function (m) {
+    return esc(str).replace(/([\u0660-\u0669\u06F0-\u06F90-9]+(?:[-\u2013][\u0660-\u0669\u06F0-\u06F90-9]+)*)/g, function (m) {
       return '<bdi dir="ltr">' + m + "</bdi>";
     });
+  }
+  function toAsciiDigits(str) {
+    return String(str == null ? "" : str)
+      .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); });
   }
   function arNum(n) {
     var map = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
@@ -183,7 +188,7 @@
           "<span>" + icon("check") + "أسعار البداية معلنة على الموقع</span>" +
         "</div>" +
         '<div class="stats">' +
-          '<div class="stat"><b>٨</b><span>خدمات جاهزة</span></div>' +
+          '<div class="stat"><b>' + arNum(S.services.length) + '</b><span>خدمات جاهزة</span></div>' +
           '<div class="stat"><b>٤٤</b><span>كتابًا في مكتبة زهرة</span></div>' +
         "</div>" +
       "</div>" +
@@ -600,7 +605,9 @@
       clearErr();
       var service = document.getElementById("f-service").value;
       var name = document.getElementById("f-name").value.trim();
-      var phone = document.getElementById("f-phone").value.trim();
+      var phoneEl = document.getElementById("f-phone");
+      var phone = toAsciiDigits(phoneEl.value).trim();
+      if (phone !== phoneEl.value) phoneEl.value = phone;
       var email = document.getElementById("f-email").value.trim();
       var details = document.getElementById("f-details").value.trim();
 
@@ -611,7 +618,7 @@
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { e.preventDefault(); return showErr("الإيميل مش صحيح."); }
       if (details.length < 15) { e.preventDefault(); return showErr("اكتب تفاصيل أوضح (١٥ حرف على الأقل) عشان نقدر نسعّر صح."); }
 
-      var svcTitle = service === "other" ? "طلب عام / مش متأكد" : (serviceById(service) || {}).title;
+      var svcTitle = service === "other" ? "طلب عام / مش متأكد" : (serviceById(service) && serviceById(service).title) || service;
       var reqNo = makeRequestNumber();
 
       document.getElementById("f-subject").value = seller
