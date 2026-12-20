@@ -62,8 +62,29 @@
     check: '<path d="m4 12.5 5 5L20 6.5"/>',
     facebook: '<path d="M14.6 4.2h-2.1c-1.8 0-2.8 1.1-2.8 2.9V10H7.4v2.7h2.3V21h2.9v-8.3h2.6l.4-2.7h-3V7.4c0-.5.2-.7.8-.7h2.2V4.2Z"/>'
   };
+  var IMG_SIZES = {
+    "assets/product-animals.jpg": [315, 445],
+    "assets/product-christmas.jpg": [342, 442],
+    "assets/product-fruits.jpg": [935, 1210],
+    "assets/product-letters.jpg": [342, 442],
+    "assets/product-toys.jpg": [342, 442],
+    "assets/sample-ad-v2.jpg": [900, 1125],
+    "assets/sample-identity.jpg": [900, 1125],
+    "assets/sample-template.jpg": [900, 1125],
+    "assets/sample-web-1.jpg": [1080, 608],
+    "assets/sample-web-2.jpg": [1080, 608],
+    "assets/work-app.jpg": [537, 760],
+    "assets/work-coloring.jpg": [537, 760],
+    "assets/work-library.jpg": [827, 1170],
+    "assets/work-reel.jpg": [720, 450],
+    "assets/work-youtube.jpg": [1280, 720]
+  };
+  function imgDims(src) {
+    var d = IMG_SIZES[src];
+    return d ? ' width="' + d[0] + '" height="' + d[1] + '"' : "";
+  }
   function icon(name, cls) {
-    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"' + (cls ? ' class="' + cls + '"' : "") + ">" + (ICONS[name] || ICONS.bolt) + "</svg>";
+    return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"' + (cls ? ' class="' + cls + '"' : "") + ">" + (ICONS[name] || ICONS.bolt) + "</svg>";
   }
 
   /* ---------- header / footer ---------- */
@@ -94,13 +115,13 @@
         "</a>" +
         '<nav class="nav" aria-label="التنقل">' + navHtml + "</nav>" +
         '<a class="btn btn--primary hdr__cta" href="#/request" data-nav="#/request">اطلب خدمتك</a>' +
-        '<button class="burger" id="burger" aria-label="القائمة" aria-expanded="false"><span></span></button>' +
+        '<button class="burger" id="burger" type="button" aria-label="القائمة" aria-controls="mnav" aria-expanded="false"><span></span></button>' +
       "</div>" +
-      '<div class="mnav" id="mnav">' +
+      '<nav class="mnav" id="mnav" aria-label="قائمة الموبايل">' +
         NAV.map(function (n) { return '<a href="' + n[0] + '">' + esc(n[1]) + "<span>←</span></a>"; }).join("") +
         '<a href="#/request">اطلب خدمتك<span>←</span></a>' +
         '<a class="btn btn--ghost btn--block" href="' + esc(fbLink()) + '" target="_blank" rel="noopener">كلّمنا على فيسبوك</a>' +
-      "</div>";
+      "</nav>";
 
     var year = new Date().getFullYear();
     footer.innerHTML =
@@ -125,7 +146,7 @@
             '<a href="#/request">اطلب خدمتك</a>' +
           "</div></div>" +
           '<div><h4>تواصل</h4><div class="ftr__links">' +
-            (c.emailPublic ? '<a href="' + esc(mailLink()) + '">' + esc(c.emailPublic) + "</a>" : "") +
+            (c.emailPublic ? '<a href="' + esc(mailLink()) + '"><bdi dir="ltr">' + esc(c.emailPublic) + "</bdi></a>" : "") +
             (c.facebook ? '<a href="' + esc(c.facebook) + '" target="_blank" rel="noopener">فيسبوك</a>' : "") +
             "<span style=\"font-size:13.5px;color:var(--muted)\">" + esc(c.location) + "</span>" +
           "</div></div>" +
@@ -134,15 +155,25 @@
       "</div>";
 
     var burger = document.getElementById("burger");
+    function closeNav() {
+      document.body.classList.remove("nav-open");
+      burger.setAttribute("aria-expanded", "false");
+    }
     burger.addEventListener("click", function () {
       var open = document.body.classList.toggle("nav-open");
       burger.setAttribute("aria-expanded", open ? "true" : "false");
     });
     document.getElementById("mnav").addEventListener("click", function (e) {
-      if (e.target.closest("a")) {
-        document.body.classList.remove("nav-open");
-        burger.setAttribute("aria-expanded", "false");
+      if (e.target.closest("a")) closeNav();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && document.body.classList.contains("nav-open")) {
+        closeNav();
+        burger.focus();
       }
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth >= 960 && document.body.classList.contains("nav-open")) closeNav();
     });
   }
 
@@ -236,7 +267,7 @@
   function sampleCard(sm) {
     var pair = sm.images.length > 1;
     var imgs = sm.images.map(function (src, i) {
-      return '<img src="' + esc(src) + '" alt="' + esc(sm.alt) + (pair ? " — لقطة " + (i + 1) : "") + '" loading="lazy" decoding="async">';
+      return '<img src="' + esc(src) + '"' + imgDims(src) + ' alt="' + esc(sm.alt) + (pair ? " — لقطة " + (i + 1) : "") + '" loading="lazy" decoding="async">';
     }).join("");
     return '<article class="sample reveal">' +
       '<div class="sample__media' + (pair ? " sample__media--pair" : "") + (sm.fit === "contain" ? " sample__media--contain" : "") + '">' + imgs + "</div>" +
@@ -263,10 +294,11 @@
 
   function productCard(p) {
     var buy = p.amazon || p.contact || "#";
+    var kLbl = kindLabel(p.kind);
     return '<article class="product reveal">' +
-      '<a class="product__cover" href="' + esc(buy) + '" target="_blank" rel="noopener"><img src="' + esc(p.image) + '" alt="' + esc(p.titleAr || p.title) + '" loading="lazy" decoding="async"></a>' +
+      '<a class="product__cover" href="' + esc(buy) + '" target="_blank" rel="noopener"><img src="' + esc(p.image) + '"' + imgDims(p.image) + ' alt="' + esc(p.titleAr || p.title) + '" loading="lazy" decoding="async"></a>' +
       '<div class="product__body">' +
-        '<span class="product__kind">' + esc(kindLabel(p.kind)) + "</span>" +
+        (kLbl ? '<span class="product__kind">' + esc(kLbl) + "</span>" : "") +
         "<h3>" + esc(p.titleAr || p.title) + "</h3>" +
         '<div class="product__en" dir="ltr">' + esc(p.title) + "</div>" +
         '<div class="product__sub">' + esc(p.sub) + (p.format ? " · " + esc(p.format) : "") + "</div>" +
@@ -298,7 +330,7 @@
     var href = w.link ? (S.links[w.link] || w.link) : "#/portfolio";
     var ext = !!w.link && href.indexOf("http") === 0;
     return '<a class="work reveal" href="' + esc(href) + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">" +
-      '<div class="work__img' + (w.fit === "contain" ? " work__img--contain" : "") + (w.video ? " work__img--reel" : "") + '"><img src="' + esc(w.image) + '" alt="' + esc(w.title) + '" loading="lazy">' +
+      '<div class="work__img' + (w.fit === "contain" ? " work__img--contain" : "") + (w.video ? " work__img--reel" : "") + '"><img src="' + esc(w.image) + '"' + imgDims(w.image) + ' alt="' + esc(w.title) + '" loading="lazy" decoding="async">' +
         '<span class="work__kind">' + (w.kind === "client" ? "عمل عميل" : "من إنتاجنا") + "</span>" +
         (w.video ? '<span class="work__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span>' : "") + "</div>" +
       '<div class="work__body"><h3>' + esc(w.title) + "</h3>" +
@@ -384,7 +416,7 @@
     return '<section class="section"><div class="wrap">' +
       '<div class="reveal"><span class="eyebrow">الأسعار</span><h1 class="h2">أسعار البداية</h1>' +
       '<p class="lead">دي أسعار البداية لكل خدمة، بالجنيه المصري. السعر النهائي بيتحدد في عرض سعر مكتوب بعد ما نشوف تفاصيل طلبك.</p></div>' +
-      '<div class="grid grid--2" style="margin-top:30px">' + paid.map(function (s) {
+      '<div class="grid grid--2 pricing-grid" style="margin-top:30px">' + paid.map(function (s) {
         var p = s.price || {};
         return '<div class="price-card reveal">' +
           '<h3>' + esc(s.title) + "</h3>" +
@@ -415,8 +447,8 @@
   PAGES["/portfolio"] = function (query) {
     var tab = (query && query.tab) === "samples" ? "samples" : "work";
     var tabs = '<div class="tabs reveal">' +
-        '<a class="tab' + (tab === "work" ? " is-on" : "") + '" href="#/portfolio">شغل منفّذ ومنشور</a>' +
-        '<a class="tab' + (tab === "samples" ? " is-on" : "") + '" href="#/portfolio?tab=samples">نماذج من إنتاجنا</a>' +
+        '<a class="tab' + (tab === "work" ? " is-on" : "") + '" href="#/portfolio"' + (tab === "work" ? ' aria-current="page"' : "") + ">شغل منفّذ ومنشور</a>" +
+        '<a class="tab' + (tab === "samples" ? " is-on" : "") + '" href="#/portfolio?tab=samples"' + (tab === "samples" ? ' aria-current="page"' : "") + ">نماذج من إنتاجنا</a>" +
       "</div>";
     var head = tab === "work"
       ? '<div class="reveal"><span class="eyebrow">أعمالنا</span><h1 class="h2">شغل منفّذ ومنشور</h1>' +
@@ -450,7 +482,7 @@
       '<div class="grid grid--2" style="margin-top:24px">' + S.prompts.map(function (p, i) {
         return '<div class="prompt reveal">' +
           '<div class="prompt__head"><div><h3>' + esc(p.title) + '</h3><div class="prompt__use">' + esc(p.use) + "</div></div>" +
-          '<button class="copy" data-copy="p' + i + '">نسخ</button></div>' +
+          '<button class="copy" type="button" data-copy="p' + i + '">نسخ</button></div>' +
           '<div class="prompt__text" id="p' + i + '">' + esc(p.text) + "</div>" +
         "</div>";
       }).join("") + "</div>" +
@@ -528,7 +560,7 @@
                   "<option>٥٠٠٠ – ١٠٠٠٠ جنيه</option><option>أكتر من ١٠٠٠٠ جنيه</option><option>محتاج تقترحوا عليّا</option>" +
                 "</select></div>" +
             "</div>" +
-            '<div class="field"><label for="f-deadline">محتاجه إمتى؟ <span class="hint">(اختياري)</span></label><input class="input" id="f-deadline" name="deadline" type="text" inputmode="numeric" placeholder="يوم / شهر / سنة" autocomplete="off"><div class="field__hint">مثال: <bdi dir="ltr">٢٥ / ١٢ / ٢٠٢٦</bdi> — أو اكتب «مش مستعجل».</div></div>' +
+            '<div class="field"><label for="f-deadline">محتاجه إمتى؟ <span class="hint">(اختياري)</span></label><input class="input" id="f-deadline" name="deadline" type="text" placeholder="يوم / شهر / سنة" autocomplete="off"><div class="field__hint">مثال: <bdi dir="ltr">٢٥ / ١٢ / ٢٠٢٦</bdi> — أو اكتب «مش مستعجل».</div></div>' +
             '<div class="field"><label for="f-details">تفاصيل الطلب <span class="req">*</span></label>' +
               '<textarea class="textarea" id="f-details" name="details" placeholder="اكتب: المشروع/المنتج، الجمهور، واللي محتاجه بالظبط. كل تفصيلة بتساعدنا نجيب السعر صح من أول مرة." required></textarea></div>' +
             '<div class="field"><label for="f-files">ملفات المشروع <span class="hint">(اختياري — صور أو PDF)</span></label>' +
@@ -545,7 +577,7 @@
             '<input type="hidden" name="service" id="f-service-title" value="">' +
             (seller ? '<input type="hidden" name="request_type" value="عرض منتج — بائع">' : "") +
             '<input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">' +
-            '<div class="err" id="formErr"></div>' +
+            '<div class="err" id="formErr" role="alert" aria-live="polite"></div>' +
             '<button class="btn btn--primary btn--block" type="submit" id="submitBtn">ابعت الطلب</button>' +
             '<p class="form__note">الموقع صفحة ثابتة: مفيش قاعدة بيانات ومفيش تخزين على الموقع. لما تضغط «ابعت الطلب» بياناتك بتتحول على طول على إيميل ذكاء مصر عن طريق خدمة FormSubmit (خدمة إرسال نماذج خارجية)، ومش بتتخزن على الموقع. مش بنشاركها مع أي طرف تاني.</p>' +
             (S.contact.emailPublic
@@ -562,8 +594,8 @@
           "</ol></div>" +
           '<div class="aside-card"><h3>متابعة طلب قديم</h3>' +
             '<p style="font-size:13px;color:var(--muted);margin-bottom:10px">اكتب رقم الطلب اللي خدته، والحالة بتظهر هنا أول ما يتبعت عرض السعر (مثال: <bdi dir="ltr">' + esc(S.form.requestPrefix) + '-261219-4821</bdi>).</p>' +
-            '<div style="display:flex;gap:8px"><input class="input" id="trackInput" placeholder="' + esc(S.form.requestPrefix) + '-..." dir="ltr" style="flex:1"><button class="btn btn--ghost" id="trackBtn">اعرف الحالة</button></div>' +
-            '<div id="trackOut"></div>' +
+            '<div class="track-row"><input class="input" id="trackInput" aria-label="رقم الطلب" placeholder="' + esc(S.form.requestPrefix) + '-..." dir="ltr" autocomplete="off" autocapitalize="characters"><button class="btn btn--ghost" type="button" id="trackBtn">اعرف الحالة</button></div>' +
+            '<div id="trackOut" role="status" aria-live="polite"></div>' +
           "</div>" +
         "</div>" +
       "</div>" +
@@ -578,16 +610,27 @@
     return S.form.requestPrefix + "-" + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + "-" + rnd;
   }
 
-  function showErr(msg) {
+  function showErr(msg, el) {
     var e = document.getElementById("formErr");
     if (!e) return;
     e.textContent = msg;
     e.classList.add("show");
-    e.scrollIntoView({ block: "center", behavior: "smooth" });
+    if (el) {
+      el.classList.add("is-invalid");
+      el.setAttribute("aria-invalid", "true");
+      try { el.focus({ preventScroll: true }); } catch (err) {}
+      el.scrollIntoView({ block: "center", behavior: "smooth" });
+    } else {
+      e.scrollIntoView({ block: "center", behavior: "smooth" });
+    }
   }
   function clearErr() {
     var e = document.getElementById("formErr");
     if (e) e.classList.remove("show");
+    Array.prototype.forEach.call(document.querySelectorAll(".is-invalid"), function (el) {
+      el.classList.remove("is-invalid");
+      el.removeAttribute("aria-invalid");
+    });
   }
 
   function bindForm(seller) {
@@ -633,36 +676,67 @@
       var files = pickedFiles();
       if (!files.length) { fileList.innerHTML = ""; return; }
       var total = files.reduce(function (a, f) { return a + f.size; }, 0);
-      fileList.innerHTML = files.map(function (f) {
-        return "<li><b>" + esc(f.name) + "</b><span>" + mb(f.size) + "</span></li>";
+      var canRm = typeof DataTransfer === "function";
+      fileList.innerHTML = files.map(function (f, i) {
+        return "<li><b>" + esc(f.name) + "</b><span>" + mb(f.size) + "</span>" +
+          (canRm ? '<button type="button" class="file-list__rm" data-rm-file="' + i + '" aria-label="إزالة الملف ' + esc(f.name) + '">×</button>' : "") + "</li>";
       }).join("") + "<li class=\"file-list__total\"><b>الإجمالي</b><span>" + mb(total) + "</span></li>";
+    }
+    if (fileList) {
+      fileList.addEventListener("click", function (ev) {
+        var btn = ev.target.closest("[data-rm-file]");
+        if (!btn || !fileInput || typeof DataTransfer !== "function") return;
+        var idx = Number(btn.getAttribute("data-rm-file"));
+        var dt = new DataTransfer();
+        pickedFiles().forEach(function (f, i) { if (i !== idx) dt.items.add(f); });
+        fileInput.files = dt.files;
+        renderFiles();
+        var fe = filesError();
+        if (fe) showErr(fe, fileInput); else clearErr();
+      });
     }
     if (fileInput) {
       fileInput.addEventListener("change", function () {
         renderFiles();
         var fe = filesError();
-        if (fe) showErr(fe); else clearErr();
+        if (fe) showErr(fe, fileInput); else clearErr();
       });
     }
+    form.addEventListener("input", function (ev) {
+      if (ev.target && ev.target.classList && ev.target.classList.contains("is-invalid")) {
+        ev.target.classList.remove("is-invalid");
+        ev.target.removeAttribute("aria-invalid");
+      }
+    });
+    form.addEventListener("change", function (ev) {
+      if (ev.target && ev.target.classList && ev.target.classList.contains("is-invalid")) {
+        ev.target.classList.remove("is-invalid");
+        ev.target.removeAttribute("aria-invalid");
+      }
+    });
 
     form.addEventListener("submit", function (e) {
       clearErr();
       var fileErr = filesError();
-      if (fileErr) { e.preventDefault(); return showErr(fileErr); }
-      var service = document.getElementById("f-service").value;
-      var name = document.getElementById("f-name").value.trim();
+      if (fileErr) { e.preventDefault(); return showErr(fileErr, fileInput); }
+      var serviceEl = document.getElementById("f-service");
+      var nameEl = document.getElementById("f-name");
       var phoneEl = document.getElementById("f-phone");
+      var emailEl = document.getElementById("f-email");
+      var detailsEl = document.getElementById("f-details");
+      var service = serviceEl.value;
+      var name = nameEl.value.trim();
       var phone = toAsciiDigits(phoneEl.value).trim();
       if (phone !== phoneEl.value) phoneEl.value = phone;
-      var email = document.getElementById("f-email").value.trim();
-      var details = document.getElementById("f-details").value.trim();
+      var email = emailEl.value.trim();
+      var details = detailsEl.value.trim();
 
-      if (!service) { e.preventDefault(); return showErr("اختار الخدمة الأول."); }
-      if (name.length < 2) { e.preventDefault(); return showErr("اكتب اسمك."); }
-      if (!phone && !email) { e.preventDefault(); return showErr("سيب لنا رقم موبايل أو إيميل — واحد على الأقل — عشان نقدر نرد عليك."); }
-      if (phone && !/^[0-9+\s()-]{8,20}$/.test(phone)) { e.preventDefault(); return showErr("رقم الموبايل مش صحيح. اكتبه بالشكل ده: 01xxxxxxxxx أو اكتب إيميلك بدله."); }
-      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { e.preventDefault(); return showErr("الإيميل مش صحيح."); }
-      if (details.length < 15) { e.preventDefault(); return showErr("اكتب تفاصيل أوضح (١٥ حرف على الأقل) عشان نقدر نسعّر صح."); }
+      if (!service) { e.preventDefault(); return showErr("اختار الخدمة الأول.", serviceEl); }
+      if (name.length < 2) { e.preventDefault(); return showErr("اكتب اسمك.", nameEl); }
+      if (!phone && !email) { e.preventDefault(); return showErr("سيب لنا رقم موبايل أو إيميل — واحد على الأقل — عشان نقدر نرد عليك.", phoneEl); }
+      if (phone && !/^[0-9+\s()-]{8,20}$/.test(phone)) { e.preventDefault(); return showErr("رقم الموبايل مش صحيح. اكتبه بالشكل ده: 01xxxxxxxxx أو اكتب إيميلك بدله.", phoneEl); }
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { e.preventDefault(); return showErr("الإيميل مش صحيح.", emailEl); }
+      if (details.length < 15) { e.preventDefault(); return showErr("اكتب تفاصيل أوضح (١٥ حرف على الأقل) عشان نقدر نسعّر صح.", detailsEl); }
 
       var svcTitle = service === "other" ? "طلب عام / مش متأكد" : (serviceById(service) && serviceById(service).title) || service;
       var reqNo = makeRequestNumber();
@@ -697,10 +771,14 @@
   function copyText(txt, btn) {
     var done = function () {
       if (!btn) return;
-      var old = btn.textContent;
+      if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+      clearTimeout(btn._copyTimer);
       btn.textContent = "تم النسخ ✓";
       btn.classList.add("is-done");
-      setTimeout(function () { btn.textContent = old; btn.classList.remove("is-done"); }, 1800);
+      btn._copyTimer = setTimeout(function () {
+        btn.textContent = btn.dataset.label;
+        btn.classList.remove("is-done");
+      }, 1800);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(txt).then(done).catch(function () { legacyCopy(txt); done(); });
@@ -726,13 +804,17 @@
 
   function track(no) {
     var out = document.getElementById("trackOut");
+    var btn = document.getElementById("trackBtn");
     if (!out) return;
+    no = toAsciiDigits(no).trim();
     if (!no) { out.innerHTML = '<div class="status">اكتب رقم الطلب الأول.</div>'; return; }
     out.innerHTML = '<div class="status">بندوّر على الطلب…</div>';
+    if (btn) btn.disabled = true;
     fetch("status.json?t=" + Date.now(), { cache: "no-store" })
-      .then(function (r) { return r.json(); })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (data) {
-        var rec = (data.requests || {})[no.toUpperCase()] || (data.requests || {})[no];
+        var reqs = data.requests || {};
+        var rec = reqs[no.toUpperCase()] || reqs[no];
         if (!rec) {
           out.innerHTML = '<div class="status">لسه مفيش تحديث مسجل بالرقم ده. أول ما يتبعت عرض السعر الحالة هتظهر هنا. لو محتاج رد أسرع، ابعتلنا على الإيميل واكتب الرقم.<br><a class="btn btn--ghost" style="margin-top:12px" href="' +
             esc(mailLink("متابعة طلب رقم " + no)) + '">متابعة على الإيميل</a></div>';
@@ -745,7 +827,8 @@
       })
       .catch(function () {
         out.innerHTML = '<div class="status">مش قادرين نقرا الحالة دلوقتي. ابعت لنا على الإيميل واكتب رقم الطلب.</div>';
-      });
+      })
+      .then(function () { if (btn) btn.disabled = false; });
   }
 
   /* ---------- router ---------- */
@@ -763,11 +846,17 @@
     var query = {};
     if (qi >= 0) {
       h.slice(qi + 1).split("&").forEach(function (kv) {
+        if (!kv) return;
         var p = kv.split("=");
-        query[decodeURIComponent(p[0])] = decodeURIComponent(p[1] || "");
+        try {
+          query[decodeURIComponent(p[0])] = decodeURIComponent(p.slice(1).join("=") || "");
+        } catch (e) {
+          query[p[0]] = p.slice(1).join("=") || "";
+        }
       });
     }
     Object.keys(qs).forEach(function (k) { if (!(k in query)) query[k] = qs[k]; });
+    if (path.length > 1 && path.charAt(path.length - 1) === "/") path = path.slice(0, -1);
     if (path === "" || path === "/") return { path: "/", key: "/", query: query };
     return { path: path, key: path, query: query };
   }
@@ -804,7 +893,7 @@
     });
 
     observe();
-    setTitle(r.key);
+    setTitle(r.key, r.query);
   }
 
   var DESCRIPTIONS = {
@@ -820,9 +909,9 @@
     "/contact": "تواصل مع ذكاء مصر على الإيميل أو فيسبوك، أو ابعت طلبك من الموقع.",
     "/about": "مين ذكاء مصر وإزاي بنشتغل: فريق صغير، أدوات حديثة، وسعر واضح قبل أي شغل."
   };
-  function setTitle(key) {
+  function setTitle(key, query) {
     var b = S.brand;
-    if (key === "/portfolio" && /tab=samples/.test(location.hash)) key = "/samples";
+    if (key === "/portfolio" && ((query && query.tab === "samples") || /tab=samples/.test(location.hash))) key = "/samples";
     var map = {
       "/": b.nameAr + " — " + b.tagline,
       "/about": "من نحن — " + b.nameAr,
@@ -856,8 +945,9 @@
 
   var io = null;
   function observe() {
+    var nodes = Array.prototype.slice.call(document.querySelectorAll(".reveal:not(.in)"));
     if (!("IntersectionObserver" in window)) {
-      Array.prototype.forEach.call(document.querySelectorAll(".reveal"), function (e) { e.classList.add("in"); });
+      nodes.forEach(function (e) { e.classList.add("in"); });
       return;
     }
     if (!io) {
@@ -865,13 +955,26 @@
         entries.forEach(function (en) {
           if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
         });
-      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+      }, { rootMargin: "0px 0px -6% 0px", threshold: 0.04 });
     }
-    Array.prototype.forEach.call(document.querySelectorAll(".reveal:not(.in)"), function (e) { io.observe(e); });
+    var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    nodes.forEach(function (e) {
+      var rect = e.getBoundingClientRect();
+      if (rect.top < vh * 0.96) e.classList.add("in");
+      else io.observe(e);
+    });
   }
 
   /* ---------- boot ---------- */
   renderChrome();
   window.addEventListener("hashchange", render);
+  window.addEventListener("pageshow", function (e) {
+    if (!e.persisted) return;
+    var btn = document.getElementById("submitBtn");
+    if (btn && btn.disabled) {
+      btn.disabled = false;
+      btn.textContent = "ابعت الطلب";
+    }
+  });
   render();
 })();
