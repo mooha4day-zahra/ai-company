@@ -26,6 +26,10 @@
       return '<bdi dir="ltr">' + m + "</bdi>";
     });
   }
+  function arNum(n) {
+    var map = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
+    return String(n).replace(/[0-9]/g, function (d) { return map[Number(d)]; });
+  }
   function priceLine(s) {
     if (!s || !s.price) return "";
     return 'يبدأ من <b>' + bdiNums(s.price.from) + "</b>";
@@ -60,13 +64,10 @@
   /* ---------- header / footer ---------- */
   var NAV = [
     ["#/", "الرئيسية"],
-    ["#/about", "من نحن"],
     ["#/services", "الخدمات"],
     ["#/pricing", "الأسعار"],
-    ["#/portfolio", "معرض الأعمال"],
+    ["#/portfolio", "أعمالنا"],
     ["#/products", "منتجاتنا"],
-    ["#/samples", "أعمالنا"],
-    ["#/tools", "أدوات AI"],
     ["#/academy", "الأكاديمية"],
     ["#/contact", "تواصل"]
   ];
@@ -108,13 +109,14 @@
             "<p>" + esc(b.shortDesc) + "</p>" +
           "</div>" +
           '<div><h4>الخدمات</h4><div class="ftr__links">' +
-            S.services.slice(0, 5).map(function (s) {
+            S.services.map(function (s) {
               return '<a href="#/services/' + s.id + '">' + esc(s.title) + "</a>";
             }).join("") +
+            '<a href="#/services">كل الخدمات</a>' +
           "</div></div>" +
           '<div><h4>الشركة</h4><div class="ftr__links">' +
-            '<a href="#/about">من نحن</a><a href="#/pricing">الأسعار</a><a href="#/portfolio">معرض الأعمال</a>' +
-            '<a href="#/academy">الأكاديمية</a><a href="#/tools">أدوات AI</a>' +
+            '<a href="#/about">من نحن</a><a href="#/pricing">الأسعار</a><a href="#/portfolio">أعمالنا</a>' +
+            '<a href="#/products">منتجاتنا</a><a href="#/academy">الأكاديمية</a><a href="#/tools">أدوات الذكاء الاصطناعي</a>' +
             '<a href="#/request">اطلب خدمتك</a>' +
           "</div></div>" +
           '<div><h4>تواصل</h4><div class="ftr__links">' +
@@ -143,7 +145,7 @@
   function ctaBand() {
     return '<div class="band reveal">' +
       "<h2>عندك فكرة أو مشروع؟ خلينا نبدأ</h2>" +
-      "<p>ابعت تفاصيل طلبك في دقيقة، وهتاخد رقم طلب وعرض سعر مكتوب. " + esc(S.brand.promise) + ".</p>" +
+      "<p>ابعت تفاصيل طلبك في دقيقة، وهيظهرلك رقم طلب على طول، وبنرد عليك في أقرب وقت.</p>" +
       '<div class="band__actions">' +
         '<a class="btn btn--primary" href="#/request">اطلب خدمتك</a>' +
         '<a class="btn btn--ghost" href="' + fbLink() + '" target="_blank" rel="noopener">' + icon("facebook") + " كلّمنا على فيسبوك</a>" +
@@ -176,13 +178,13 @@
           '<a class="btn btn--ghost" href="#/services">شوف الخدمات</a>' +
         "</div>" +
         '<div class="hero__meta">' +
-          "<span>" + icon("check") + esc(b.promise) + "</span>" +
           "<span>" + icon("check") + "شغل عربي بالكامل</span>" +
           "<span>" + icon("check") + "تسليم ملفات نهائية</span>" +
+          "<span>" + icon("check") + "أسعار البداية معلنة على الموقع</span>" +
         "</div>" +
         '<div class="stats">' +
           '<div class="stat"><b>٨</b><span>خدمات جاهزة</span></div>' +
-          '<div class="stat"><b>٤٤</b><span>كتاب في مكتبة زهرة</span></div>' +
+          '<div class="stat"><b>٤٤</b><span>كتابًا في مكتبة زهرة</span></div>' +
         "</div>" +
       "</div>" +
       '<div class="hero__art">' +
@@ -204,8 +206,8 @@
 
     '<section class="section"><div class="wrap">' +
       '<div class="reveal" style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between">' +
-        "<div><span class=\"eyebrow\">معرض الأعمال</span><h2 class=\"h2\">شغل حقيقي، مش نماذج</h2>" +
-        '<p class="lead">كتب أطفال مطبوعة، فيديوهات منشورة، وتطبيق شغال.</p></div>' +
+        "<div><span class=\"eyebrow\">أعمالنا</span><h2 class=\"h2\">شغل منفّذ ومنشور</h2>" +
+        '<p class="lead">كتب أطفال مطبوعة، فيديوهات منشورة، وتطبيق شغال — كلها من إنتاجنا.</p></div>' +
         '<a class="btn btn--ghost" href="#/portfolio">كل الأعمال</a>' +
       "</div>" +
       '<div class="grid grid--3" style="margin-top:26px">' + S.portfolio.slice(0, 3).map(workCard).join("") + "</div>" +
@@ -243,39 +245,31 @@
 
   function samplesBlock() {
     return '<div class="reveal" style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between">' +
-        "<div><span class=\"eyebrow\">أعمالنا</span><h2 class=\"h2\">نماذج عمل من تصميمنا</h2>" +
-        '<p class="lead">أربع نماذج زي اللي بنسلّمها: إعلان، هوية، قالب منشور، وصفحة ويب. دي نماذج من شغلنا، مش شغل عملاء.</p></div>' +
+        "<div><span class=\"eyebrow\">نماذج</span><h2 class=\"h2\">نماذج عمل من تصميمنا</h2>" +
+        '<p class="lead">أربعة نماذج زي اللي بنسلّمها: إعلان، هوية، قالب منشور، وصفحة ويب. دي نماذج من إنتاجنا، مش شغل عملاء.</p></div>' +
       "</div>" +
       '<div class="grid grid--4 samples" style="margin-top:26px">' + S.samples.map(sampleCard).join("") + "</div>";
   }
 
-  function codedLink(p) {
-    var base = p.contact || p.amazon || "#";
-    var msg = "عايز أطلب: " + p.title + " — من موقع ذكاء مصر (كود " + (p.sellerCode || "") + ")";
-    if (/wa\.me|whatsapp\.com|api\.whatsapp/.test(base)) {
-      return base + (base.indexOf("?") >= 0 ? "&" : "?") + "text=" + encodeURIComponent(msg);
-    }
-    return base;
-  }
-  function sellerCodeLine(p) {
-    if (!p.sellerCode) return "";
-    return '<div class="product__code">كود البائع: <bdi dir="ltr">' + esc(p.sellerCode) + '</bdi>' +
-      (/wa\.me|whatsapp/.test(p.contact || "") ? "" : " · اكتب الكود في أول رسالتك للبائع") + "</div>";
+  function kindLabel(key) {
+    for (var i = 0; i < S.productKinds.length; i++) if (S.productKinds[i].key === key) return S.productKinds[i].label;
+    return "";
   }
 
   function productCard(p) {
+    var buy = p.amazon || p.contact || "#";
     return '<article class="product reveal">' +
-      '<a class="product__cover" href="' + esc(p.contact || p.amazon || "#") + '" target="_blank" rel="noopener"><img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy" decoding="async"></a>' +
+      '<a class="product__cover" href="' + esc(buy) + '" target="_blank" rel="noopener"><img src="' + esc(p.image) + '" alt="' + esc(p.titleAr || p.title) + '" loading="lazy" decoding="async"></a>' +
       '<div class="product__body">' +
-        "<h3>" + esc(p.title) + "</h3>" +
+        '<span class="product__kind">' + esc(kindLabel(p.kind)) + "</span>" +
+        "<h3>" + esc(p.titleAr || p.title) + "</h3>" +
+        '<div class="product__en" dir="ltr">' + esc(p.title) + "</div>" +
         '<div class="product__sub">' + esc(p.sub) + (p.format ? " · " + esc(p.format) : "") + "</div>" +
         "<p>" + esc(p.desc) + "</p>" +
         '<div class="product__foot">' +
           '<span class="product__price"><bdi dir="ltr">' + esc(p.price) + "</bdi></span>" +
-          '<a class="btn btn--primary btn--sm" href="' + esc(codedLink(p)) + '" target="_blank" rel="noopener">كلم البائع</a>' +
+          '<a class="btn btn--primary btn--sm" href="' + esc(buy) + '" target="_blank" rel="noopener">اشترِ من أمازون</a>' +
         "</div>" +
-        sellerCodeLine(p) +
-        (p.amazon ? '<a class="product__amazon" href="' + esc(p.amazon) + '" target="_blank" rel="noopener">شوفه على أمازون ↗</a>' : "") +
       "</div></article>";
   }
 
@@ -284,18 +278,10 @@
         "<div><span class=\"eyebrow\">منتجاتنا</span><h2 class=\"h2\">كتب منشورة على أمازون</h2>" +
         '<p class="lead">كتب أطفال اتعملت هنا واتنشرت على أمازون. الشراء من أمازون مباشرة.</p></div>' +
       "</div>" +
-      S.productKinds.map(function (kind) {
-        var items = S.products.filter(function (p) { return (p.kind || "") === kind.key; });
-        if (!items.length) return "";
-        return '<h3 class="products__group">' + esc(kind.label) + "</h3>" +
-          '<div class="products__grid">' + items.map(productCard).join("") + "</div>";
-      }).join("") +
-      '<p class="muted" style="font-size:12.5px;margin-top:14px">إحنا بنعرض المنتج بس: السعر زي ما البائع حاطه، والبيع والدفع بينك وبين البائع مباشرة. الموقع مش بيستلم أي فلوس من المشتري.</p>' +
-      '<div class="seller-cta reveal">' +
-        '<div><h3>عندك منتج تعرضه؟</h3>' +
-        '<p>إحنا بنعرض المنتج بس، والبيع بينك وبين العميل مباشرة: العميل بيدوس «كلم البائع» ويكلمك أنت، وأنت اللي بتتفق وتستلم. ابعتلنا صورة المنتج، وصفه في سطر، السعر، وطريقة التواصل معاك.</p></div>' +
-        '<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn--primary" href="#/request?type=seller">اعرض منتجك</a><a class="btn btn--ghost" href="#/sellers">للبائعين</a></div>' +
-      "</div>";
+      '<div class="products__grid">' + S.products.map(productCard).join("") + "</div>" +
+      '<p class="products__note">نعرض هنا ' + arNum(S.products.length) + " عناوين من أصل ٤٤ كتابًا في مكتبة زهرة — " +
+        '<a href="' + esc(S.links.library || "#") + '" target="_blank" rel="noopener">شوف المكتبة كلها</a>.</p>' +
+      '<p class="products__note products__note--sm">الأسعار بالدولار، والشراء من أمازون الأمريكي (amazon.com).</p>';
   }
 
   PAGES["/sellers"] = function () {
@@ -303,9 +289,9 @@
       '<div class="reveal"><span class="eyebrow">للبائعين</span><h1 class="h2">اعرض منتجك هنا</h1>' +
       '<p class="lead">الموقع بيعرض المنتجات بس. البيع والدفع بينك وبين العميل مباشرة — إحنا مش بنستلم فلوس ومش مسؤولين عن الشحن أو الاتفاق.</p></div>' +
       '<div class="grid" style="gap:12px;margin-top:26px">' +
-        '<div class="value reveal"><h3>١. تبعتلنا المنتج</h3><p>صورة، اسم، وصف في سطر، السعر، وطريقة التواصل معاك (واتساب أو صفحتك).</p></div>' +
+        '<div class="value reveal"><h3>١. تبعت لنا المنتج</h3><p>صورة، اسم، وصف في سطر، السعر، وطريقة التواصل معاك (إيميل أو صفحتك).</p></div>' +
         '<div class="value reveal"><h3>٢. بننشره بكود</h3><p>كل بائع بياخد كود قصير، وبيتكتب على منتجاته وعلى زرار «كلم البائع». الكود بيعرّفنا إن الاستفسار جاي من الموقع.</p></div>' +
-        '<div class="value reveal"><h3>٣. العميل بيكلمك أنت</h3><p>العميل بيدوس «كلم البائع» والرسالة بتيجيك وفيها الكود واسم المنتج — تتفقوا وتستلموا بينكم.</p></div>' +
+        '<div class="value reveal"><h3>٣. العميل يكلمك أنت</h3><p>العميل بيضغط «كلم البائع» والرسالة بتوصلك وفيها الكود واسم المنتج — تتفقوا وتستلموا بينكم.</p></div>' +
         '<div class="value reveal"><h3>٤. عمولة ١٠٪ على الطلبات</h3><p>العمولة ١٠٪ على الطلبات اللي بتوصلك بكود الموقع، وبتتحسب آخر الشهر بالاتفاق معاك.</p></div>' +
       "</div>" +
       '<div class="band reveal" style="margin-top:26px">' +
@@ -326,6 +312,7 @@
     var ext = !!w.link && href.indexOf("http") === 0;
     return '<a class="work reveal" href="' + esc(href) + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">" +
       '<div class="work__img' + (w.fit === "contain" ? " work__img--contain" : "") + (w.video ? " work__img--reel" : "") + '"><img src="' + esc(w.image) + '" alt="' + esc(w.title) + '" loading="lazy">' +
+        '<span class="work__kind">' + (w.kind === "client" ? "عمل عميل" : "من إنتاجنا") + "</span>" +
         (w.video ? '<span class="work__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span>' : "") + "</div>" +
       '<div class="work__body"><h3>' + esc(w.title) + "</h3>" +
       '<div class="work__sub">' + esc(w.sub) + "</div>" +
@@ -347,7 +334,7 @@
           '<p class="lead">فريق صغير متخصص + أدوات حديثة، وشغل بجودة عالية بسعر مشروع صغير. وكل ملف بنسلّمه بيوصلك بصيغته النهائية.</p>' +
         "</div>" +
         '<div class="grid" style="gap:12px">' +
-          '<div class="value reveal"><h3>سعر واضح من الأول</h3><p>عرض سعر مكتوب قبل أي شغل. مفيش مفاجآت في الآخر.</p></div>' +
+          '<div class="value reveal"><h3>سعر واضح من الأول</h3><p>أسعار البداية منشورة على الموقع، والباقات مكتوبة بالتفصيل.</p></div>' +
           '<div class="value reveal"><h3>مواعيد بنلتزم بيها</h3><p>المدة بتتحدد في العرض، وبنبلّغك لو حصل أي تغيير.</p></div>' +
           '<div class="value reveal"><h3>ملفات نهائية</h3><p>بتاخد الملفات النهائية بصيغتها، وتقدر تكمل بنفسك.</p></div>' +
           '<div class="value reveal"><h3>عربي صح</h3><p>تصميم من اليمين للشمال، ونصوص مكتوبة بلغة عميلك.</p></div>' +
@@ -365,7 +352,7 @@
 
   PAGES["/services"] = function () {
     return '<section class="section"><div class="wrap">' +
-      '<div class="reveal"><span class="eyebrow">الخدمات</span><h1 class="h2">ثمانية خدمات، وكل واحدة ليها تسليم واضح</h1>' +
+      '<div class="reveal"><span class="eyebrow">الخدمات</span><h1 class="h2">ثماني خدمات، وكل واحدة ليها تسليم واضح</h1>' +
       '<p class="lead">اختار الخدمة اللي تهمك وشوف التفاصيل، أو ابعت طلبك على طول.</p></div>' +
       '<div style="margin-top:30px">' + serviceCards() + "</div>" +
     "</div></section>" +
@@ -386,7 +373,7 @@
             s.bullets.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") +
           "</ol></div>" +
           '<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px">' +
-            '<a class="btn btn--primary" href="#/request?service=' + s.id + '">اطلب الخدمة دي</a>' +
+            '<a class="btn btn--primary" href="#/request?service=' + s.id + '">اطلب هذه الخدمة</a>' +
             '<a class="btn btn--ghost" href="' + mailLink("استفسار عن خدمة: " + s.title) + '">' + icon("mail") + " اسأل على الإيميل</a>" +
           "</div>" +
         "</div>" +
@@ -396,25 +383,32 @@
             (s.price && s.price.packages.length ? '<p style="font-size:13px;color:#C9D4EC;margin-top:10px">' + s.price.packages.map(bdiNums).join("<br>") + "</p>" : "") +
           "</div>" +
           '<div class="value"><h3>مش شامل</h3><p>' + (s.price ? esc(s.price.notIncluded) : "—") + "</p></div>" +
-          '<div class="value"><h3>المدة</h3><p>بتتكتب في نفس العرض، وبتتفق عليها قبل البدء.</p></div>' +
-          '<div class="value"><h3>الملفات</h3><p>بتستلمها بصيغتها النهائية + الملفات المفتوحة.</p></div>' +
-          '<div class="value"><h3>التعديلات</h3><p>عددها وطريقتها بيتفقوا في عرض السعر.</p></div>' +
+          '<div class="value"><h3>الملفات اللي بتتسلّم</h3><p>' + esc(s.files || "بتتفق في العرض.") + "</p></div>" +
+          '<div class="value"><h3>التعديلات</h3><p>' + esc(s.revisions || "بتتفق في العرض.") + "</p></div>" +
+          '<div class="value"><h3>المدة</h3><p>' + esc(s.duration || "بتتفق في العرض.") + "</p></div>" +
+          '<div class="value"><h3>الدفع</h3><p>' + esc(s.payment || "بعد الموافقة على العرض.") + "</p></div>" +
         "</div>" +
       "</div>" +
     "</div></section>";
   };
 
   PAGES["/pricing"] = function () {
+    var paid = S.services.filter(function (s) { return s.id !== "training"; });
     return '<section class="section"><div class="wrap">' +
       '<div class="reveal"><span class="eyebrow">الأسعار</span><h1 class="h2">أسعار البداية</h1>' +
-      '<p class="lead">دي أسعار البداية لكل خدمة، بالجنيه المصري. السعر النهائي بيتحدد في عرض سعر مكتوب على واتساب بعد ما نشوف تفاصيل طلبك.</p></div>' +
-      '<div class="grid grid--2" style="margin-top:30px">' + S.services.map(function (s) {
+      '<p class="lead">دي أسعار البداية لكل خدمة، بالجنيه المصري. السعر النهائي بيتحدد في عرض سعر مكتوب بعد ما نشوف تفاصيل طلبك.</p></div>' +
+      '<div class="grid grid--2" style="margin-top:30px">' + paid.map(function (s) {
         var p = s.price || {};
         return '<div class="price-card reveal">' +
           '<h3>' + esc(s.title) + "</h3>" +
           '<div class="price-card__from">' + priceLine(s) + "</div>" +
           (p.note ? '<div class="price-card__note">' + esc(p.note) + "</div>" : "") +
           (p.packages && p.packages.length ? '<ul class="price-card__list">' + p.packages.map(function (x) { return "<li>" + bdiNums(x) + "</li>"; }).join("") + "</ul>" : "") +
+          '<ul class="price-card__terms">' +
+            "<li><b>المدة:</b> " + esc(s.duration || "بتتفق في العرض.") + "</li>" +
+            "<li><b>التعديلات:</b> " + esc(s.revisions || "بتتفق في العرض.") + "</li>" +
+            "<li><b>الدفع:</b> " + esc(s.payment || "بعد الموافقة على العرض.") + "</li>" +
+          "</ul>" +
           '<div class="price-card__not"><b>مش شامل:</b> ' + esc(p.notIncluded || "—") + "</div>" +
           '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">' +
             '<a class="btn btn--primary" href="#/request?service=' + s.id + '">اطلب الخدمة</a>' +
@@ -422,37 +416,49 @@
           "</div>" +
         "</div>";
       }).join("") + "</div>" +
-      '<div class="reveal" style="margin-top:22px;font-size:13px;color:var(--muted)">الأسعار بالجنيه المصري، ومش شاملة أي اشتراكات أو تكاليف طرف تالت إلا لو مكتوب غير كده في العرض.</div>' +
+      '<div class="price-card reveal" style="margin-top:18px">' +
+        "<h3>التدريب والأكاديمية</h3>" +
+        '<p style="font-size:13.8px;color:var(--muted);margin-top:8px">أسعار التدريب انتقلت لصفحة الأكاديمية: ١٠٠٠ ج للفرد، وأقل طلب ٤٠٠٠ ج (٤ أفراد)، وورشة فريق حتى ١٠ أفراد بـ١٠٠٠٠ ج.</p>' +
+        '<div style="margin-top:14px"><a class="btn btn--ghost" href="#/academy">شوف الأكاديمية</a></div>' +
+      "</div>" +
+      '<div class="reveal" style="margin-top:22px;font-size:13px;color:var(--muted)">الأسعار بالجنيه المصري، ومش شاملة أي اشتراكات أو تكاليف طرف ثالث إلا لو مكتوب غير كده في العرض.</div>' +
     "</div></section>" + '<section class="section section--tight"><div class="wrap">' + ctaBand() + "</div></section>";
   };
 
-  PAGES["/portfolio"] = function () {
-    return '<section class="section"><div class="wrap">' +
-      '<div class="reveal"><span class="eyebrow">معرض الأعمال</span><h1 class="h2">شغل اتنفذ فعلاً</h1>' +
-      '<p class="lead">كتب مطبوعة، فيديوهات منشورة، وتطبيق شغال. دوس على أي عمل تشوفه من الأصل.</p></div>' +
-      '<div class="grid grid--2" style="margin-top:30px">' + S.portfolio.map(function (w) { return workCard(w, true); }).join("") + "</div>" +
-    "</div></section>" +
-    '<section class="section section--tight"><div class="wrap">' + ctaBand() + "</div></section>";
-  };
-
-  PAGES["/samples"] = function () {
-    return '<section class="section"><div class="wrap">' + samplesBlock() + "</div></section>" +
+  PAGES["/portfolio"] = function (query) {
+    var tab = (query && query.tab) === "samples" ? "samples" : "work";
+    var tabs = '<div class="tabs reveal">' +
+        '<a class="tab' + (tab === "work" ? " is-on" : "") + '" href="#/portfolio">شغل منفّذ ومنشور</a>' +
+        '<a class="tab' + (tab === "samples" ? " is-on" : "") + '" href="#/portfolio?tab=samples">نماذج من إنتاجنا</a>' +
+      "</div>";
+    var head = tab === "work"
+      ? '<div class="reveal"><span class="eyebrow">أعمالنا</span><h1 class="h2">شغل منفّذ ومنشور</h1>' +
+        '<p class="lead">كتب مطبوعة، فيديوهات منشورة، وتطبيق شغال — كلها من إنتاجنا. دوس على أي عمل تشوفه من الأصل.</p></div>'
+      : '<div class="reveal"><span class="eyebrow">نماذج</span><h1 class="h2">نماذج عمل من تصميمنا</h1>' +
+        '<p class="lead">أربعة نماذج زي اللي بنسلّمها: إعلان، هوية، قالب منشور، وصفحة ويب. دي نماذج من إنتاجنا، مش شغل عملاء.</p></div>';
+    var body = tab === "work"
+      ? '<div class="grid grid--2" style="margin-top:30px">' + S.portfolio.map(function (w) { return workCard(w, true); }).join("") + "</div>"
+      : '<div class="grid grid--4 samples" style="margin-top:30px">' + S.samples.map(sampleCard).join("") + "</div>";
+    return '<section class="section"><div class="wrap">' + head + tabs + body + "</div></section>" +
       '<section class="section section--tight"><div class="wrap">' + ctaBand() + "</div></section>";
   };
+
+  PAGES["/samples"] = function () { return PAGES["/portfolio"]({ tab: "samples" }); };
 
   PAGES["/tools"] = function () {
     return '<section class="section"><div class="wrap">' +
       '<div class="reveal"><span class="eyebrow">أدوات الذكاء الاصطناعي</span><h1 class="h2">أدوات بنستخدمها فعلاً — وكلها ليها نسخة مجانية</h1>' +
-      '<p class="lead">مش محتاج تدفع عشان تبدأ. دي الأدوات اللي بنشتغل بيها في الشغل اليومي، ومكتبة برومبتات جاهزة تنسخها وتستخدمها.</p></div>' +
-      '<div class="grid grid--2" style="margin-top:28px">' + S.tools.map(function (t, i) {
+      '<p class="lead">مش محتاج تدفع عشان تبدأ. دي الأدوات اللي بنشتغل بيها في الشغل اليومي، ومكتبة أوامر جاهزة تنسخها وتستخدمها.</p></div>' +
+      '<p class="tools__note">النسخ المجانية محدودة وبتتغير من وقت للتاني، والأرقام والحدود بتتحدد من الأداة نفسها. آخر تحديث للقائمة: ' + esc(S.toolsUpdated || "") + ".</p>" +
+      '<div class="grid grid--2" style="margin-top:22px">' + S.tools.map(function (t, i) {
         return '<a class="tool reveal" href="' + esc(t.url) + '" target="_blank" rel="noopener">' +
           '<div class="tool__ico">' + (i + 1) + "</div>" +
-          "<div><h3>" + esc(t.name) + '<span class="pill">' + esc(t.tag) + "</span></h3>" +
+          "<div><h3>" + esc(t.name) + '<span class="pill">' + esc(t.tag) + '</span><span class="tool__ext">رابط خارجي ↗</span></h3>' +
           "<p>" + esc(t.desc) + "</p></div></a>";
       }).join("") + "</div>" +
     "</div></section>" +
     '<section class="section section--tight"><div class="wrap">' +
-      '<div class="reveal"><span class="eyebrow">مكتبة البرومبتات</span><h2 class="h2">برومبتات جاهزة انسخها</h2>' +
+      '<div class="reveal"><span class="eyebrow">مكتبة الأوامر</span><h2 class="h2">أوامر جاهزة انسخها</h2>' +
       '<p class="lead">غيّر اللي بين الأقواس [ ] وحط تفاصيلك. دوس «نسخ» وروح الصقها في أي أداة.</p></div>' +
       '<div class="grid grid--2" style="margin-top:24px">' + S.prompts.map(function (p, i) {
         return '<div class="prompt reveal">' +
@@ -467,14 +473,19 @@
 
   PAGES["/academy"] = function () {
     return '<section class="section"><div class="wrap">' +
-      '<div class="reveal"><span class="eyebrow">الأكاديمية</span><h1 class="h2">اتعلم تستخدم الأدوات بنفسك</h1>' +
+      '<div class="reveal"><span class="eyebrow">الأكاديمية</span><h1 class="h2">تعلّم استخدام الأدوات بنفسك</h1>' +
       '<p class="lead">تدريب عملي على مشروعك أنت، مش أمثلة نظرية. فردي أو لفريق العمل، أونلاين أو حضوري في القاهرة.</p></div>' +
       '<div class="grid grid--2" style="margin-top:30px">' + S.academy.map(function (c) {
         return '<div class="course reveal"><h3>' + esc(c.title) + "</h3><p>" + esc(c.desc) + "</p>" +
-          "<ul>" + c.items.map(function (it) { return "<li>" + esc(it) + "</li>"; }).join("") + "</ul></div>";
+          "<ul>" + c.items.map(function (it) { return "<li>" + esc(it) + "</li>"; }).join("") + "</ul>" +
+          '<div class="course__meta">' +
+            '<div class="course__price">' + bdiNums(c.price || "") + "</div>" +
+            (c.format ? '<div class="course__line">' + esc(c.format) + "</div>" : "") +
+            (c.bundle ? '<div class="course__line">' + bdiNums(c.bundle) + "</div>" : "") +
+          "</div></div>";
       }).join("") + "</div>" +
       '<div class="band reveal" style="margin-top:32px">' +
-        "<h2>عايز تحجز مكان؟</h2><p>ابعت طلب تدريب وفيه: مجالك، عدد الأشخاص، والمستوى الحالي. وهنبعتلك الخطة والمواعيد والسعر.</p>" +
+        "<h2>عايز تحجز مكان؟</h2><p>ابعت طلب تدريب وفيه: مجالك، عدد الأشخاص، والمستوى الحالي. وهنبعت لك الخطة والمواعيد والسعر.</p>" +
         '<div class="band__actions"><a class="btn btn--primary" href="#/request?service=training">اطلب تدريب</a></div>' +
       "</div>" +
     "</div></section>";
@@ -484,20 +495,14 @@
     var c = S.contact;
     return '<section class="section"><div class="wrap">' +
       '<div class="reveal"><span class="eyebrow">تواصل</span><h1 class="h2">كلّمنا</h1>' +
-      '<p class="lead">أسرع طريقة للرد. ولو عندك طلب كامل، ابعت من صفحة «اطلب خدمتك» وهتاخد رقم طلب في نفس اللحظة.</p></div>' +
+      '<p class="lead">أسرع طريقة للرد: ابعت من صفحة «اطلب خدمتك» وهتاخد رقم طلب في نفس اللحظة. ولو عندك سؤال بسيط، الإيميل أو صفحة فيسبوك بيوصلوا لنفس المكان.</p></div>' +
       '<div class="grid grid--2" style="margin-top:30px">' +
-        '<a class="contact-card reveal" href="' + mailLink("استفسار عن خدمة") + '"><div class="contact-card__ico">' + icon("mail") + '</div><div><h3>إيميل</h3><b dir="ltr">' + esc(c.emailPublic) + '</b></div></a>' +
-        '<a class="contact-card reveal" href="' + fbLink() + '" target="_blank" rel="noopener"><div class="contact-card__ico">' + icon("facebook") + '</div><div><h3>فيسبوك</h3><b>ابعتلنا رسالة على الصفحة</b></div></a>' +
-        (c.emailPublic
-          ? '<a class="contact-card reveal" href="mailto:' + esc(c.emailPublic) + '"><div class="contact-card__ico">' + icon("mail") + "</div><div><h3>إيميل</h3><b>" + esc(c.emailPublic) + "</b></div></a>"
-          : '<div class="contact-card reveal"><div class="contact-card__ico">' + icon("mail") + '</div><div><h3>إيميل</h3><b style="font-size:14px;color:var(--muted)">قريبًا — كلمنا على واتساب في الوقت الحالي</b></div></div>') +
-        (c.facebook
-          ? '<a class="contact-card reveal" href="' + esc(c.facebook) + '" target="_blank" rel="noopener"><div class="contact-card__ico">' + icon("facebook") + "</div><div><h3>فيسبوك</h3><b>صفحتنا على فيسبوك</b></div></a>"
-          : "") +
-        '<div class="contact-card reveal"><div class="contact-card__ico">' + icon("clock") + "</div><div><h3>مواعيد</h3><b>" + esc(c.hours) + "</b></div></div>" +
-        '<div class="contact-card reveal"><div class="contact-card__ico">' + icon("pin") + "</div><div><h3>المكان</h3><b>" + esc(c.location) + "</b></div></div>" +
-        '<a class="contact-card reveal" href="#/request"><div class="contact-card__ico">' + icon("bolt") + "</div><div><h3>طلب خدمة</h3><b>ابعت الطلب من الموقع</b></div></a>" +
+        '<a class="contact-card reveal" href="' + mailLink("استفسار عن خدمة") + '"><div class="contact-card__ico">' + icon("mail") + '</div><div><h3>إيميل</h3><b dir="ltr">' + esc(c.emailPublic) + "</b></div></a>" +
+        '<a class="contact-card reveal" href="' + fbLink() + '" target="_blank" rel="noopener"><div class="contact-card__ico">' + icon("facebook") + '</div><div><h3>فيسبوك</h3><b>ابعت لنا رسالة على الصفحة</b></div></a>' +
+        '<div class="contact-card reveal"><div class="contact-card__ico">' + icon("clock") + '</div><div><h3>مواعيد العمل</h3><b>' + esc(c.hours) + "</b></div></div>" +
+        '<div class="contact-card reveal"><div class="contact-card__ico">' + icon("pin") + '</div><div><h3>المكان</h3><b>' + esc(c.location) + "</b></div></div>" +
       "</div>" +
+      '<div style="margin-top:22px"><a class="btn btn--primary" href="#/request">اطلب خدمتك</a></div>' +
     "</div></section>";
   };
 
@@ -520,26 +525,26 @@
                 S.services.map(function (s) {
                   return '<option value="' + s.id + '"' + (s.id === pre ? " selected" : "") + ">" + esc(s.title) + "</option>";
                 }).join("") +
-                '<option value="other"' + (pre === "other" ? " selected" : "") + ">حاجة تانية / مش متأكد</option>" +
+                '<option value="other"' + (pre === "other" ? " selected" : "") + ">شيء آخر / مش متأكد</option>" +
               "</select>" +
               '<p class="svc-hint" id="svcPrice"></p></div>' +
             '<div class="row">' +
               '<div class="field"><label for="f-name">الاسم <span class="req">*</span></label><input class="input" id="f-name" name="name" autocomplete="name" required></div>' +
-              '<div class="field"><label for="f-phone">رقم واتساب <span class="req">*</span></label><input class="input" id="f-phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr" required></div>' +
+              '<div class="field"><label for="f-phone">رقم موبايل <span class="hint">(اختياري — لو تحب نكلمك)</span></label><input class="input" id="f-phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr"></div>' +
             "</div>" +
             '<div class="row">' +
               '<div class="field"><label for="f-email">إيميل <span class="hint">(اختياري)</span></label><input class="input" id="f-email" name="email" type="email" autocomplete="email" dir="ltr"></div>' +
               '<div class="field"><label for="f-budget">الميزانية <span class="hint">(اختياري)</span></label>' +
                 '<select class="select" id="f-budget" name="budget">' +
                   '<option value="">مش محدد</option><option>أقل من ٢٠٠٠ جنيه</option><option>٢٠٠٠ – ٥٠٠٠ جنيه</option>' +
-                  "<option>٥٠٠٠ – ١٠٠٠٠ جنيه</option><option>أكتر من ١٠٠٠٠ جنيه</option><option>محتاج أقترح عليّا</option>" +
+                  "<option>٥٠٠٠ – ١٠٠٠٠ جنيه</option><option>أكتر من ١٠٠٠٠ جنيه</option><option>محتاج تقترحوا عليّا</option>" +
                 "</select></div>" +
             "</div>" +
-            '<div class="field"><label for="f-deadline">محتاجه إمتى؟ <span class="hint">(اختياري)</span></label><input class="input" id="f-deadline" name="deadline" type="date"></div>' +
+            '<div class="field"><label for="f-deadline">محتاجه إمتى؟ <span class="hint">(اختياري)</span></label><input class="input" id="f-deadline" name="deadline" type="text" inputmode="numeric" placeholder="يوم / شهر / سنة" autocomplete="off"><div class="field__hint">مثال: <bdi dir="ltr">٢٥ / ١٢ / ٢٠٢٦</bdi> — أو اكتب «مش مستعجل».</div></div>' +
             '<div class="field"><label for="f-details">تفاصيل الطلب <span class="req">*</span></label>' +
               '<textarea class="textarea" id="f-details" name="details" placeholder="اكتب: المشروع/المنتج، الجمهور، واللي محتاجه بالظبط. كل تفصيلة بتساعدنا نجيب السعر صح من أول مرة." required></textarea></div>' +
             '<div class="field"><label>ملفات المشروع <span class="hint">(اختياري)</span></label>' +
-              '<div class="upload-note"><p>ابعت الطلب الأول وخد رقمك، وبعدها ابعت الملفات على الإيميل <bdi dir="ltr">' + esc(S.contact.emailPublic) + '</bdi> واكتب رقم الطلب في موضوع الرسالة — كده الملفات بتوصلنا كاملة ومن غير حد أقصى للحجم.</p>' +
+              '<div class="upload-note"><p><b>إمتى تبعت الملفات؟</b> ابعت الطلب الأول وخد رقمك، وبعدها ابعت الملفات على الإيميل <bdi dir="ltr">' + esc(S.contact.emailPublic) + '</bdi> واكتب رقم الطلب في موضوع الرسالة — كده الملفات بتوصلنا كاملة ومن غير حد أقصى للحجم.</p>' +
               '<a class="btn btn--ghost" href="' + mailLink("ملفات طلب — اكتب رقم الطلب هنا") + '">' + icon("mail") + ' ابعت الملفات على الإيميل</a></div></div>' +
             '<input type="hidden" name="_subject" id="f-subject" value="طلب جديد">' +
             '<input type="hidden" name="_next" id="f-next" value="">' +
@@ -551,16 +556,16 @@
             '<input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">' +
             '<div class="err" id="formErr"></div>' +
             '<button class="btn btn--primary btn--block" type="submit" id="submitBtn">ابعت الطلب</button>' +
-            '<p class="form__note">بالضغط على «ابعت الطلب» بياناتك بتوصلنا على واتساب/إيميل عشان نقدر نرد عليك. مش بنشاركها مع حد تاني.</p>' +
+            '<p class="form__note">الموقع صفحة ثابتة: مفيش قاعدة بيانات ومفيش تخزين على الموقع. لما تضغط «ابعت الطلب» بياناتك بتتبعت على طول على إيميل ذكاء مصر عن طريق خدمة FormSubmit، واللي بيشوفها هو صاحب الإيميل بس. مش بنشاركها مع أي طرف آخر.</p>' +
             (S.contact.emailPublic
-              ? '<p class="form__alt">مش مرتاح للفورم؟ ابعت طلبك على إيميل <a href="mailto:' + esc(S.contact.emailPublic) + "?subject=" + encodeURIComponent("طلب خدمة — " + S.brand.nameAr) + '" dir="ltr">' + esc(S.contact.emailPublic) + "</a> واكتب فيه تفاصيل المشروع ورقم واتسابك.</p>"
+              ? '<p class="form__alt">لا يناسبك النموذج؟ ابعت طلبك على إيميل <a href="mailto:' + esc(S.contact.emailPublic) + "?subject=" + encodeURIComponent("طلب خدمة — " + S.brand.nameAr) + '" dir="ltr">' + esc(S.contact.emailPublic) + "</a> واكتب فيه تفاصيل المشروع ووسيلة تواصل تفضلها.</p>"
               : "") +
           "</form>" +
         "</div>" +
         '<div class="grid" style="gap:12px;align-content:start">' +
           '<div class="aside-card"><h3>إيه اللي بيحصل بعد كده</h3><ol>' +
             "<li><b>١. رقم طلب فوري</b>بيظهر على الشاشة، وتقدر تحتفظ بيه وتتابع بيه. وابعت الملفات بعدها على الإيميل بنفس الرقم.</li>" +
-            "<li><b>٢. مراجعة</b>بنقرا طلبك وملفاتك، ولو فيه حاجة ناقصة بنسأل.</li>" +
+            "<li><b>٢. مراجعة</b>بنقرأ طلبك وملفاتك، ولو فيه حاجة ناقصة بنسأل.</li>" +
             "<li><b>٣. عرض سعر</b>مكتوب: الشغل بالتفصيل، المدة، والسعر النهائي.</li>" +
             "<li><b>٤. الموافقة والبدء</b>مفيش شغل قبل ما توافق على العرض.</li>" +
           "</ol></div>" +
@@ -642,7 +647,7 @@
 
       if (!service) { e.preventDefault(); return showErr("اختار الخدمة الأول."); }
       if (name.length < 2) { e.preventDefault(); return showErr("اكتب اسمك."); }
-      if (!/^[0-9+\s()-]{8,20}$/.test(phone)) { e.preventDefault(); return showErr("رقم الواتساب مش صحيح. اكتبه بالشكل ده: 01xxxxxxxxx"); }
+      if (phone && !/^[0-9+\s()-]{8,20}$/.test(phone)) { e.preventDefault(); return showErr("رقم الموبايل مش صحيح. اكتبه بالشكل ده: 01xxxxxxxxx أو سيبه فاضي."); }
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { e.preventDefault(); return showErr("الإيميل مش صحيح."); }
       if (details.length < 15) { e.preventDefault(); return showErr("اكتب تفاصيل أوضح (١٥ حرف على الأقل) عشان نقدر نسعّر صح."); }
 
@@ -716,7 +721,7 @@
       .then(function (data) {
         var rec = (data.requests || {})[no.toUpperCase()] || (data.requests || {})[no];
         if (!rec) {
-          out.innerHTML = '<div class="status">مفيش تحديث مسجل بالرقم ده لحد الآن. لو لسه بعت الطلب، ممكن يكون تحت المراجعة — كلمنا على واتساب واكتب الرقم.<br><a class="btn btn--ghost" style="margin-top:12px" href="' +
+          out.innerHTML = '<div class="status">مفيش تحديث مسجل بالرقم ده لحد الآن. لو لسه بعت الطلب، ممكن يكون تحت المراجعة — ابعت لنا على الإيميل واكتب الرقم.<br><a class="btn btn--ghost" style="margin-top:12px" href="' +
             mailLink("متابعة طلب رقم " + no) + '">متابعة على الإيميل</a></div>';
           return;
         }
@@ -726,7 +731,7 @@
           (rec.note ? "<div>" + esc(rec.note) + "</div>" : "") + "</div>";
       })
       .catch(function () {
-        out.innerHTML = '<div class="status">مش قادرين نقرا الحالة دلوقتي. كلمنا على واتساب واكتب رقم الطلب.</div>';
+        out.innerHTML = '<div class="status">مش قادرين نقرا الحالة دلوقتي. ابعت لنا على الإيميل واكتب رقم الطلب.</div>';
       });
   }
 
@@ -763,7 +768,7 @@
 
     app.innerHTML = html;
 
-    var activeKey = r.key.indexOf("/services") === 0 ? "#/services" : "#" + r.key;
+    var activeKey = r.key.indexOf("/services") === 0 ? "#/services" : (r.key === "/samples" ? "#/portfolio" : "#" + r.key);
     Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"), function (a) {
       a.classList.toggle("is-active", a.getAttribute("data-nav") === activeKey);
     });
@@ -786,12 +791,12 @@
 
   var DESCRIPTIONS = {
     "/": "شركة ذكاء اصطناعي مصرية للمشروعات الصغيرة: إعلانات وصور، ريلز وفيديو، محتوى، هويات، مواقع ومتاجر، وأتمتة. اطلب من الموقع واخد رقم طلب وعرض سعر مكتوب.",
-    "/services": "ثمانية خدمات ذكاء اصطناعي للمشروعات الصغيرة في مصر، بأسعار بداية واضحة وتسليم محدد.",
+    "/services": "ثماني خدمات ذكاء اصطناعي للمشروعات الصغيرة في مصر، بأسعار بداية واضحة وتسليم محدد.",
     "/pricing": "أسعار البداية لخدمات ذكاء مصر بالجنيه المصري: تصميم، فيديو، محتوى، هوية، مواقع، أتمتة، حلول AI، وتدريب.",
     "/sellers": "اعرض منتجك على ذكاء مصر: إحنا بنعرض بس، والبيع بينك وبين العميل، وعمولة ١٠٪ على الطلبات اللي جاية بكود الموقع.",
-    "/products": "كتب أطفال منشورة على أمازون: كراسة الحروف العربية، Animals with Zahra، وZahra and Friends — بأسعار أمازون.",
-    "/portfolio": "شغل حقيقي: مكتبة زهرة للأطفال، سلسلة زهرة وبينو على يوتيوب، كتب تلوين جاهزة للنشر، وريل مخبز النور.",
-    "/tools": "أدوات ذكاء اصطناعي مجانية بنستخدمها فعلاً، ومكتبة برومبتات عربية جاهزة للنسخ.",
+    "/products": "كتب أطفال منشورة على أمازون: كراسة الحروف العربية، الحيوانات مع زهرة، أصدقاء الألعاب، حيوانات وفواكه، وزهرة وأصدقاؤها — بأسعار أمازون بالدولار.",
+    "/portfolio": "شغل منفّذ ومنشور: مكتبة زهرة للأطفال، سلسلة زهرة وبينو على يوتيوب، كتب تلوين جاهزة للنشر، وريل مخبز النور.",
+    "/tools": "أدوات ذكاء اصطناعي مجانية بنستخدمها فعلاً، ومكتبة أوامر عربية جاهزة للنسخ.",
     "/academy": "تدريب عملي على أدوات الذكاء الاصطناعي للأفراد والفرق، على مشروعك أنت.",
     "/request": "اطلب خدمتك في دقيقة: اختار الخدمة، اكتب تفاصيلك، وخد رقم طلب على طول وعرض سعر مكتوب.",
     "/contact": "تواصل مع ذكاء مصر على الإيميل أو فيسبوك، أو ابعت طلبك من الموقع.",
@@ -804,7 +809,8 @@
       "/about": "من نحن — " + b.nameAr,
       "/services": "الخدمات — " + b.nameAr,
       "/pricing": "الأسعار — " + b.nameAr,
-      "/portfolio": "معرض الأعمال — " + b.nameAr,
+      "/portfolio": "أعمالنا — " + b.nameAr,
+      "/samples": "نماذج من إنتاجنا — " + b.nameAr,
       "/products": "منتجاتنا — " + b.nameAr,
       "/sellers": "للبائعين — " + b.nameAr,
       "/samples": "أعمالنا — " + b.nameAr,
@@ -813,6 +819,17 @@
       "/request": "اطلب خدمتك — " + b.nameAr,
       "/contact": "تواصل معنا — " + b.nameAr
     };
+    if (key.indexOf("/services/") === 0) {
+      var sv = serviceById(key.split("/")[2]);
+      if (sv) {
+        document.title = sv.title + " — " + b.nameAr;
+        var sd = document.querySelector('meta[name="description"]');
+        if (sd) sd.setAttribute("content", sv.short + " — " + b.nameAr + "، أسعار البداية معلنة على الموقع.");
+        var so = document.querySelector('meta[property="og:title"]');
+        if (so) so.setAttribute("content", document.title);
+        return;
+      }
+    }
     document.title = map[key] || b.nameAr + " — " + b.tagline;
     var d = document.querySelector('meta[name="description"]');
     if (d && DESCRIPTIONS[key]) d.setAttribute("content", DESCRIPTIONS[key]);
