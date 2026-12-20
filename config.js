@@ -321,6 +321,7 @@ window.SITE = {
       title: "ريل إعلاني",
       caption: "ريل ١٧.٨ ثانية لمخبز (محل وهمي كعرض): مشاهد ونص على الشاشة وإيقاع سريع.",
       images: ["assets/work-reel.jpg"],
+      fit: "contain",
       alt: "لقطة من ريل إعلاني لمخبز",
       link: "https://www.facebook.com/reel/1035375892985314",
       linkLabel: "شوف الريل"

@@ -234,7 +234,7 @@
       return '<img src="' + esc(src) + '" alt="' + esc(sm.alt) + (pair ? " — لقطة " + (i + 1) : "") + '" loading="lazy" decoding="async">';
     }).join("");
     return '<article class="sample reveal">' +
-      '<div class="sample__media' + (pair ? " sample__media--pair" : "") + '">' + imgs + "</div>" +
+      '<div class="sample__media' + (pair ? " sample__media--pair" : "") + (sm.fit === "contain" ? " sample__media--contain" : "") + '">' + imgs + "</div>" +
       '<div class="sample__body">' +
         '<span class="sample__tag">نموذج عمل</span>' +
         "<h3>" + esc(sm.title) + "</h3>" +

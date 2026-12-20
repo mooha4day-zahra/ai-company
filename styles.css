@@ -437,6 +437,9 @@ bdi{unicode-bidi:isolate}
 }
 .sample__media img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .5s ease}
 .samples .sample:hover .sample__media img{transform:scale(1.03)}
+.sample__media--contain{aspect-ratio:16/10}
+.sample__media--contain img{object-fit:contain;object-position:center}
+.samples .sample:hover .sample__media--contain img{transform:none}
 .sample__media--pair{display:grid;grid-template-rows:1fr 1fr;gap:6px;padding:6px}
 .sample__media--pair img{border-radius:9px;object-fit:cover;object-position:center top}
 .sample__tag{
