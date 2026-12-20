@@ -505,3 +505,5 @@ bdi{unicode-bidi:isolate}
 .product__amazon{display:inline-block;margin-top:10px;font-size:12.5px;color:var(--brand-2)}
 .product__amazon:hover{text-decoration:underline}
 .product__code{margin-top:10px;font-size:11.5px;color:var(--muted)}
+.products__group{margin-top:30px;font-size:15px;font-weight:600;color:#DCE4F7;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.products__group:first-of-type{margin-top:26px}
