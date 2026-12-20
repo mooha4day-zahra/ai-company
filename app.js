@@ -400,7 +400,7 @@
       }).join("") + "</div>" +
       '<div class="price-card reveal" style="margin-top:18px">' +
         "<h3>التدريب والأكاديمية</h3>" +
-        '<p style="font-size:13.8px;color:var(--muted);margin-top:8px">أسعار التدريب انتقلت لصفحة الأكاديمية: ١٠٠٠ ج للفرد، وأقل طلب ٤٠٠٠ ج (٤ أفراد)، وورشة فريق حتى ١٠ أفراد بـ١٠٠٠٠ ج.</p>' +
+        '<p style="font-size:13.8px;color:var(--muted);margin-top:8px">أسعار التدريب انتقلت لصفحة الأكاديمية: ٤٠٠٠ ج لـ٤ أفراد (١٠٠٠ ج للفرد)، وورشة فريق حتى ١٠ أفراد بـ١٠٠٠٠ ج.</p>' +
         '<div style="margin-top:14px"><a class="btn btn--ghost" href="#/academy">شوف الأكاديمية</a></div>' +
       "</div>" +
       '<div class="reveal" style="margin-top:22px;font-size:13px;color:var(--muted)">الأسعار بالجنيه المصري، ومش شاملة أي اشتراكات أو تكاليف طرف ثالث إلا لو مكتوب غير كده في العرض.</div>' +
@@ -763,6 +763,7 @@
   };
   function setTitle(key) {
     var b = S.brand;
+    if (key === "/portfolio" && /tab=samples/.test(location.hash)) key = "/samples";
     var map = {
       "/": b.nameAr + " — " + b.tagline,
       "/about": "من نحن — " + b.nameAr,
