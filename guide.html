@@ -99,7 +99,26 @@
   </div>
 
   <div class="step-card">
-    <h2><span>٥</span> إزاي تغيّر خدمة أو تضيف واحدة</h2>
+    <h2><span>٥</span> إزاي تضيف كتاب في «منتجاتنا»</h2>
+    <p>كل كتبك اللي بتتباع على أمازون موجودة في صفحة <b>منتجاتنا</b>: الغلاف، السعر، لينك أمازون، وكود البائع <span class="kbd">ZAKA</span>. كلهم في <span class="kbd">config.js</span> تحت <span class="kbd">products</span>:</p>
+    <pre>{ title: "اسم الكتاب زي ما هو على أمازون",
+  kind: "colouring",
+  sub: "سطر صغير تحت الاسم",
+  desc: "وصف في سطر أو اتنين",
+  price: "$9.99",
+  image: "assets/product-name.jpg",
+  amazon: "https://www.amazon.com/dp/XXXXXXXXXX" }</pre>
+    <ul style="margin-top:12px">
+      <li><b>kind</b>: <span class="kbd">workbooks</span> للكراسات التعليمية، <span class="kbd">colouring</span> لكتب التلوين.</li>
+      <li><b>amazon</b>: لينك صفحة الكتاب. لازم تكون شغالة قبل ما الكتاب ينزل.</li>
+      <li><b>price</b>: السعر زي ما هو ظاهر على أمازون بالدولار. مفيش سعر بنخترعه.</li>
+      <li><b>image</b>: صورة الغلاف في فولدر <span class="kbd">assets</span>.</li>
+    </ul>
+    <div class="tip">لو كتاب مش لاقي له صفحة على أمازون أو الـASIN غلط، سيبه برة لحد ما نتأكد منه. والقسم بيتقسم لوحده تحت عناوين: كراسات تعليمية / كتب تلوين.</div>
+  </div>
+
+  <div class="step-card">
+    <h2><span>٦</span> إزاي تغيّر خدمة أو تضيف واحدة</h2>
     <p>نفس الملف <span class="kbd">config.js</span>، ودور على <span class="kbd">services</span>. كل خدمة سطر بالشكل ده:</p>
     <pre>{ id: "images", icon: "image",
   title: "اسم الخدمة",
@@ -109,7 +128,7 @@
   </div>
 
   <div class="step-card">
-    <h2><span>٦</span> إزاي تغيّر سعر</h2>
+    <h2><span>٧</span> إزاي تغيّر سعر</h2>
     <p>كل خدمة في <span class="kbd">config.js</span> تحتها سطر <span class="kbd">price</span> فيه أربع حاجات:</p>
     <pre>price: {
   from: "٢٥٠ ج للتصميم",
@@ -128,7 +147,7 @@
   </div>
 
   <div class="step-card">
-    <h2><span>٧</span> إزاي تغيّر اسم الشركة أو الأرقام</h2>
+    <h2><span>٨</span> إزاي تغيّر اسم الشركة أو الأرقام</h2>
     <p>نفس الملف، أول جزء فيه:</p>
     <pre>brand: { nameAr: "ذكاء مصر", nameEn: "Zaka Masr" },
 contact: { emailPublic: "zakamasr@outlook.com",
@@ -137,7 +156,7 @@ contact: { emailPublic: "zakamasr@outlook.com",
   </div>
 
   <div class="step-card">
-    <h2><span>٨</span> إزاي تنشر أي تعديل</h2>
+    <h2><span>٩</span> إزاي تنشر أي تعديل</h2>
     <ol>
       <li>افتح حساب الموقع على GitHub، ودوس على الملف اللي عايز تعدله.</li>
       <li>علامة القلم → عدّل → <b>Commit changes</b>.</li>
@@ -146,7 +165,7 @@ contact: { emailPublic: "zakamasr@outlook.com",
   </div>
 
   <div class="step-card">
-    <h2><span>٩</span> لو حصلت مشكلة</h2>
+    <h2><span>١٠</span> لو حصلت مشكلة</h2>
     <ul>
       <li><b>الطلب مش بيوصل:</b> ابعت طلب تجريبي من الموقع بنفسك وشوف الإيميل (بص في الـSpam كمان).</li>
       <li><b>الموقع مش بيفتح:</b> قوللي وأنا أشوف آخر نشر.</li>
