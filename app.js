@@ -246,9 +246,9 @@
   function samplesBlock() {
     return '<div class="reveal" style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between">' +
         "<div><span class=\"eyebrow\">نماذج</span><h2 class=\"h2\">نماذج عمل من تصميمنا</h2>" +
-        '<p class="lead">أربعة نماذج زي اللي بنسلّمها: إعلان، هوية، قالب منشور، وصفحة ويب. دي نماذج من إنتاجنا، مش شغل عملاء.</p></div>' +
+        '<p class="lead">نماذج زي اللي بنسلّمها: إعلان، هوية، قالب منشور، صفحة ويب، وريل. دي نماذج من إنتاجنا، مش شغل عملاء.</p></div>' +
       "</div>" +
-      '<div class="grid grid--4 samples" style="margin-top:26px">' + S.samples.map(sampleCard).join("") + "</div>";
+      '<div class="grid grid--3 samples" style="margin-top:26px">' + S.samples.map(sampleCard).join("") + "</div>";
   }
 
   function kindLabel(key) {
@@ -313,7 +313,7 @@
         '<div class="reveal">' +
           '<p class="lead" style="margin-bottom:18px">بدأنا من شغل حقيقي: كتب أطفال بتتطبع، وفيديوهات تعليمية بتتنشر كل أسبوع، وتطبيق بيستخدمه ناس فعلاً. الأدوات اللي بنشتغل بيها هي نفس الأدوات اللي بنعلّمها لعملائنا.</p>' +
           '<p class="lead" style="margin-bottom:18px">مش بنبيع «ذكاء اصطناعي» ككلمة. بنبيع نتيجة: إعلان بيجيب استفسارات، كتاب جاهز للطباعة، موقع بيشتغل على الموبايل، وشغل متكرر بقى بيمشي لوحده.</p>' +
-          '<p class="lead">فريق صغير متخصص + أدوات حديثة، وشغل بجودة عالية بسعر مشروع صغير. وكل ملف بنسلّمه بيوصلك بصيغته النهائية.</p>' +
+          '<p class="lead">شغل مباشر مع اللي هينفّذ + أدوات حديثة، وبجودة عالية بسعر مشروع صغير. وكل ملف بنسلّمه بيوصلك بصيغته النهائية.</p>' +
         "</div>" +
         '<div class="grid" style="gap:12px">' +
           '<div class="value reveal"><h3>سعر واضح من الأول</h3><p>أسعار البداية منشورة على الموقع، والباقات مكتوبة بالتفصيل.</p></div>' +
@@ -417,10 +417,10 @@
       ? '<div class="reveal"><span class="eyebrow">أعمالنا</span><h1 class="h2">شغل منفّذ ومنشور</h1>' +
         '<p class="lead">كتب مطبوعة، فيديوهات منشورة، وتطبيق شغال — كلها من إنتاجنا. دوس على أي عمل تشوفه من الأصل.</p></div>'
       : '<div class="reveal"><span class="eyebrow">نماذج</span><h1 class="h2">نماذج عمل من تصميمنا</h1>' +
-        '<p class="lead">أربعة نماذج زي اللي بنسلّمها: إعلان، هوية، قالب منشور، وصفحة ويب. دي نماذج من إنتاجنا، مش شغل عملاء.</p></div>';
+        '<p class="lead">نماذج زي اللي بنسلّمها: إعلان، هوية، قالب منشور، صفحة ويب، وريل. دي نماذج من إنتاجنا، مش شغل عملاء.</p></div>';
     var body = tab === "work"
       ? '<div class="grid grid--2" style="margin-top:30px">' + S.portfolio.map(function (w) { return workCard(w, true); }).join("") + "</div>"
-      : '<div class="grid grid--4 samples" style="margin-top:30px">' + S.samples.map(sampleCard).join("") + "</div>";
+      : '<div class="grid grid--3 samples" style="margin-top:30px">' + S.samples.map(sampleCard).join("") + "</div>";
     return '<section class="section"><div class="wrap">' + head + tabs + body + "</div></section>" +
       '<section class="section section--tight"><div class="wrap">' + ctaBand() + "</div></section>";
   };
@@ -489,7 +489,6 @@
   };
 
   /* ---------- request page ---------- */
-  var selectedFiles = [];
 
   PAGES["/request"] = function (query) {
     var seller = !!(query && query.type === "seller");
@@ -512,10 +511,10 @@
               '<p class="svc-hint" id="svcPrice"></p></div>' +
             '<div class="row">' +
               '<div class="field"><label for="f-name">الاسم <span class="req">*</span></label><input class="input" id="f-name" name="name" autocomplete="name" required></div>' +
-              '<div class="field"><label for="f-phone">رقم موبايل <span class="hint">(اختياري — لو تحب نكلمك)</span></label><input class="input" id="f-phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr"></div>' +
+              '<div class="field"><label for="f-phone">رقم موبايل <span class="hint">(أو الإيميل)</span></label><input class="input" id="f-phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr"></div>' +
             "</div>" +
             '<div class="row">' +
-              '<div class="field"><label for="f-email">إيميل <span class="hint">(اختياري)</span></label><input class="input" id="f-email" name="email" type="email" autocomplete="email" dir="ltr"></div>' +
+              '<div class="field"><label for="f-email">إيميل <span class="hint">(أو رقم الموبايل)</span></label><input class="input" id="f-email" name="email" type="email" autocomplete="email" dir="ltr"></div>' +
               '<div class="field"><label for="f-budget">الميزانية <span class="hint">(اختياري)</span></label>' +
                 '<select class="select" id="f-budget" name="budget">' +
                   '<option value="">مش محدد</option><option>أقل من ٢٠٠٠ جنيه</option><option>٢٠٠٠ – ٥٠٠٠ جنيه</option>' +
@@ -526,7 +525,7 @@
             '<div class="field"><label for="f-details">تفاصيل الطلب <span class="req">*</span></label>' +
               '<textarea class="textarea" id="f-details" name="details" placeholder="اكتب: المشروع/المنتج، الجمهور، واللي محتاجه بالظبط. كل تفصيلة بتساعدنا نجيب السعر صح من أول مرة." required></textarea></div>' +
             '<div class="field"><label>ملفات المشروع <span class="hint">(اختياري)</span></label>' +
-              '<div class="upload-note"><p><b>إمتى تبعت الملفات؟</b> ابعت الطلب الأول وخد رقمك، وبعدها ابعت الملفات على الإيميل <bdi dir="ltr">' + esc(S.contact.emailPublic) + '</bdi> واكتب رقم الطلب في موضوع الرسالة — كده الملفات بتوصلنا كاملة ومن غير حد أقصى للحجم.</p>' +
+              '<div class="upload-note"><p><b>إمتى تبعت الملفات؟</b> ابعت الطلب الأول وخد رقمك، وبعدها ابعت الملفات على الإيميل <bdi dir="ltr">' + esc(S.contact.emailPublic) + '</bdi> واكتب رقم الطلب في موضوع الرسالة — كده الملفات بتوصل مربوطة برقم طلبك. لو الملفات كبيرة، ابعت لينك درايف أو وي ترانسفر على نفس الإيميل.</p>' +
               '<a class="btn btn--ghost" href="' + mailLink("ملفات طلب — اكتب رقم الطلب هنا") + '">' + icon("mail") + ' ابعت الملفات على الإيميل</a></div></div>' +
             '<input type="hidden" name="_subject" id="f-subject" value="طلب جديد">' +
             '<input type="hidden" name="_next" id="f-next" value="">' +
@@ -538,7 +537,7 @@
             '<input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">' +
             '<div class="err" id="formErr"></div>' +
             '<button class="btn btn--primary btn--block" type="submit" id="submitBtn">ابعت الطلب</button>' +
-            '<p class="form__note">الموقع صفحة ثابتة: مفيش قاعدة بيانات ومفيش تخزين على الموقع. لما تضغط «ابعت الطلب» بياناتك بتتبعت على طول على إيميل ذكاء مصر عن طريق خدمة FormSubmit، واللي بيشوفها هو صاحب الإيميل بس. مش بنشاركها مع أي طرف آخر.</p>' +
+            '<p class="form__note">الموقع صفحة ثابتة: مفيش قاعدة بيانات ومفيش تخزين على الموقع. لما تضغط «ابعت الطلب» بياناتك بتتحول على طول على إيميل ذكاء مصر عن طريق خدمة FormSubmit (خدمة إرسال نماذج خارجية)، ومش بتتخزن على الموقع. مش بنشاركها مع أي طرف تاني.</p>' +
             (S.contact.emailPublic
               ? '<p class="form__alt">لا يناسبك النموذج؟ ابعت طلبك على إيميل <a href="mailto:' + esc(S.contact.emailPublic) + "?subject=" + encodeURIComponent("طلب خدمة — " + S.brand.nameAr) + '" dir="ltr">' + esc(S.contact.emailPublic) + "</a> واكتب فيه تفاصيل المشروع ووسيلة تواصل تفضلها.</p>"
               : "") +
@@ -552,7 +551,7 @@
             "<li><b>٤. الموافقة والبدء</b>مفيش شغل قبل ما توافق على العرض.</li>" +
           "</ol></div>" +
           '<div class="aside-card"><h3>متابعة طلب قديم</h3>' +
-            '<p style="font-size:13px;color:var(--muted);margin-bottom:10px">اكتب رقم الطلب اللي خدته (مثال: <bdi dir="ltr">' + esc(S.form.requestPrefix) + '-261219-4821</bdi>).</p>' +
+            '<p style="font-size:13px;color:var(--muted);margin-bottom:10px">اكتب رقم الطلب اللي خدته، والحالة بتظهر هنا أول ما يتبعت عرض السعر (مثال: <bdi dir="ltr">' + esc(S.form.requestPrefix) + '-261219-4821</bdi>).</p>' +
             '<div style="display:flex;gap:8px"><input class="input" id="trackInput" placeholder="' + esc(S.form.requestPrefix) + '-..." dir="ltr" style="flex:1"><button class="btn btn--ghost" id="trackBtn">اعرف الحالة</button></div>' +
             '<div id="trackOut"></div>' +
           "</div>" +
@@ -569,27 +568,6 @@
     return S.form.requestPrefix + "-" + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + "-" + rnd;
   }
 
-  function totalSize(files) {
-    var t = 0;
-    for (var i = 0; i < files.length; i++) t += files[i].size;
-    return t;
-  }
-
-  function renderFiles() {
-    var box = document.getElementById("fileList");
-    if (!box) return;
-    box.innerHTML = selectedFiles.map(function (f, i) {
-      return '<div class="file"><span>' + (f.type.indexOf("image") === 0 ? "🖼" : "📄") + '</span><span class="file__n">' + esc(f.name) +
-        '</span><span style="color:var(--muted)">' + (f.size / 1048576).toFixed(1) + ' MB</span><button type="button" class="file__x" data-i="' + i + '">×</button></div>';
-    }).join("");
-    Array.prototype.forEach.call(box.querySelectorAll(".file__x"), function (b) {
-      b.addEventListener("click", function () {
-        selectedFiles.splice(Number(b.getAttribute("data-i")), 1);
-        renderFiles();
-      });
-    });
-  }
-
   function showErr(msg) {
     var e = document.getElementById("formErr");
     if (!e) return;
@@ -602,8 +580,7 @@
     if (e) e.classList.remove("show");
   }
 
-  function bindForm() {
-    selectedFiles = [];
+  function bindForm(seller) {
     var form = document.getElementById("reqForm");
     if (!form) return;
 
@@ -629,7 +606,8 @@
 
       if (!service) { e.preventDefault(); return showErr("اختار الخدمة الأول."); }
       if (name.length < 2) { e.preventDefault(); return showErr("اكتب اسمك."); }
-      if (phone && !/^[0-9+\s()-]{8,20}$/.test(phone)) { e.preventDefault(); return showErr("رقم الموبايل مش صحيح. اكتبه بالشكل ده: 01xxxxxxxxx أو سيبه فاضي."); }
+      if (!phone && !email) { e.preventDefault(); return showErr("سيب لنا رقم موبايل أو إيميل — واحد على الأقل — عشان نقدر نرد عليك."); }
+      if (phone && !/^[0-9+\s()-]{8,20}$/.test(phone)) { e.preventDefault(); return showErr("رقم الموبايل مش صحيح. اكتبه بالشكل ده: 01xxxxxxxxx أو اكتب إيميلك بدله."); }
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { e.preventDefault(); return showErr("الإيميل مش صحيح."); }
       if (details.length < 15) { e.preventDefault(); return showErr("اكتب تفاصيل أوضح (١٥ حرف على الأقل) عشان نقدر نسعّر صح."); }
 
@@ -703,7 +681,7 @@
       .then(function (data) {
         var rec = (data.requests || {})[no.toUpperCase()] || (data.requests || {})[no];
         if (!rec) {
-          out.innerHTML = '<div class="status">مفيش تحديث مسجل بالرقم ده لحد الآن. لو لسه بعت الطلب، ممكن يكون تحت المراجعة — ابعت لنا على الإيميل واكتب الرقم.<br><a class="btn btn--ghost" style="margin-top:12px" href="' +
+          out.innerHTML = '<div class="status">لسه مفيش تحديث مسجل بالرقم ده. أول ما يتبعت عرض السعر الحالة هتظهر هنا. لو محتاج رد أسرع، ابعتلنا على الإيميل واكتب الرقم.<br><a class="btn btn--ghost" style="margin-top:12px" href="' +
             mailLink("متابعة طلب رقم " + no) + '">متابعة على الإيميل</a></div>';
           return;
         }
@@ -758,7 +736,7 @@
     window.scrollTo({ top: 0, behavior: "auto" });
     document.body.classList.remove("nav-open");
 
-    if (r.key === "/request") bindForm();
+    if (r.key === "/request") bindForm(!!(r.query && r.query.type === "seller"));
 
     Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (b) {
       b.addEventListener("click", function () {

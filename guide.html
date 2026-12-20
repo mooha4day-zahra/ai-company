@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20">
+<link rel="stylesheet" href="styles.css?v=21">
 <style>
   .guide{max-width:760px;margin:0 auto;padding:34px 20px 70px}
   .guide__top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:30px}
@@ -52,7 +52,7 @@
       <li>جوه الإيميل: رقم الطلب، الخدمة، اسم العميل، رقم موبايله، الميزانية، الموعد، وتفاصيل الطلب.</li>
       <li>العميل نفسه بيشوف رقم الطلب على الشاشة، ومكتوبله يبعت الملفات على إيميل الشركة وهو كاتبه في الموضوع.</li>
     </ul>
-    <div class="tip">الملفات مش بتترفع على الموقع. العميل بياخد الرقم ويبعت الملفات على إيميل الشركة <bdi dir="ltr">zakamasr@outlook.com</bdi> وهو كاتب الرقم في موضوع الرسالة — كده بتوصل كاملة ومن غير حد أقصى للحجم.</div>
+    <div class="tip">الملفات مش بتترفع على الموقع. العميل بياخد الرقم ويبعت الملفات على إيميل الشركة <bdi dir="ltr">zakamasr@outlook.com</bdi> وهو كاتب الرقم في موضوع الرسالة — كده بتوصل مربوطة برقم الطلب. الإيميل له حد للحجم (حوالي ٢٠ ميجا في أوتلوك)، فلو الملفات كبيرة يبعتها كلينك درايف أو وي ترانسفير.</div>
   </div>
 
   <div class="step-card">
@@ -83,7 +83,7 @@
     }
   }
 }</pre>
-    <p style="margin-top:12px">الحالات: <span class="kbd">new</span> تم الاستلام · <span class="kbd">reviewing</span> تحت المراجعة · <span class="kbd">quote_sent</span> اتبعث عرض السعر · <span class="kbd">in_progress</span> جاري التنفيذ · <span class="kbd">delivered</span> تم التسليم · <span class="kbd">cancelled</span> ملغي.</p>
+    <p style="margin-top:12px">الحالات: <span class="kbd">new</span> تم الاستلام · <span class="kbd">reviewing</span> تحت المراجعة · <span class="kbd">quote_sent</span> اتبعث عرض السعر · <span class="kbd">approved</span> تمت الموافقة · <span class="kbd">in_progress</span> جاري التنفيذ · <span class="kbd">delivered</span> تم التسليم · <span class="kbd">cancelled</span> ملغي.</p>
   </div>
 
   <div class="step-card">
@@ -162,6 +162,7 @@ contact: { emailPublic: "zakamasr@outlook.com",
       <li>افتح حساب الموقع على GitHub، ودوس على الملف اللي عايز تعدله.</li>
       <li>علامة القلم → عدّل → <b>Commit changes</b>.</li>
       <li>استنى دقيقة، واعمل تحديث للصفحة.</li>
+      <li>لو عدّلت <span class="kbd">config.js</span> أو <span class="kbd">styles.css</span>، غيّر رقم <span class="kbd">?v=21</span> في <span class="kbd">index.html</span> (و<span class="kbd">guide.html</span> و<span class="kbd">thanks.html</span> و<span class="kbd">404.html</span>) لرقم أكبر، وإلا الزوار اللي زاروا قبل كده ممكن يشوفوا النسخة القديمة.</li>
     </ol>
   </div>
 
@@ -177,7 +178,7 @@ contact: { emailPublic: "zakamasr@outlook.com",
   <p class="guide__foot">دي صفحة داخلية — مش مربوطة بقائمة الموقع ومش بتظهر في نتايج البحث.</p>
 </div>
 
-<script src="config.js?v=20"></script>
+<script src="config.js?v=21"></script>
 <script>
   Array.prototype.forEach.call(document.querySelectorAll('[data-brand-name]'), function(e){ e.textContent = window.SITE.brand.nameAr; });
   Array.prototype.forEach.call(document.querySelectorAll('[data-brand-en]'), function(e){ e.textContent = window.SITE.brand.nameEn; });
