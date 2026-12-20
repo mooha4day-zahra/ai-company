@@ -425,6 +425,7 @@ bdi{unicode-bidi:isolate}
 .svc-hint:empty{display:none}
 
 /* ---------- samples / أعمالنا ---------- */
+.samples{align-items:start}
 .samples .sample{
   display:flex;flex-direction:column;overflow:hidden;border-radius:var(--radius);
   background:var(--surface);border:1px solid var(--line);
