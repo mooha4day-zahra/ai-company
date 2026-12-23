@@ -280,13 +280,47 @@ window.SITE = {
       image: "assets/product-christmas.jpg",
       amazon: "https://www.amazon.com/dp/B0HVXN72CS",
       asin: "B0HVXN72CS"
+    },
+    {
+      titleAr: "My ABC Workbook",
+      title: "My ABC Workbook: Color, Trace and Learn the Letters A to Z - Alphabet Activity Book for Preschool and Kindergarten, Ages 4-6",
+      kind: "workbooks",
+      sub: "الأبجدية الإنجليزية · ٤–٦ سنوات",
+      desc: "أنشطة تلوين وتتبع وتعلّم الحروف من A إلى Z للأطفال في مرحلة ما قبل المدرسة والروضة.",
+      price: "$15.00",
+      image: "assets/abc-workbook-cover.jpg",
+      amazon: "https://www.amazon.com/dp/B0HTQFLP4T",
+      asin: "B0HTQFLP4T"
+    },
+    {
+      titleAr: "Christmas Coloring Book with Zahra",
+      title: "Christmas Coloring Book with Zahra: Christmas Activity Book for Kids Ages 4-5, Letters, Numbers, Mazes and Color by Number",
+      kind: "colouring",
+      sub: "٤–٥ سنوات · أنشطة كريسماس",
+      desc: "كتاب أنشطة للأطفال يجمع الحروف والأرقام والمتاهات والتلوين حسب الرقم.",
+      price: "$9.99",
+      image: "assets/christmas-ages-4-5-cover.jpg",
+      amazon: "https://www.amazon.com/dp/B0HV4X3TT1",
+      asin: "B0HV4X3TT1"
+    },
+    {
+      titleAr: "الحيوانات مع زهرة",
+      title: "Arabic Kindle Edition",
+      kind: "ebooks",
+      sub: "نسخة كيندل بالعربية",
+      desc: "كتاب إلكتروني بالعربية عن الحيوانات مع زهرة.",
+      price: "$4.99",
+      image: "assets/animals-kindle-arabic-cover.jpg",
+      amazon: "https://www.amazon.com/dp/B0HW26RSN8",
+      asin: "B0HW26RSN8"
     }
   ],
 
   /* ترتيب أقسام منتجاتنا */
   productKinds: [
     { key: "workbooks", label: "كراسات تعليمية" },
-    { key: "colouring", label: "كتب تلوين" }
+    { key: "colouring", label: "كتب تلوين" },
+    { key: "ebooks", label: "كتب إلكترونية" }
   ],
 
 
