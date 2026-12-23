@@ -677,7 +677,7 @@ a.card{display:flex}
   border-bottom:1px solid var(--line);overflow:hidden;
 }
 .product__cover img{
-  max-height:100%;width:auto;max-width:100%;object-fit:contain;border-radius:8px;
+  height:100%;max-height:100%;width:auto;max-width:100%;min-height:0;object-fit:contain;border-radius:8px;
   box-shadow:0 18px 40px -14px rgba(0,0,0,.92);
   transition:transform .45s var(--ease-out);
 }
